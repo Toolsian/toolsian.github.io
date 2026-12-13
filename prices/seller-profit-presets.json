@@ -1,0 +1,142 @@
+{
+ "updated": "2026-12-13",
+ "label": "December 13, 2026",
+ "presets": [
+  {
+   "p": "Printful",
+   "n": "Wall calendar 2027, 8.26×11.69 in",
+   "unit": 12.19,
+   "ship": 8.79,
+   "shipAdd": 3,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Wall calendar 2027, 11×17 in",
+   "unit": 19.33,
+   "ship": 8.79,
+   "shipAdd": 3,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Poster, enhanced matte 12×16 in",
+   "unit": 11.11,
+   "ship": 4.99,
+   "shipAdd": 0.4,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Poster, enhanced matte 12×18 in",
+   "unit": 11.62,
+   "ship": 4.99,
+   "shipAdd": 0.4,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Poster, enhanced matte 18×24 in",
+   "unit": 13.15,
+   "ship": 7.99,
+   "shipAdd": 0.4,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Poster, enhanced matte 24×36 in",
+   "unit": 18.25,
+   "ship": 7.99,
+   "shipAdd": 0.4,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Mug, white glossy 11 oz",
+   "unit": 6.07,
+   "ship": 6.69,
+   "shipAdd": 3.5,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Mug, white glossy 15 oz",
+   "unit": 8.11,
+   "ship": 7.29,
+   "shipAdd": 4,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "T-shirt, Bella+Canvas 3001 (S–XL)",
+   "unit": 12.25,
+   "ship": 4.95,
+   "shipAdd": 2.2,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Hoodie, Gildan 18500 (S–XL)",
+   "unit": 22.63,
+   "ship": 8.79,
+   "shipAdd": 2.5,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printful",
+   "n": "Kiss-cut sticker 4×4 in",
+   "unit": 2.54,
+   "ship": 4.49,
+   "shipAdd": 0.05,
+   "src": "Printful catalog + US shipping page"
+  },
+  {
+   "p": "Printify",
+   "n": "T-shirt, Bella+Canvas 3001 (Free plan, from)",
+   "unit": 11.29,
+   "ship": 4.95,
+   "shipAdd": 2.4,
+   "src": "Printify 'from' price, Printify Choice standard shipping"
+  },
+  {
+   "p": "Printify",
+   "n": "T-shirt, Bella+Canvas 3001 (Premium plan, from)",
+   "unit": 9.04,
+   "ship": 4.95,
+   "shipAdd": 2.4,
+   "src": "Printify 'from' price, Printify Choice standard shipping"
+  },
+  {
+   "p": "Printify",
+   "n": "Wall calendar (from)",
+   "unit": 7.18,
+   "ship": "",
+   "shipAdd": "",
+   "src": "Printify calendars page; shipping depends on provider"
+  },
+  {
+   "p": "Printify",
+   "n": "Desk calendar 10×5 in (from)",
+   "unit": 6.88,
+   "ship": "",
+   "shipAdd": "",
+   "src": "Printify calendars page; shipping depends on provider"
+  },
+  {
+   "p": "Gelato",
+   "n": "Wall calendar 8.5×8.5 in, US (from a real Nov 2026 Gelato bill)",
+   "unit": 10.11,
+   "ship": 8.39,
+   "shipAdd": "",
+   "src": "Real Gelato charge, US order"
+  },
+  {
+   "p": "Gelato",
+   "n": "T-shirt, Bella+Canvas 3001",
+   "unit": 16.83,
+   "ship": 4.99,
+   "shipAdd": "",
+   "src": "Printify vs Gelato comparison page"
+  }
+ ]
+}

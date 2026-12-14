@@ -410,7 +410,7 @@ function blank(){return{v:1,
 let S, DEMO_SESSION=false;
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(blank(),o);S.settings=Object.assign(blank().settings,o.settings||{});return;}}catch(e){console.warn(e);}S=blank();}
 let saveFail=false;
-function save(){if(DEMO_SESSION)return;try{localStorage.setItem(KEY,JSON.stringify(S));saveFail=false;}catch(e){if(!saveFail){saveFail=true;alertBox("Couldn't save","Your browser refused to save. Storage may be full or blocked (private browsing). Save a backup file from Settings now.");}}}
+function save(fromSync){if(DEMO_SESSION)return;try{localStorage.setItem(KEY,JSON.stringify(S));saveFail=false;if(!fromSync&&typeof scheduleSync==='function')scheduleSync();}catch(e){if(!saveFail){saveFail=true;alertBox("Couldn't save","Your browser refused to save. Storage may be full or blocked (private browsing). Save a backup file from Settings now.");}}}
 function hasData(){return S.doses.length+S.weights.length+Object.keys(S.days).length>0;}
 
 /* ---------- derived ---------- */
@@ -527,8 +527,8 @@ function shell(){
 <div id="demobar"></div>
 <header class="mhead"><span class="lg" data-s="30"></span><div class="grow"><b>Toolsian</b><small>GLP-1 Tracker</small></div><button data-tour="1" aria-label="Take the tour">? Tour</button></header>
 <div class="app">
- <nav class="side"><div class="brand"><span class="lg" data-s="34"></span><div><b>Toolsian</b><small>GLP-1 Tracker</small></div></div><div id="nav"></div><div class="spacer"></div><div class="offline"><span class="dot"></span><span>Private. Saved on this device only.</span></div></nav>
- <main><div id="view"></div><div class="disc noprint"><b>Not medical advice.</b> ${DISCLAIMER}</div><footer class="noprint"><span>Toolsian GLP-1 Tracker v${APP_VERSION}</span><span>Your data never leaves this device.</span></footer></main>
+ <nav class="side"><div class="brand"><span class="lg" data-s="34"></span><div><b>Toolsian</b><small>GLP-1 Tracker</small></div></div><div id="nav"></div><div class="spacer"></div><div class="offline"><span class="dot"></span><span>Private. No account, no tracking.</span></div></nav>
+ <main><div id="view"></div><div class="disc noprint"><b>Not medical advice.</b> ${DISCLAIMER}</div><footer class="noprint"><span>Toolsian GLP-1 Tracker v${APP_VERSION}</span><span>No account. Your data is yours.</span></footer></main>
 </div>
 <nav class="mtabs" id="mtabs"></nav><div class="drawer" id="drawer"></div><div id="report"></div>`);
  $("#nav").addEventListener("click",e=>{if(e.target.closest("a[data-tour]")){startTour();return;}const a=e.target.closest("a[data-v]");if(a)go(a.dataset.v);});
@@ -542,7 +542,7 @@ function navHTML(){
  $("#nav").innerHTML=VIEWS.map(([k,l])=>`<a data-v="${k}" class="${UI.view===k?"on":""}">${ic(k)}${l}</a>`).join("")+`<a class="help" data-tour="1">${ic("help")}<span>Take the tour</span></a>`;
  const tabs=[["today","Today"],["doses",st().inj?"Shots":"Doses"],["log","Log"],["body","Body"],["more","More"]];
  $("#mtabs").innerHTML=tabs.map(([k,l])=>`<a data-v="${k}" class="${UI.view===k||(k==="more"&&!["today","doses","log","body"].includes(UI.view))?"on":""}">${ic(k)}${l}</a>`).join("");
- $("#drawer").innerHTML=`<div class="sheet"><div class="grab"></div>${VIEWS.map(([k,l])=>`<a data-v="${k}" class="${UI.view===k?"on":""}">${ic(k)}${l}</a>`).join("")}<a data-tour="1">${ic("help")}Take the tour</a><div class="note"><span class="dot"></span>Private. Saved on this device only.</div></div>`;
+ $("#drawer").innerHTML=`<div class="sheet"><div class="grab"></div>${VIEWS.map(([k,l])=>`<a data-v="${k}" class="${UI.view===k?"on":""}">${ic(k)}${l}</a>`).join("")}<a data-tour="1">${ic("help")}Take the tour</a><div class="note"><span class="dot"></span>Private. No account, no tracking.</div></div>`;
  const lbl=VIEWS.find(v=>v[0]==="doses");lbl[1]=st().inj?"Shots":"Doses";
  $("#demobar").innerHTML=DEMO_SESSION?`<div class="demo-bar">Demo mode: try anything, nothing is saved. <a data-act="leave-demo">Unlock with your code</a></div>`:(st().demo?`<div class="demo-bar">Demo data. <a data-act="clear-demo">Clear it and start my log</a></div>`:"");
 }
@@ -607,7 +607,7 @@ const topBar=(t,extra)=>`<div class="top"><h1>${t}</h1>${extra?`<div class="row"
 function banners(){
  let h="";const s=st();
  if(!HOSTED&&/\.zip|\\Temp\\|\/T\/|Temporary Internet|AppData\\Local\\Temp/i.test(decodeURIComponent(location.href)))h+=`<div class="banner warn"><b>!</b><div class="grow">It looks like you opened the app from inside the ZIP. Unzip it first, then open the app from the unzipped folder, or your entries may not be kept.</div></div>`;
- if(!s.demo&&hasData()&&!DEMO_SESSION){const n=s.lastBackup?diffDays(s.lastBackup,today()):999;if(n>30)h+=`<div class="banner warn"><b>!</b><div class="grow">${s.lastBackup?"Your last backup was "+n+" days ago.":"You haven't saved a backup yet."} Your log lives only in this browser.</div><button class="btn sm" data-act="backup">Save backup</button></div>`;}
+ if(!s.demo&&hasData()&&!DEMO_SESSION){const n=s.lastBackup?diffDays(s.lastBackup,today()):999;if(n>30)h+=`<div class="banner warn"><b>!</b><div class="grow">${s.lastBackup?"Your last backup was "+n+" days ago.":"You haven't saved a backup yet."} Without sync, your log lives only in this browser.</div><button class="btn sm" data-act="backup">Save backup</button></div>`;}
  if(HOSTED&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!DEMO_SESSION)h+=`<div class="banner warn"><b>!</b><div class="grow"><b>Add this app to your Home Screen.</b> Safari can delete website data you haven't opened for a week. Tap Share, then "Add to Home Screen", open it from there and enter your code once more.</div></div>`;
  return h;
 }
@@ -888,7 +888,8 @@ function vSettings(){
   <label>Measurement unit<select data-s="mUnit"><option ${s.mUnit==="in"?"selected":""}>in</option><option ${s.mUnit==="cm"?"selected":""}>cm</option></select></label></div>
   <p class="small muted" style="margin-bottom:0">Changing a unit doesn't convert entries you already made. Your care team can help you choose goals.</p></div></div>
  <div class="card" id="lookCard"><h2>Look</h2>${lookPicker()}</div>
- <div class="grid2"><div class="card" id="backupCard"><h2>Backup and move to another device</h2><p class="muted" style="margin-top:0">Your log is saved only in this browser${HOSTED?" on this phone or computer":""}. Save a backup file once a month and keep it in iCloud Drive, Google Drive or email. To move your log, save a backup here and restore it on the other device.</p><div class="row"><button class="btn mint" data-act="backup">Save backup file</button><label class="btn ghost" style="cursor:pointer">Restore from backup<input type="file" accept=".json,application/json" id="restoreIn" hidden></label></div><p class="small muted" style="margin-bottom:0">${s.lastBackup?"Last backup: "+fmtD(s.lastBackup):"No backup yet."} ${storageInfo()}</p></div>
+ ${syncCards()}
+ <div class="grid2"><div class="card" id="backupCard"><h2>Backup and move to another device</h2><p class="muted" style="margin-top:0">Your log is saved in this browser${HOSTED?" on this phone or computer":""}${SY.on?" and in your encrypted sync copy":""}. Save a backup file once a month and keep it in iCloud Drive, Google Drive or email. To move your log, save a backup here and restore it on the other device.</p><div class="row"><button class="btn mint" data-act="backup">Save backup file</button><label class="btn ghost" style="cursor:pointer">Restore from backup<input type="file" accept=".json,application/json" id="restoreIn" hidden></label></div><p class="small muted" style="margin-bottom:0">${s.lastBackup?"Last backup: "+fmtD(s.lastBackup):"No backup yet."} ${storageInfo()}</p></div>
  <div class="card"><h2>Export</h2><p class="muted" style="margin-top:0">Spreadsheet files (CSV) you can open in Excel, Numbers or Google Sheets.</p><div class="row"><button class="btn ghost" data-exp="doses">${s.inj?"Shots":"Doses"}</button><button class="btn ghost" data-exp="weights">Weights</button><button class="btn ghost" data-exp="days">Daily log</button><button class="btn ghost" data-exp="meas">Measurements</button></div><div class="row" style="margin-top:10px"><button class="btn ghost" data-act="ics">Calendar reminders (.ics)</button></div></div></div>
  <div class="grid2"><div class="card"><h2>Demo data and reset</h2><div class="row">${s.demo?`<button class="btn mint" data-act="clear-demo">Clear demo data</button>`:`<button class="btn ghost" data-act="load-demo">Load demo data</button>`}<button class="btn danger" data-act="reset">Erase everything</button></div><p class="small muted" style="margin-bottom:0">Loading the demo replaces what's in the app. Save a backup first if you've started your own log.</p></div>
  <div class="card"><h2>Help</h2><div class="row"><button class="btn ghost" data-act="welcome">Show welcome screens</button><button class="btn ghost" data-tour="1">Take the tour</button><button class="btn ghost" data-act="wizard">Run setup again</button></div>${HOSTED&&!DEMO_SESSION?`<p class="small muted" style="margin-bottom:0">Unlocked on this device.</p>`:""}</div></div>`;
@@ -917,7 +918,7 @@ function restore(f){
  if(!f)return;const fr=new FileReader();fr.onload=()=>{let o;try{o=JSON.parse(fr.result);}catch(e){alertBox("That file isn't a backup","Choose the .json file this app saved.");return;}
   if(!o||o.app!=="toolsian-glp1"||!o.data){alertBox("That file isn't a backup","Choose a file named glp1-tracker-backup-….json.");return;}
   confirmBox("Restore this backup?",`Saved ${esc((o.saved||"").slice(0,10))}. It replaces everything in the app now${(o.photos||[]).length?`, including photos (${o.photos.length} in the backup)`:""}.`,"Restore",async()=>{
-   S=Object.assign(blank(),o.data);S.settings=Object.assign(blank().settings,o.data.settings||{});S.settings.lastBackup=today();
+   S=Object.assign(blank(),o.data);S.settings=Object.assign(blank().settings,o.data.settings||{});S.settings.lastBackup=today();if(SY.on){SY.snap=null;syncSave();}
    if(DEMO_SESSION){render();toast("Backup loaded (demo mode doesn't save)");return;}
    save();if(Array.isArray(o.photos)){await PDB.clear();for(const p of o.photos){try{await PDB.put(p);}catch(e){}}}render();toast("Backup restored");});
  };fr.readAsText(f);
@@ -946,9 +947,155 @@ function ics(){
 /* ----- help ----- */
 function vHelp(){
  return topBar("Help")+`<div class="grid2"><div class="card"><h2>How it works</h2><ol class="steps"><li><b>Set up once:</b> medication, schedule, starting weight and goals (Settings or the setup button).</li><li><b>On ${doseWord()} day:</b> tap Log ${doseWord()}. The app suggests the site you used least recently and counts down to the next one.</li><li><b>Every day (1 minute):</b> protein, water, food noise and any side effects on the Today page.</li><li><b>Weekly:</b> add your weight. Monthly: measurements and a progress photo.</li><li><b>Before an appointment:</b> open Doctor visits → Visit report, then print it or save it as a PDF.</li><li><b>Monthly:</b> save a backup file (Settings).</li></ol></div>
- <div class="card"><h2>Common questions</h2><p><b>Where is my data?</b><br>Only in this browser on this device. Nothing is uploaded, and there's no account. That's why backups matter.</p><p><b>Phone and computer?</b><br>Each device keeps its own log. Pick one as your main log, and move everything with a backup file when you switch.</p><p><b>Does it recommend doses?</b><br>No. You enter the plan your prescriber gave you. The app never suggests a dose, a change or a site your care team hasn't approved.</p><p><b>I cleared my browser data.</b><br>Restore your latest backup file from Settings.</p><p style="margin-bottom:0"><b>Questions?</b> Message Toolsian on Etsy.</p></div></div>
+ <div class="card"><h2>Common questions</h2><p><b>Where is my data?</b><br>In this browser on this device. Nothing is uploaded unless you turn on sync, and then only an encrypted copy that only your sync code can open. There's no account. Backups still matter.</p><p><b>Phone and computer?</b><br>Turn on sync in Settings and enter the same sync code on your other device. Your log stays in step on both (progress photos stay on the device that took them). Without sync, move your log with a backup file.</p><p><b>Can it remind me on my phone?</b><br>Yes, in the phone version: Settings → Reminders on your phone. On iPhone, add the app to your Home Screen first (iOS 16.4 or later). You can also add reminders to your calendar from Dose plan &amp; supply.</p><p><b>Does it recommend doses?</b><br>No. You enter the plan your prescriber gave you. The app never suggests a dose, a change or a site your care team hasn't approved.</p><p><b>I cleared my browser data.</b><br>Restore your latest backup file from Settings.</p><p style="margin-bottom:0"><b>Questions?</b> Message Toolsian on Etsy.</p></div></div>
  <div class="card"><h2>Medical disclaimer</h2><p style="margin:0">${DISCLAIMER} Medication names are used only to describe what you can log. Toolsian isn't affiliated with any drug maker.</p></div>`;
 }
+
+/* ---------- optional end-to-end encrypted sync + push reminders ---------- */
+const API_URL="https://toolsian-glp1-api.toolsian.workers.dev";
+const API_ON=/^https?:\/\//.test(API_URL);
+const SYNC_KEY="toolsian-glp1-sync",PUSH_KEY="toolsian-glp1-push";
+const COLLS=["doses","weights","meas","plan","appts","questions"];
+const LOCAL_ONLY=["onboarded","toured","setupHidden","lastBackup","icsDone","ack","_t"];
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function shaHex(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
+function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let SY=lsGet(SYNC_KEY)||{on:false};let PU=lsGet(PUSH_KEY)||{on:false,time:"09:00",dose:true,refill:true,appt:true,generic:false};
+const syncSave=()=>lsSet(SYNC_KEY,SY),pushSave=()=>lsSet(PUSH_KEY,PU);
+const SYNC_STATE={busy:false,msg:"",err:false};
+const CODE_ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function newSyncCode(){const r=crypto.getRandomValues(new Uint8Array(20));let s="";r.forEach((x,i)=>{s+=CODE_ABC[x%32];if(i%5===4&&i<19)s+="-";});return s;}
+const normSync=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+let KEYS=null;
+async function syncKeys(code){
+ const n=normSync(code);if(KEYS&&KEYS.n===n)return KEYS;
+ const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(n),"PBKDF2",false,["deriveKey"]);
+ const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:new TextEncoder().encode("toolsian-glp1-sync-v1"),iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+ KEYS={n,key,id:await shaHex("id:"+n),auth:await shaHex("auth:"+n)};return KEYS;
+}
+async function sealData(obj,k){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k.key,new TextEncoder().encode(JSON.stringify(obj)));return b64(iv)+"."+b64(ct);}
+async function openData(blob,k){const [iv,ct]=blob.split(".");const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(iv)},k.key,ub64(ct));return JSON.parse(new TextDecoder().decode(pt));}
+const strip=o=>{const c=Object.assign({},o);delete c._t;return JSON.stringify(c);};
+function stampChanges(){
+ const now=Date.now();const snap=SY.snap?JSON.parse(SY.snap):null;S.tomb=S.tomb||{};
+ const keepT=(o,r)=>o&&strip(o)===strip(r)&&(r._t||o._t)?(r._t||o._t):now;
+ COLLS.forEach(k=>{const old={};((snap&&snap[k])||[]).forEach(r=>old[r.id]=r);const cur=new Set();
+  (S[k]||[]).forEach(r=>{cur.add(r.id);r._t=keepT(old[r.id],r);});
+  Object.keys(old).forEach(id=>{if(!cur.has(id))S.tomb[id]=now;});});
+ const od=(snap&&snap.days)||{};Object.keys(S.days).forEach(d=>{S.days[d]._t=keepT(od[d],S.days[d]);});
+ Object.keys(od).forEach(d=>{if(!S.days[d])S.tomb["day:"+d]=now;});
+ const ss=x=>{const c=Object.assign({},x||{});LOCAL_ONLY.forEach(f=>delete c[f]);return JSON.stringify(c);};
+ if(SY.joining){S.settings._t=1;return;}
+ S.settings._t=snap&&ss(snap.settings)===ss(S.settings)&&(S.settings._t||snap.settings._t)?(S.settings._t||snap.settings._t):now;
+}
+function mergeData(a,b){
+ const out=JSON.parse(JSON.stringify(a));const tomb=Object.assign({},a.tomb||{});Object.entries(b.tomb||{}).forEach(([k,v])=>{if(!tomb[k]||tomb[k]<v)tomb[k]=v;});
+ COLLS.forEach(k=>{const m={};(a[k]||[]).forEach(r=>m[r.id]=r);(b[k]||[]).forEach(r=>{if(!m[r.id]||(r._t||0)>(m[r.id]._t||0))m[r.id]=r;});
+  out[k]=Object.values(m).filter(r=>!(tomb[r.id]&&tomb[r.id]>=(r._t||0)));});
+ const days=Object.assign({},a.days||{});Object.entries(b.days||{}).forEach(([d,r])=>{if(!days[d]||(r._t||0)>(days[d]._t||0))days[d]=r;});
+ Object.keys(days).forEach(d=>{const t=tomb["day:"+d];if(t&&t>=(days[d]._t||0))delete days[d];});out.days=days;
+ if(b.settings&&(b.settings._t||0)>(a.settings._t||0)){const keep={};LOCAL_ONLY.forEach(f=>{if(f!=="_t")keep[f]=a.settings[f];});out.settings=Object.assign({},blank().settings,b.settings,keep);}
+ const cut=Date.now()-400*864e5;Object.keys(tomb).forEach(k=>{if(tomb[k]<cut)delete tomb[k];});out.tomb=tomb;return out;
+}
+async function api(path,opt,auth){opt=opt||{};opt.headers=Object.assign({"Content-Type":"application/json"},opt.headers||{},auth?{Authorization:"Bearer "+auth}:{});const r=await fetch(API_URL+path,opt);let j={};try{j=await r.json();}catch(e){}return{status:r.status,j};}
+let syncTimer=null;
+function scheduleSync(){if(!API_ON||DEMO_SESSION)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>{if(SY.on)syncNow();if(PU.on)pushRefresh();},3500);}
+async function syncNow(opts){
+ if(!API_ON||!SY.on||DEMO_SESSION||SYNC_STATE.busy)return false;opts=opts||{};SYNC_STATE.busy=true;
+ try{const k=await syncKeys(SY.code);stampChanges();
+  for(let i=0;i<3;i++){
+   const g=await api("/v1/vault/"+k.id,{method:"GET"},k.auth);if(g.status===403)throw new Error("This sync code is already used with a different key.");if(g.status!==200)throw new Error("Server error "+g.status);
+   let merged=S;if(g.j.ver>0&&g.j.blob&&g.j.ver!==SY.base){let remote;try{remote=await openData(g.j.blob,k);}catch(e){throw new Error("Couldn't unlock the synced copy. Check the sync code.");}merged=mergeData(S,remote);}
+   else if(g.j.ver>0&&g.j.ver===SY.base&&SY.snap===JSON.stringify(S)){SY.lastSync=Date.now();syncSave();setSync("Up to date");return true;}
+   const p=await api("/v1/vault/"+k.id,{method:"PUT",body:JSON.stringify({base:g.j.ver||0,blob:await sealData(merged,k)})},k.auth);
+   if(p.status===409)continue;if(p.status!==200)throw new Error("Server error "+p.status);
+   const changed=JSON.stringify(merged)!==JSON.stringify(S);S=merged;delete SY.joining;SY.base=p.j.ver;SY.snap=JSON.stringify(S);SY.lastSync=Date.now();syncSave();save(true);
+   setSync("Synced");if(changed&&!$(".modal")&&tourI<0)render();return true;}
+  throw new Error("Busy, will retry");
+ }catch(e){setSync(e.message&&/fetch|network|Load failed/i.test(e.message)?"Offline. Will sync when you're back online.":e.message,true);return false;}
+ finally{SYNC_STATE.busy=false;}
+}
+function setSync(m,err){SYNC_STATE.msg=m;SYNC_STATE.err=!!err;const el=$("#syncStatus");if(el)el.innerHTML=syncStatusHTML();}
+function syncStatusHTML(){return`<span class="badge ${SYNC_STATE.err?"warn":"ok"}">${SYNC_STATE.err?"!":"✓"}</span> ${esc(SYNC_STATE.msg||"Sync is on")}${SY.lastSync?` · last synced ${new Date(SY.lastSync).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`:""}`;}
+async function syncTurnOn(code,joining){
+ if(st().demo&&joining){const t=st().toured;S=blank();S.settings.onboarded=true;S.settings.toured=t;}
+ SY={on:true,code:normSync(code).replace(/(.{5})(?=.)/g,"$1-"),base:0,snap:null,joining:!!joining};syncSave();KEYS=null;
+ const ok=await syncNow();render();
+ if(ok)toast(joining?"Joined. Your log is synced.":"Sync is on");else if(!joining){/* keep on, will retry */}
+ return ok;
+}
+function syncTurnOff(deleteServer){
+ const done=()=>{SY={on:false};syncSave();KEYS=null;render();toast(deleteServer?"Synced copy deleted. This device keeps its log.":"Sync is off on this device");};
+ if(!deleteServer){done();return;}
+ syncKeys(SY.code).then(k=>api("/v1/vault/"+k.id,{method:"DELETE"},k.auth)).then(done).catch(()=>toast("Couldn't reach the server. Try again online."));
+}
+
+/* push reminders */
+const PUSH_OK=()=>API_ON&&"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window&&(location.protocol==="https:"||LOCALHOST);
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const STANDALONE=()=>navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+function reminderList(){
+ const s=st(),out=[];const T=today();const [hh,mm]=(PU.time||"09:00").split(":").map(Number);const at=(d,h,m)=>{const x=pd(d);x.setHours(h,m,0,0);return x.getTime();};
+ const G=PU.generic;
+ if(PU.dose){let d=nextDue();const l=lastDose();if(d){const ev=s.every||7;const n=ev===1?45:12;for(let i=0;i<n;i++){const day=addDays(d,i*ev);if(l&&l.date.slice(0,10)===day)continue;out.push({at:at(day,hh,mm),t:G?"Toolsian reminder":(s.inj?"Shot day today":"Dose day today"),b:G?"Open your tracker.":"Tap to log it in your tracker."});}}}
+ if(PU.refill){const ro=runOut();if(ro)out.push({at:at(addDays(ro.date,-7),hh,mm),t:G?"Toolsian reminder":"Time to reorder",b:G?"Open your tracker.":"Your supply runs out around "+fmtD(ro.date)+"."});}
+ if(PU.appt)S.appts.filter(a=>a.date>=T).forEach(a=>{out.push({at:at(addDays(a.date,-1),18,0),t:G?"Toolsian reminder":"Appointment tomorrow",b:G?"Open your tracker.":"Open your visit report before you go."});});
+ return out.filter(r=>r.at>Date.now()).sort((a,b)=>a.at-b.at).slice(0,80);
+}
+async function pushSubscribe(){
+ if(!PUSH_OK()){alertBox("Reminders aren't available here",IOS&&!STANDALONE()?"On iPhone and iPad, reminders work only in the Home Screen app (iOS 16.4 or later). Tap Share, then Add to Home Screen, and open the app from there.":"This browser doesn't support push reminders. Use calendar reminders instead.");return;}
+ if(IOS&&!STANDALONE()){alertBox("Add to Home Screen first","On iPhone and iPad, reminders work only in the Home Screen app (iOS 16.4 or later). Tap Share, then Add to Home Screen, and open the app from there.");return;}
+ let perm;try{perm=await Notification.requestPermission();}catch(e){perm="denied";}
+ if(perm!=="granted"){alertBox("Notifications are blocked","Allow notifications for this app in your phone or browser settings, then try again.");return;}
+ try{const reg=await navigator.serviceWorker.ready;const kr=await api("/v1/push/key",{method:"GET"});const key=kr.j.key;
+  const raw=Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")+"==".slice(0,(4-key.length%4)%4)),c=>c.charCodeAt(0));
+  let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
+  const sj=sub.toJSON();PU.on=true;PU.id=await shaHex("push:"+sj.endpoint);PU.auth=PU.auth||[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,"0")).join("");PU.sub=sj;pushSave();
+  const ok=await pushRefresh();if(ok){render();toast("Reminders are on");}
+ }catch(e){alertBox("Couldn't turn on reminders",esc(e.message||String(e)));}
+}
+async function pushRefresh(){
+ if(!PU.on||!PU.sub||DEMO_SESSION)return false;
+ try{const r=await api("/v1/push/"+PU.id,{method:"PUT",body:JSON.stringify({sub:PU.sub,rem:reminderList()})},PU.auth);if(r.status!==200)throw new Error("Server error "+r.status);PU.count=r.j.count;PU.next=r.j.next;pushSave();const el=$("#pushStatus");if(el)el.innerHTML=pushStatusHTML();return true;}catch(e){return false;}
+}
+function pushStatusHTML(){return PU.next?`Next reminder: <b>${new Date(PU.next).toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</b> · ${PU.count} scheduled`:"No reminders scheduled yet.";}
+async function pushOff(){try{const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();if(s)await s.unsubscribe();}catch(e){}try{await api("/v1/push/"+PU.id,{method:"DELETE"},PU.auth);}catch(e){}PU.on=false;delete PU.sub;pushSave();render();toast("Reminders are off");}
+async function pushTest(){const r=await api("/v1/push/"+PU.id+"/test",{method:"POST"},PU.auth).catch(()=>({status:0}));toast(r.status===200?"Test sent. It should arrive in a few seconds.":"Couldn't send the test. Check your connection.");}
+
+function syncCards(){
+ if(!API_ON)return"";
+ const sync=SY.on?`<div class="card" id="syncCard"><h2>Sync between devices <span class="badge ok">On</span></h2><p class="small" id="syncStatus">${syncStatusHTML()}</p>
+  <p class="muted" style="margin-top:0">Enter the same sync code on your other phone or computer. Your log is encrypted on this device before it's sent, so Toolsian can't read it. Photos stay on each device.</p>
+  <div class="row"><button class="btn mint" data-act="sync-now">Sync now</button><button class="btn ghost" data-act="sync-show">Show sync code</button><button class="btn ghost" data-act="sync-off">Turn off</button></div></div>`
+ :`<div class="card" id="syncCard"><h2>Sync between devices <span class="badge">Optional</span></h2><p class="muted" style="margin-top:0">Keep your phone and computer in step. Your log is encrypted on this device with a sync code only you have. Toolsian's server stores only the scrambled copy and can't read it. Sync is off unless you turn it on. Photos stay on each device.</p>
+  <div class="row"><button class="btn mint" data-act="sync-start">Turn on sync</button><button class="btn ghost" data-act="sync-join">I have a sync code</button></div></div>`;
+ let push;
+ if(!PUSH_OK()||(IOS&&!STANDALONE())){push=`<div class="card" id="pushCard"><h2>Reminders on your phone</h2><p class="muted" style="margin-top:0">${HOSTED&&IOS?"Push reminders work in the Home Screen app on iPhone and iPad (iOS 16.4 or later). Tap Share, then Add to Home Screen, and open the app from there.":HOSTED?"This browser doesn't support push reminders.":"Push reminders work in the phone version (link and code in your Start Here guide)."} On any device you can use calendar reminders instead.</p><button class="btn ghost" data-act="ics">Download calendar reminders</button></div>`;}
+ else push=`<div class="card" id="pushCard"><h2>Reminders on your phone ${PU.on?'<span class="badge ok">On</span>':""}</h2>
+  <div class="form"><label>Remind me at<input type="time" id="puTime" value="${PU.time||"09:00"}"></label><label class="chk"><input type="checkbox" data-pu="dose" ${PU.dose?"checked":""}> ${st().inj?"Shot":"Dose"} day</label><label class="chk"><input type="checkbox" data-pu="refill" ${PU.refill?"checked":""}> Refill (7 days before)</label><label class="chk"><input type="checkbox" data-pu="appt" ${PU.appt?"checked":""}> Appointments (evening before)</label><label class="chk"><input type="checkbox" data-pu="generic" ${PU.generic?"checked":""}> Hide details on lock screen</label></div>
+  <p class="small muted" id="pushStatus">${PU.on?pushStatusHTML():"Reminders are off."}</p>
+  <div class="row">${PU.on?`<button class="btn ghost" data-act="push-test">Send a test</button><button class="btn ghost" data-act="push-off">Turn off</button>`:`<button class="btn mint" data-act="push-on">Turn on reminders</button>`}</div>
+  <p class="small muted" style="margin-bottom:0">Toolsian's server keeps only your reminder times and a delivery address for this device, never your log.</p></div>`;
+ return`<div class="grid2">${sync}${push}</div>`;
+}
+function syncAct(a){
+ switch(a){
+  case"sync-now":syncNow().then(ok=>{if(ok)toast("Synced");});return true;
+  case"sync-show":alertBox("Your sync code",`<div style="font-size:20px;font-weight:800;letter-spacing:1px;font-family:ui-monospace,Menlo,Consolas,monospace;margin:6px 0 12px">${esc(SY.code)}</div>Enter it on your other device: Settings → Sync between devices → I have a sync code. Keep it private. Anyone with this code can read your synced log.`);return true;
+  case"sync-off":modal(`<h2>Turn off sync?</h2><p>This device keeps its log either way.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-close>Cancel</button><button class="btn ghost" data-keep>Turn off here</button><button class="btn danger" data-del>Turn off and delete synced copy</button></div>`,m=>{$("[data-close]",m).onclick=closeModal;$("[data-keep]",m).onclick=()=>{closeModal();syncTurnOff(false);};$("[data-del]",m).onclick=()=>{closeModal();syncTurnOff(true);};});return true;
+  case"sync-start":{const code=newSyncCode();modal(`<h2>Your sync code</h2><p>Write it down or save it in your password manager. You'll enter it on your other devices. If you lose it, your synced copy can't be opened (your log on each device stays safe).</p><div style="font-size:22px;font-weight:800;letter-spacing:1px;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--mint-l);border-radius:10px;padding:14px;text-align:center">${code}</div><label class="chk" style="display:flex;gap:8px;margin-top:14px;font-weight:600"><input type="checkbox" id="syAck"> I saved my sync code</label><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-close>Cancel</button><button class="btn ghost" data-copy>Copy</button><button class="btn mint" data-go2>Turn on sync</button></div>`,m=>{$("[data-close]",m).onclick=closeModal;$("[data-copy]",m).onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>toast("Copied"),()=>toast("Select the code and copy it"));};$("[data-go2]",m).onclick=()=>{if(!$("#syAck",m).checked){toast("Save your code first, then tick the box");return;}closeModal();syncTurnOn(code,false);};});return true;}
+  case"sync-join":modal(`<h2>Join with a sync code</h2><p>Enter the code from your other device. ${hasData()&&!st().demo?"Entries on this device and the synced copy will be combined.":""}</p><input type="text" id="syIn" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" style="width:100%;font-size:18px;letter-spacing:1px;text-transform:uppercase;text-align:center;padding:12px" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-close>Cancel</button><button class="btn mint" data-j>Join</button></div>`,m=>{$("[data-close]",m).onclick=closeModal;$("[data-j]",m).onclick=async()=>{const c=normSync($("#syIn",m).value);if(c.length!==20){toast("A sync code has 20 letters and numbers");return;}closeModal();const ok=await syncTurnOn(c,true);if(!ok)alertBox("Couldn't sync yet",esc(SYNC_STATE.msg)+"<br><br>Sync stays on and retries automatically. Check the code if this keeps happening.");};});return true;
+  case"push-on":pushSubscribe();return true;
+  case"push-off":pushOff();return true;
+  case"push-test":pushTest();return true;
+ }
+ return false;
+}
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="puTime"){PU.time=t.value||"09:00";pushSave();pushRefresh();toast("Saved");}else if(t.dataset&&t.dataset.pu){PU[t.dataset.pu]=t.checked;pushSave();pushRefresh();}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SY.on)syncNow();});
+setInterval(()=>{if(document.visibilityState==="visible"&&SY.on)syncNow();},120000);
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
@@ -980,7 +1127,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="supN"||t.id==="supW"){const v=num(t.value);if(t.id==="supN")st().supply=v==null?null:Math.max(0,Math.round(v));else st().supplyWarn=Math.max(0,Math.round(v||0));save();render();toast("Supply saved");return;}if(t.dataset.q){const q=S.questions.find(x=>x.id===t.dataset.q);if(q){q.done=t.checked;save();render();}}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$(".modal")&&tourI<0)closeModal();if(e.key==="Enter"&&e.target.id==="qNew")act("add-q");});
 function act(a,b){
- const s=st();
+ const s=st();if(syncAct(a))return;
  switch(a){
   case"log-dose":doseModal(null,false);break;
   case"log-missed":doseModal(null,true);break;
@@ -996,9 +1143,9 @@ function act(a,b){
   case"hidesetup":s.setupHidden=true;save();render();break;
   case"add-meal":{const r=ensureDay(UI.day);r.meals=r.meals||[];r.meals.push({name:"",protein:null});save();render();const i=$$("#meals input[data-f=name]");i.length&&i[i.length-1].focus();break;}
   case"add-q":{const i=$("#qNew");const v=i&&i.value.trim();if(!v)return;S.questions.push({id:uid(),text:v,done:false});save();render();setTimeout(()=>$("#qNew")&&$("#qNew").focus(),0);break;}
-  case"load-demo":confirmBox("Load demo data?","This replaces everything in the app with a sample log. Save a backup first if you've started your own.","Load demo",()=>{S=demoData();save();render();toast("Demo data loaded");});break;
+  case"load-demo":confirmBox("Load demo data?","This replaces everything in the app with a sample log. Save a backup first if you've started your own."+(SY.on?" Sync is turned off on this device first.":""),"Load demo",()=>{if(SY.on){SY={on:false};syncSave();}S=demoData();save();render();toast("Demo data loaded");});break;
   case"clear-demo":confirmBox("Clear the demo data?","You'll start with an empty log and set up your own medication.","Clear and set up",async()=>{if(DEMO_SESSION){leaveDemo();return;}const keepTour=st().toured;S=blank();S.settings.onboarded=true;S.settings.toured=keepTour;save();await PDB.clear();UI.view="today";render();wizard(0);});break;
-  case"reset":confirmBox("Erase everything?","All entries, photos and settings in this browser are deleted. Save a backup first if you might want them back. This can't be undone.","Erase everything",async()=>{S=blank();S.settings.onboarded=true;save();await PDB.clear();UI.view="today";render();toast("Everything erased");},true);break;
+  case"reset":confirmBox("Erase everything?","All entries, photos and settings in this browser are deleted. Save a backup first if you might want them back. This can't be undone."+(SY.on?" Sync is turned off on this device; your synced copy stays on your other devices.":"")+"","Erase everything",async()=>{if(SY.on){SY={on:false};syncSave();}S=blank();S.settings.onboarded=true;save();await PDB.clear();UI.view="today";render();toast("Everything erased");},true);break;
   case"leave-demo":leaveDemo();break;
  }
 }
@@ -1047,8 +1194,8 @@ const WELCOME=[
   b:`<div class="wsteps"><div class="wstep"><div class="n">1</div><b>Log ${"shot"} day</b><span>Countdown, dose and the next site in your rotation.</span></div><div class="wstep"><div class="n">2</div><b>1 minute a day</b><span>Protein, water, food noise and how you feel.</span></div><div class="wstep"><div class="n">3</div><b>See patterns</b><span>Weight trend, side effects by day and a visit report.</span></div></div>`},
  {k:"Make it yours",h:"Pick a look you like.",p:"Choose a color theme and the body figure for your injection site map. You can change both any time in Settings.",
   b:()=>lookPicker()},
- {k:"Private by design",h:"No account. Nothing uploaded.",p:"Your health log stays on this device. You bought it once, so there's no subscription.",
-  b:`<div class="wfeat"><div class="ic">✓</div><div><b>Saved on this device only</b><br><span class="muted">No sign-up, no cloud, no tracking. Works without internet.</span></div><div class="ic">⇩</div><div><b>Backups are yours</b><br><span class="muted">Save one file a month to keep your log safe or move it to another device.</span></div><div class="ic">⎙</div><div><b>Ready for appointments</b><br><span class="muted">Print a visit summary or save it as a PDF.</span></div></div>`},
+ {k:"Private by design",h:"No account. Private by default.",p:"Your health log stays on this device. You bought it once, so there's no subscription.",
+  b:`<div class="wfeat"><div class="ic">✓</div><div><b>Saved on this device</b><br><span class="muted">No sign-up, no tracking. Works without internet. Optional encrypted sync keeps your phone and computer in step.</span></div><div class="ic">⇩</div><div><b>Backups are yours</b><br><span class="muted">Save one file a month to keep your log safe or move it to another device.</span></div><div class="ic">⎙</div><div><b>Ready for appointments</b><br><span class="muted">Print a visit summary or save it as a PDF.</span></div></div>`},
  {k:"Before you start",h:"A log, not medical advice.",p:"Please read this once.",
   b:`<div class="banner warn" style="margin:0 0 12px"><div class="grow">${DISCLAIMER}</div></div><p class="muted" style="margin:0">Start with demo data to look around, or set up your own log now. You can clear the demo with one tap.</p>`}
 ];
@@ -1126,13 +1273,13 @@ function pwa(){
  const add=(tag,attrs)=>{const e=document.createElement(tag);Object.assign(e,attrs);document.head.appendChild(e);};
  add("link",{rel:"manifest",href:"manifest.webmanifest"});add("link",{rel:"apple-touch-icon",href:"icon-180.png"});
  add("meta",{name:"apple-mobile-web-app-capable",content:"yes"});add("meta",{name:"apple-mobile-web-app-title",content:"GLP-1 Tracker"});add("meta",{name:"theme-color",content:C.dark});
- if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+ if("serviceWorker"in navigator&&(location.protocol==="https:"||LOCALHOST))navigator.serviceWorker.register("sw.js").catch(()=>{});
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 
 /* ---------- start ---------- */
 function start(){
- load();render();
+ load();render();if(SY.on)syncNow();if(PU.on)pushRefresh();
  if(!S.settings.onboarded)showWelcome(0);
 }
 applyLook();shell();pwa();

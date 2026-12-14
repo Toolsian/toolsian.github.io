@@ -630,8 +630,8 @@ const ICONS={
 };
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||""}</svg>`;
 const THEMES={mint:{n:"Toolsian Mint",dark:"#0F2A3D",acc:"#2ED3A0",l:"#E3F8F1"},rose:{n:"Strawberry",dark:"#4A2340",acc:"#F28DAB",l:"#FDEBF1"},cocoa:{n:"Cocoa",dark:"#3B2A22",acc:"#E7A766",l:"#FBF0E4"}};
-let LOOK={theme:"mint"};try{Object.assign(LOOK,JSON.parse(localStorage.getItem(LOOK_KEY)||"{}"));}catch(e){}
-const T_=()=>THEMES[LOOK.theme]||THEMES.mint;
+let LOOK={theme:"cocoa"};try{Object.assign(LOOK,JSON.parse(localStorage.getItem(LOOK_KEY)||"{}"));}catch(e){}
+const T_=()=>THEMES[LOOK.theme]||THEMES.cocoa;
 function applyLook(){document.body.classList.remove("th-mint","th-rose","th-cocoa");document.body.classList.add("th-"+LOOK.theme);}
 function setLook(k){LOOK.theme=k;try{localStorage.setItem(LOOK_KEY,JSON.stringify(LOOK));}catch(e){}applyLook();}
 const LOGO=(s)=>{const t=T_();return`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="${t.dark}" stroke="rgba(255,255,255,.15)" stroke-width="3"/><rect x="14" y="14" width="22" height="22" rx="4" fill="${t.acc}"/><rect x="39" y="14" width="22" height="22" rx="4" fill="${t.acc}"/><rect x="64" y="14" width="22" height="22" rx="4" fill="${t.acc}"/><rect x="39" y="39" width="22" height="22" rx="4" fill="${t.acc}"/><rect x="39" y="64" width="22" height="22" rx="4" fill="${t.acc}"/></svg>`;};

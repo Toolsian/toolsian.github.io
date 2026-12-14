@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A2F">
+<title>Toolsian Landlord Ledger</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='2' y='2' width='96' height='96' rx='12' fill='%231E3A2F' stroke='%23B5832A' stroke-width='3'/%3E%3Cpath d='M20 46 50 21l30 25' fill='none' stroke='%23B5832A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 55h40M30 66h40M30 77h26' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* Toolsian Landlord Ledger — "ledger book" design language: paper, ink, brass, rubber stamps */
+:root{--ink:#1E3A2F;--ink2:#2C5142;--ink3:#4E7464;--brass:#B5832A;--brass-d:#8F6414;--brass-l:#F4E6C6;--paper:#F4EFE3;--sheet:#FFFDF7;--rule:#E4DAC4;--rule2:#EFE8D8;--text:#1F2421;--muted:#6B6A5E;--ok:#2F6B4F;--ok-l:#E2EFE6;--bad:#A8392C;--bad-l:#F7E3DE;--warn:#9A6A12;--warn-l:#F8EDD3;--mute:#8B897C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--num:"SF Mono",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+body.th-harbor{--ink:#1D3049;--ink2:#2B4566;--ink3:#53698A;--brass:#C0703A;--brass-d:#9A5222;--brass-l:#F6E3D4;--paper:#EFF1F3;--sheet:#FFFFFF;--rule:#D9DEE5;--rule2:#E9ECF0;--ok:#2D6A6A;--ok-l:#DFF0EE}
+body.th-brick{--ink:#4A2420;--ink2:#64332C;--ink3:#8A5A50;--brass:#C79A3B;--brass-d:#9C7423;--brass-l:#F6EBCF;--paper:#F6F0EA;--sheet:#FFFCF8;--rule:#E6D9CC;--rule2:#F0E7DD}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:14.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.2px;color:var(--ink);margin:0 0 8px;line-height:1.2}
+h1{font-size:30px}h2{font-size:21px}h3{font-size:17px}
+a{color:var(--ink2)}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:12.5px}.right{text-align:right}.nowrap{white-space:nowrap}
+.n,.amt{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=tel],input[type=month],input[type=search],select,textarea{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:8px 10px;color:var(--text);min-height:38px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink3);box-shadow:0 0 0 3px var(--brass-l)}
+input[type=number]{font-family:var(--num)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:3px;padding:8px 15px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:38px;letter-spacing:.1px}
+.btn:hover{background:var(--ink2)}
+.btn.brass{background:var(--brass);border-color:var(--brass-d);color:#fff;box-shadow:inset 0 -2px 0 var(--brass-d)}
+.btn.brass:hover{background:var(--brass-d)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink3);background:var(--sheet)}
+.btn.danger{background:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:5px 10px;min-height:30px;font-size:13px}
+.btn svg{width:16px;height:16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+/* ---------- masthead + folder tabs ---------- */
+.mast{background:var(--ink);color:#fff;position:relative}
+.mast:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,var(--brass) 0 18px,transparent 18px 24px);opacity:.55}
+.mast .in{max-width:1240px;margin:0 auto;padding:16px 24px 0;display:flex;align-items:flex-end;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:16px}
+.brand b{font-family:var(--serif);font-size:22px;display:block;line-height:1.05;letter-spacing:-.2px}
+.brand small{display:block;color:var(--brass-l);opacity:.85;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;margin-top:3px}
+.mast .pick{margin-left:auto;padding-bottom:16px;display:flex;gap:10px;align-items:center}
+.mast .pick label{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.mast select{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22);min-width:210px}
+.mast select option{color:#000}
+.mast .tourbtn{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:3px;padding:7px 12px;cursor:pointer}
+.tabs{background:var(--ink);}
+.tabs .in{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{position:relative;display:flex;align-items:center;gap:7px;padding:10px 16px 11px;color:rgba(255,255,255,.72);text-decoration:none;font-weight:600;font-size:13.5px;cursor:pointer;border-radius:6px 6px 0 0;white-space:nowrap;margin-top:6px}
+.tabs a svg{width:16px;height:16px;opacity:.8}
+.tabs a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tabs a.on{background:var(--paper);color:var(--ink)}
+.tabs a.on:before{content:"";position:absolute;left:10px;right:10px;top:0;height:3px;background:var(--brass);border-radius:0 0 3px 3px}
+main{max-width:1240px;margin:0 auto;padding:26px 24px 60px}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;border-top:1px dashed var(--rule);margin-top:40px;padding-top:14px}
+/* ---------- page head ---------- */
+.ph{display:flex;align-items:flex-end;gap:14px;margin-bottom:20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;position:relative}
+.ph:after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid var(--ink)}
+.ph .eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--brass-d);font-weight:700;margin-bottom:2px}
+.ph h1{margin:0}
+.ph .row{margin-left:auto}
+/* ---------- sheets (cards) ---------- */
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 0 var(--rule2),0 6px 18px -14px rgba(30,40,30,.35);position:relative}
+.sheet>.hd{display:flex;align-items:baseline;gap:10px;margin:-4px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.sheet>.hd h3{margin:0;font-size:16.5px}
+.sheet>.hd .lbl{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sheet>.hd .row{margin-left:auto}
+.sheet.ruled{background-image:repeating-linear-gradient(transparent 0 31px,var(--rule2) 31px 32px);background-position:0 54px}
+.sheet.margin{padding-left:34px}
+.sheet.margin:before{content:"";position:absolute;left:20px;top:0;bottom:0;border-left:1px solid #E3A9A0;opacity:.7}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px}
+.g2e{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+/* ---------- hero (rent this month) ---------- */
+.hero{background:var(--ink);color:#fff;border-radius:4px;padding:22px 24px;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-40px;top:-30px;width:260px;height:260px;border:1px solid rgba(255,255,255,.08);border-radius:50%}
+.hero .eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--brass-l);opacity:.85;font-weight:700}
+.hero .big{font-family:var(--serif);font-size:44px;line-height:1.05;margin:6px 0 2px;letter-spacing:-1px}
+.hero .big small{font-size:20px;opacity:.65;letter-spacing:0}
+.hero p{color:rgba(255,255,255,.75);margin:0}
+.meter{height:10px;background:rgba(255,255,255,.12);border-radius:2px;margin:14px 0 8px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%;background:var(--brass)}
+.meter i.l{background:#E07A66}
+.hero .side{border-left:1px dashed rgba(255,255,255,.22);padding-left:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.hero .side div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.hero .side b{font-family:var(--num);font-weight:600}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+/* KPI ledger strip */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);background:var(--sheet);border-radius:4px;margin-bottom:18px}
+.kpi{padding:14px 18px;border-right:1px dashed var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi .l{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi .v{font-family:var(--serif);font-size:27px;color:var(--ink);margin-top:2px;letter-spacing:-.5px}
+.kpi .s{font-size:12px;color:var(--muted)}
+.kpi .v.neg{color:var(--bad)}
+/* ---------- stamps ---------- */
+.stamp{display:inline-block;font-family:var(--sans);font-weight:800;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;padding:2px 7px;border:2px solid currentColor;border-radius:3px;transform:rotate(-3deg);line-height:1.35;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 1px currentColor;background:transparent}
+.stamp.ok{color:var(--ok)}.stamp.bad{color:var(--bad)}.stamp.warn{color:var(--warn)}.stamp.mute{color:var(--mute);border-style:dashed;box-shadow:none}
+.stamp.big{font-size:15px;padding:4px 12px;transform:rotate(-6deg)}
+/* ---------- tables (ledger) ---------- */
+table{border-collapse:collapse;width:100%}
+th{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid var(--rule2);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--brass-l)}
+th.r,td.r{text-align:right}
+td.amt,th.amt{text-align:right;white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700}
+tr.sub td{background:var(--rule2);font-weight:700}
+.tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:0}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--rule);border-radius:2px;padding:0 6px;color:var(--muted);background:#fff;white-space:nowrap}
+/* rent grid (12 months) */
+.grid12{width:100%;min-width:900px}
+.grid12 td,.grid12 th{padding:6px 4px;text-align:center;border-right:1px solid var(--rule2)}
+.grid12 td:first-child,.grid12 th:first-child{text-align:left;padding-left:8px;min-width:170px}
+.cell{display:block;border-radius:2px;font-family:var(--num);font-size:11.5px;padding:5px 2px;cursor:pointer;border:1px solid transparent}
+.cell.paid{background:var(--ok-l);color:var(--ok)}
+.cell.late,.cell.partial-late{background:var(--bad-l);color:var(--bad);border-color:#E7B9AF}
+.cell.partial,.cell.due{background:var(--warn-l);color:var(--warn)}
+.cell.upcoming{background:#fff;color:var(--mute);border:1px dashed var(--rule)}
+.cell.vacant{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--rule2) 5px 7px);color:var(--mute)}
+.cell.none{color:var(--rule)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* rent roll cards */
+.roll{display:grid;gap:0}
+.rr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) 120px 120px 116px 190px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--rule2)}
+.rr:last-child{border-bottom:0}
+.rr .who b{display:block;font-family:var(--serif);font-size:15.5px;color:var(--ink)}
+.rr .who span{font-size:12.5px;color:var(--muted)}
+.rr .amt b{display:block}
+.rr .amt span{display:block;font-size:11.5px;color:var(--muted)}
+.rr .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
+.rr .lf{display:block;font-size:12px;margin-top:5px;cursor:pointer;color:var(--bad);font-weight:600}
+.mo{display:none}
+.rr.head{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:2px solid var(--ink);padding:6px 4px}
+/* lists */
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.item:last-child{border-bottom:0}
+.item .d{width:52px;text-align:center;border:1px solid var(--rule);border-radius:3px;background:#fff;flex:none;line-height:1.1;padding:4px 0}
+.item .d b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink)}
+.item .d small{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--brass-d);font-weight:700}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block}
+.item .t span{font-size:12.5px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;border:1px dashed var(--rule);border-radius:4px;background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(0,0,0,.012) 8px 16px)}
+/* property cards */
+.pcard{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .12s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 10px 22px -16px rgba(0,0,0,.5)}
+.pcard .top{height:86px;position:relative;display:flex;align-items:flex-end;padding:10px 14px;color:#fff}
+.pcard .top svg{position:absolute;right:12px;bottom:0;width:120px;height:78px;opacity:.28}
+.pcard .top .tag{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.pcard .bd{padding:12px 14px}
+.pcard .bd b{font-family:var(--serif);font-size:17px;color:var(--ink);display:block}
+.pcard .bd .muted{font-size:12.5px}
+.pcard .nums{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px dashed var(--rule);margin-top:10px}
+.pcard .nums div{padding:8px 0 0;font-size:11px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.pcard .nums div b{display:block;font-family:var(--num);font-size:14px;color:var(--text);text-transform:none;letter-spacing:0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.pgrid .add{border:2px dashed var(--rule);display:flex;align-items:center;justify-content:center;min-height:200px;color:var(--muted);font-weight:600;background:transparent}
+/* filters */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--rule);background:var(--sheet);border-radius:2px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);text-decoration:none}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip em{font-style:normal;opacity:.6;margin-left:4px;font-size:11px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+/* forms */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.form.g3f{grid-template-columns:1fr 1fr 1fr}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.form label input,.form label select,.form label textarea{text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:400;width:100%}
+.form .span2{grid-column:span 2}.form .span3{grid-column:1/-1}
+.form .hint{font-size:11.5px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
+label.chk{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:500!important;color:var(--text)!important;cursor:pointer}
+label.chk input{width:auto!important;min-height:0}
+fieldset{border:1px solid var(--rule);border-radius:4px;padding:12px 14px 14px;margin:14px 0 0}
+legend{font-family:var(--serif);font-weight:700;color:var(--ink);padding:0 6px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,28,24,.55);display:flex;align-items:flex-start;justify-content:center;z-index:50;padding:40px 16px;overflow-y:auto}
+.modal .box{background:var(--sheet);border-radius:4px;max-width:560px;width:100%;padding:22px 24px;border-top:5px solid var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.modal .box.wide{max-width:780px}
+.modal .box h2{margin-bottom:4px}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--rule)}
+.modal .foot .l{margin-right:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:3px;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:600;border-left:4px solid var(--brass)}
+.banner{background:var(--brass-l);color:var(--brass-d);text-align:center;padding:8px 14px;font-weight:600;font-size:13px;border-bottom:1px solid var(--rule)}
+.banner a{color:var(--ink);margin-left:8px;cursor:pointer;text-decoration:underline}
+.banner.bad{background:var(--bad-l);color:var(--bad)}
+.note{background:var(--brass-l);border-left:3px solid var(--brass);padding:10px 14px;border-radius:0 3px 3px 0;font-size:13px;margin:10px 0}
+.note.ok{background:var(--ok-l);border-color:var(--ok)}
+.note.bad{background:var(--bad-l);border-color:var(--bad)}
+/* receipt thumb */
+.rthumb{width:42px;height:42px;border:1px solid var(--rule);border-radius:3px;object-fit:cover;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);cursor:pointer;vertical-align:middle}
+.clip{display:inline-flex;width:18px;height:18px;color:var(--brass-d);vertical-align:-3px}
+.rview{max-width:100%;max-height:70vh;display:block;margin:0 auto;border:1px solid var(--rule)}
+/* schedule E form */
+.sche{font-family:var(--serif)}
+.sche td{padding:7px 10px}
+.sche td.ln{width:46px;font-family:var(--num);color:var(--brass-d);font-weight:700;text-align:center;border-right:1px solid var(--rule)}
+.sche tr.k td{background:var(--rule2)}
+.sche td.amt{font-family:var(--num)}
+.sche .colp{min-width:120px}
+/* chart */
+.chart svg text{font-family:var(--sans)}
+/* depr */
+.dep td{font-size:13px}
+/* mobile bottom bar */
+.mbar,.mhead{display:none}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none}
+.drawer.open{display:block}
+.drawer .pane{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);border-radius:10px 10px 0 0;padding:10px 10px calc(16px + env(safe-area-inset-bottom));max-height:80vh;overflow-y:auto;border-top:5px solid var(--brass)}
+.drawer .pane a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-bottom:1px dashed var(--rule);text-decoration:none;color:var(--text);font-weight:600;cursor:pointer}
+.drawer .pane a svg{width:20px;height:20px;color:var(--ink3)}
+.drawer .pane a.on{color:var(--brass-d)}
+/* welcome & gate */
+.welcome,.gate{position:fixed;inset:0;background:var(--ink);z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.welcome:before,.gate:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(transparent 0 31px,rgba(255,255,255,.035) 31px 32px);pointer-events:none}
+.wbox{background:var(--sheet);max-width:640px;width:100%;border-radius:4px;overflow:hidden;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.wtop{padding:26px 30px 18px;border-bottom:2px solid var(--ink);position:relative}
+.wtop .eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--brass-d);font-weight:700}
+.wtop h2{font-size:30px;margin:6px 0 6px}
+.wtop p{color:var(--muted);margin:0}
+.wtop .stamp{position:absolute;right:28px;top:26px}
+.wbody{padding:20px 30px}
+.wfoot{display:flex;gap:8px;align-items:center;padding:14px 30px 22px}
+.wfoot .dots{margin-right:auto;display:flex;gap:6px}
+.wfoot .dots i{width:22px;height:4px;background:var(--rule);border-radius:2px}
+.wfoot .dots i.on{background:var(--brass)}
+.wsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wstep{border-top:2px solid var(--ink);padding-top:10px}
+.wstep .n{font-family:var(--serif);font-size:26px;color:var(--brass);line-height:1}
+.wstep b{display:block;margin:4px 0 2px;font-family:var(--serif);font-size:15.5px;color:var(--ink)}
+.wstep span{font-size:13px;color:var(--muted)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.look{border:2px solid var(--rule);border-radius:4px;cursor:pointer;overflow:hidden;background:#fff}
+.look.on{border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-l)}
+.look .sw{height:70px;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.look .sw i{display:block;height:5px;width:55%;border-radius:1px;background:rgba(255,255,255,.55)}
+.look .sw u{display:block;height:14px;width:40%;border-radius:2px}
+.look span{display:block;padding:8px;font-weight:700;font-size:13px;text-align:center;font-family:var(--serif)}
+.wfeat{display:grid;grid-template-columns:34px 1fr;gap:12px 12px;align-items:start}
+.wfeat .ic{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ink)}
+.gate .wbox{max-width:440px;padding:28px;text-align:center}
+.gate input{width:100%;text-align:center;font-family:var(--num);font-size:18px;letter-spacing:2px;margin:14px 0 8px;text-transform:uppercase}
+.gate .btn{width:100%;justify-content:center;margin-top:8px}
+.gate .err{color:var(--bad);min-height:20px;font-size:13px}
+.gate .ios{background:var(--brass-l);border-radius:3px;padding:10px;font-size:13px;margin-top:14px;text-align:left}
+/* tour */
+.tour-block{position:fixed;inset:0;z-index:80}
+.tour-hole{position:fixed;z-index:81;border-radius:4px;box-shadow:0 0 0 9999px rgba(18,26,22,.62);outline:2px solid var(--brass);pointer-events:none;transition:all .2s}
+.tour-tip{position:fixed;z-index:82;width:330px;background:var(--sheet);border-radius:4px;padding:16px 18px;border-top:4px solid var(--brass);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.tour-tip .k{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--brass-d);font-weight:700}
+.tour-tip h3{margin:4px 0 6px}
+.tour-tip p{font-size:13.5px;color:var(--muted)}
+.tour-tip .bar{height:3px;background:var(--rule2);margin:-16px -18px 12px}
+.tour-tip .bar i{display:block;height:100%;background:var(--ink)}
+/* print */
+#print{display:none}
+@media print{
+ body.printing>*:not(#print){display:none!important}
+ body.printing #print{display:block}
+ body{background:#fff}
+ @page{size:Letter;margin:.55in}
+}
+.doc{font-family:var(--serif);color:#111;max-width:7.4in;margin:0 auto}
+.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px double #111;padding-bottom:10px;margin-bottom:16px}
+.doc h1{font-size:24pt;margin:0;color:#111}
+.doc .meta{font-family:var(--sans);font-size:9.5pt;color:#444;text-align:right}
+.doc table{font-size:10.5pt}
+.doc th{color:#333;border-bottom:1.5px solid #111}
+.doc td{border-bottom:1px solid #ddd}
+.doc .sig{margin-top:40px;display:flex;gap:40px;font-family:var(--sans);font-size:9.5pt}
+.doc .sig div{flex:1;border-top:1px solid #111;padding-top:4px}
+.doc .stamp{transform:rotate(-8deg);font-size:18pt;padding:4px 14px}
+.doc .small{font-family:var(--sans)}
+.doc.pb{page-break-after:always}
+.doc .rcp{border:2px solid #111;padding:18px 22px;margin-bottom:24px;position:relative}
+/* ---------- responsive ---------- */
+@media (max-width:1000px){.g2,.g2e,.g3{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr}.hero .side{border-left:0;border-top:1px dashed rgba(255,255,255,.22);padding:14px 0 0}.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px dashed var(--rule)}.rr{grid-template-columns:minmax(0,1fr) 100px 120px}.rr .c2,.rr .c3{display:none}}
+@media (max-width:760px){
+ body{font-size:15px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .mast,.tabs{display:none}
+ .mhead{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:30}
+ .mhead b{font-family:var(--serif);font-size:18px;display:block;line-height:1}
+ .mhead small{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--brass-l);opacity:.8}
+ .mhead select{margin-left:auto;max-width:44%;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22);min-height:34px;padding:5px 8px;font-size:13px}
+ .mhead select option{color:#000}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:2px solid var(--ink);z-index:30;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .mbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--muted);padding:6px 0;text-decoration:none;cursor:pointer;letter-spacing:.3px}
+ .mbar a svg{width:22px;height:22px}
+ .mbar a.on{color:var(--ink)}
+ .mbar a.on svg{color:var(--brass-d)}
+ .mbar a.fab{flex:none;width:58px}
+ .mbar a.fab span{width:46px;height:46px;border-radius:50%;background:var(--brass);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-22px;border:3px solid var(--sheet);box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+ main{padding:16px 12px 40px}
+ h1{font-size:25px}
+ .ph{margin-bottom:16px}
+ .ph .row{margin-left:0;width:100%}
+ .sheet{padding:14px 14px}
+ .hero{padding:18px}
+ .hero .big{font-size:36px}
+ .kpi{padding:12px}
+ .kpi .v{font-size:21px}
+ .form,.form.g3f{grid-template-columns:1fr}
+ .form .span2{grid-column:auto}
+ .rr{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+ .rr .c4{display:flex;justify-content:flex-end;align-items:center}
+ .rr>div:nth-child(5){align-self:center}
+ .rr.head{display:none}
+ .modal{padding:0;align-items:flex-end}
+ .modal .box{border-radius:10px 10px 0 0;max-height:92vh;overflow-y:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+ .wsteps,.looks{grid-template-columns:1fr}
+ .wtop{padding:20px}.wbody{padding:16px 20px}.wfoot{padding:12px 20px 18px;flex-wrap:wrap}
+ .wtop .stamp{display:none}
+ .tour-tip{left:10px!important;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));top:auto!important}
+ .hm{display:none!important}
+ .mo{display:block}
+ th.mo,td.mo{display:table-cell}
+ table.mcards thead{display:none}
+ table.mcards tr{display:grid;grid-template-columns:1fr auto;padding:10px 2px;border-bottom:1px solid var(--rule2)}
+ table.mcards td{border:0;padding:1px 4px}
+ table.mcards td.hm{display:none}
+ table.mcards tr.tot{border-top:2px solid var(--ink)}
+}
+
+</style>
+</head>
+<body>
+<script>
+"use strict";
+/* Toolsian Landlord Ledger: rent roll, tenants, expenses, mileage, depreciation and Schedule E. */
+const APP_VERSION="1.0";
+const KEY="toolsian-landlord-v1";
+const LOOK_KEY="toolsian-landlord-look";
+const UNLOCK_KEY="toolsian-landlord-unlocked";
+const UNLOCK_HASH="bcccd7a2cbc77831dd089268de5c937a99d9d9bfea3ddf61a05ade0df1e96aa7";
+const LOCALHOST=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const HOSTED=/^https?:$/.test(location.protocol)&&(!LOCALHOST||/[?&]hosted=1/.test(location.search));
+let DEMO_SESSION=false;
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{if(v===""||v==null)return null;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isFinite(n)?n:null;};
+const r2=n=>Math.round((n||0)*100)/100;
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const [y,m,d]=String(s).slice(0,10).split("-").map(Number);return new Date(y,(m||1)-1,d||1);};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d);};
+const diffDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const ym=s=>String(s).slice(0,7);
+const thisMonth=()=>today().slice(0,7);
+const addMonths=(m,n)=>{let [y,mo]=m.split("-").map(Number);mo+=n;while(mo>12){mo-=12;y++;}while(mo<1){mo+=12;y--;}return y+"-"+pad(mo);};
+const daysIn=m=>{const [y,mo]=m.split("-").map(Number);return new Date(y,mo,0).getDate();};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmtD=s=>{if(!s)return"";const d=pd(s);return MON[d.getMonth()]+" "+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?", "+d.getFullYear():"");};
+const fmtDY=s=>{if(!s)return"";const d=pd(s);return MON[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();};
+const fmtM=m=>{const [y,mo]=m.split("-").map(Number);return MON[mo-1]+" "+y;};
+const fmtML=m=>{const [y,mo]=m.split("-").map(Number);return MONL[mo-1]+" "+y;};
+const relDays=n=>n===0?"today":n===1?"tomorrow":n===-1?"yesterday":n>0?"in "+n+" days":Math.abs(n)+" days ago";
+const money=(n,d)=>{if(n==null||!isFinite(n))return"–";const c=st().currency||"$";const neg=n<-0.004;const v=Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});return(neg?"−":"")+c+v;};
+const money0=n=>money(n,0);
+
+/* ---------- IRS Schedule E, lines 3 and 5–19 ---------- */
+const CATS=[
+ ["adv","Advertising",5,"Listing sites, signs, tenant screening ads"],
+ ["auto","Auto and travel",6,"Mileage log is added here automatically"],
+ ["clean","Cleaning and maintenance",7,"Lawn, snow, pest control, cleaning between tenants"],
+ ["comm","Commissions",8,"Leasing or broker commissions"],
+ ["ins","Insurance",9,"Landlord / dwelling policy, umbrella share"],
+ ["legal","Legal and other professional fees",10,"Attorney, tax preparer, bookkeeping, eviction filing"],
+ ["mgmt","Management fees",11,"Property manager percentage and leasing fees"],
+ ["mort","Mortgage interest",12,"Interest only, from Form 1098. Not principal"],
+ ["oint","Other interest",13,"Interest on other loans or cards used for the rental"],
+ ["rep","Repairs",14,"Fixes that keep it running. Big upgrades go in Improvements"],
+ ["sup","Supplies",15,"Small items, light bulbs, locks, filters"],
+ ["tax","Taxes",16,"Property tax. Not your income tax"],
+ ["util","Utilities",17,"Water, trash, gas, electric you pay for tenants"],
+ ["oth","Other",19,"HOA dues, software, bank fees, travel not by car"]
+];
+const CAT=Object.fromEntries(CATS.map(c=>[c[0],c]));
+const catName=k=>(CAT[k]||[0,"Other"])[1];
+const PTYPES=[["sfh","Single-family house"],["multi","Multi-unit (duplex, triplex…)"],["condo","Condo or townhouse"],["str","Short-term rental"],["other","Other"]];
+const PCOLORS=["#2F6B4F","#B5832A","#3C5A8A","#A8452F","#6C4E8A","#3F7F86","#8A6A3C"];
+const METHODS=["Bank transfer","Zelle","Check","Cash","Venmo","Cash App","PayPal","Money order","Portal","Other"];
+const LIVES=[[27.5,"27.5 years (building, roof, HVAC, remodels)"],[15,"15 years (fences, driveways, landscaping)"],[7,"7 years (furniture in furnished rentals)"],[5,"5 years (appliances, carpet)"]];
+/* IRS business standard mileage rates per mile */
+const MILE_RATES={2024:0.67,2025:0.70,2026:0.725};
+
+let S,saveFail=false;
+function blank(){return{v:1,settings:{currency:"$",owner:"",company:"",phone:"",email:"",address:"",grace:5,lateFee:50,lateMode:"flat",dueDay:1,mileRates:{},onboarded:false,toured:false,demo:false,lastBackup:null,receiptNote:"Thank you. Please keep this receipt for your records.",nec:2000},properties:[],leases:[],payments:[],charges:[],expenses:[],trips:[],reminders:[]};}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(blank(),o);S.settings=Object.assign(blank().settings,o.settings||{});return;}}catch(e){console.warn(e);}S=blank();}
+function save(){if(DEMO_SESSION)return;try{localStorage.setItem(KEY,JSON.stringify(S));saveFail=false;}catch(e){if(!saveFail){saveFail=true;alertBox("Couldn't save","Your browser refused to save. Storage may be full or blocked (private browsing). Save a backup file from Settings now.");}}}
+const st=()=>S.settings;
+const propById=id=>S.properties.find(p=>p.id===id);
+const leaseById=id=>S.leases.find(l=>l.id===id);
+const unitById=id=>{for(const p of S.properties)for(const u of p.units||[])if(u.id===id)return Object.assign({prop:p},u);return null;};
+const unitLabel=id=>{const u=unitById(id);if(!u)return"–";return(u.prop.units.length>1?u.prop.name+" · "+u.name:u.prop.name);};
+const propName=id=>id==="shared"?"All properties (split)":(propById(id)||{}).name||"–";
+const allUnits=()=>S.properties.flatMap(p=>(p.units||[]).map(u=>Object.assign({prop:p},u)));
+const mileRate=y=>{const c=st().mileRates&&st().mileRates[y];return c!=null&&c!==""?+c:(MILE_RATES[y]!=null?MILE_RATES[y]:MILE_RATES[Math.max(...Object.keys(MILE_RATES).map(Number))]);};
+
+/* ---------- leases & rent ---------- */
+const leaseActiveIn=(l,m)=>ym(l.start)<=m&&(!l.end||ym(l.end)>=m||l.mtm)&&(!l.moveOut||ym(l.moveOut)>=m);
+const leaseFor=(unit,m)=>S.leases.filter(l=>l.unit===unit&&leaseActiveIn(l,m)).sort((a,b)=>b.start.localeCompare(a.start))[0]||null;
+const tenantShort=l=>l?String(l.names||"Tenant").split(/,|&| and /)[0].trim():"";
+/* rent charged for a lease in a month (prorates first/last partial months when asked) */
+function rentFor(l,m){if(!leaseActiveIn(l,m))return 0;let r=+l.rent||0;const dm=daysIn(m);
+ if(l.prorate){if(ym(l.start)===m&&+l.start.slice(8)>1)r=r*(dm-+l.start.slice(8)+1)/dm;const out=l.moveOut||(!l.mtm&&l.end);if(out&&ym(out)===m&&+out.slice(8)<dm)r=r*(+out.slice(8))/dm;}
+ return r2(r);}
+const chargesFor=(l,m)=>S.charges.filter(c=>c.lease===l.id&&c.m===m);
+const paidFor=(l,m)=>r2(S.payments.filter(p=>p.lease===l.id&&p.m===m&&p.kind!=="deposit").reduce((a,p)=>a+(+p.amt||0),0));
+const dueDate=(l,m)=>m+"-"+pad(Math.min(daysIn(m),+l.dueDay||st().dueDay||1));
+function monthStatus(l,m){
+ const rent=rentFor(l,m);const extra=r2(chargesFor(l,m).reduce((a,c)=>a+(+c.amt||0),0));const due=r2(rent+extra);const paid=paidFor(l,m);const bal=r2(due-paid);
+ const dd=dueDate(l,m);const t=today();const grace=l.grace!=null&&l.grace!==""?+l.grace:st().grace;let s;
+ if(due<=0)s="none";else if(bal<=0)s="paid";else if(t>addDays(dd,grace))s=paid>0?"partial-late":"late";else if(paid>0)s="partial";else if(t>=dd)s="due";else s="upcoming";
+ return{rent,extra,due,paid,bal,dd,s,lateDays:Math.max(0,diffDays(addDays(dd,grace),t))};}
+const STAMP={paid:["Paid","ok"],late:["Late","bad"],"partial-late":["Part · late","bad"],partial:["Partial","warn"],due:["Due","warn"],upcoming:["Upcoming","mute"],vacant:["Vacant","mute"],none:["–","mute"]};
+/* running ledger of a lease: charges (rent + extras) and payments */
+function leaseLedger(l){const rows=[];const end=[thisMonth(),l.moveOut?ym(l.moveOut):null,l.end&&!l.mtm?ym(l.end):null].filter(Boolean).sort()[0];
+ for(let m=ym(l.start);m<=end;m=addMonths(m,1)){const r=rentFor(l,m);if(r)rows.push({d:dueDate(l,m),t:"Rent "+fmtM(m),ch:r,m});chargesFor(l,m).forEach(c=>rows.push({d:c.d||dueDate(l,m),t:c.t+" ("+fmtM(m)+")",ch:+c.amt,m,cid:c.id}));}
+ S.payments.filter(p=>p.lease===l.id&&p.kind!=="deposit").forEach(p=>rows.push({d:p.d,t:"Payment"+(p.method?" · "+p.method:"")+(p.m?" for "+fmtM(p.m):""),pay:+p.amt,pid:p.id}));
+ rows.sort((a,b)=>a.d.localeCompare(b.d)||(a.ch?-1:1));let bal=0;rows.forEach(r=>{bal=r2(bal+(r.ch||0)-(r.pay||0));r.bal=bal;});return rows;}
+const leaseBalance=l=>{const L=leaseLedger(l);return L.length?L[L.length-1].bal:0;};
+/* apply late fee for a month if missing */
+function lateFeeAmt(l,m){const fee=l.lateFee!=null&&l.lateFee!==""?+l.lateFee:+st().lateFee;if(!fee)return 0;return(l.lateMode||st().lateMode)==="pct"?r2(rentFor(l,m)*fee/100):fee;}
+const hasLateFee=(l,m)=>S.charges.some(c=>c.lease===l.id&&c.m===m&&c.late);
+
+/* ---------- money in a year ---------- */
+const inYear=(d,y)=>String(d).slice(0,4)===String(y);
+const propOfLease=l=>{const u=unitById(l.unit);return u?u.prop.id:null;};
+function rentIncome(y,prop){/* cash basis: rent & charges paid in year (deposits excluded unless kept) */
+ return r2(S.payments.filter(p=>inYear(p.d,y)&&p.kind!=="deposit"&&(!prop||propOfLease(leaseById(p.lease)||{})===prop)).reduce((a,p)=>a+(+p.amt||0),0));}
+const nProps=()=>Math.max(1,S.properties.length);
+/* share of an expense for property p (shared expenses split evenly) */
+const expShare=(e,p)=>!p?+e.amt||0:e.prop===p?+e.amt||0:e.prop==="shared"?(+e.amt||0)/nProps():0;
+const expsIn=(y,prop)=>S.expenses.filter(e=>inYear(e.d,y)&&!e.cap&&(!prop||e.prop===prop||e.prop==="shared"));
+function milesIn(y,prop){return S.trips.filter(t=>inYear(t.d,y)&&(!prop||t.prop===prop||t.prop==="shared")).reduce((a,t)=>a+(t.prop==="shared"&&prop?(+t.miles||0)/nProps():(+t.miles||0)),0);}
+/* depreciation: straight line, mid-month convention (estimate for Schedule E line 18) */
+function deprAsset(basis,inService,life,y){if(!basis||!inService||!life)return 0;const s=pd(inService);const sy=s.getFullYear();if(y<sy)return 0;const yearly=basis/life;
+ const firstFrac=(12-s.getMonth()-0.5)/12;if(y===sy)return r2(yearly*firstFrac);
+ const left=life-(firstFrac+(y-sy-1));return r2(yearly*Math.max(0,Math.min(1,left)));}
+const propBasis=p=>Math.max(0,(+p.price||0)+(+p.closing||0)-(+p.land||0));
+function deprFor(p,y){if(!p)return 0;let t=deprAsset(propBasis(p),p.inService||p.bought,27.5,y);
+ for(const e of S.expenses.filter(e=>e.cap&&e.prop===p.id))t+=deprAsset(+e.amt||0,e.d,+e.life||27.5,y);return r2(t);}
+function schedE(y,prop){
+ const L={};CATS.forEach(c=>L[c[0]]=0);
+ for(const e of expsIn(y,prop))L[e.cat in L?e.cat:"oth"]+=expShare(e,prop);
+ const miles=milesIn(y,prop);const mileAmt=r2(miles*mileRate(y));L.auto+=mileAmt;
+ for(const k in L)L[k]=r2(L[k]);
+ const rents=rentIncome(y,prop);const depr=prop?deprFor(propById(prop),y):r2(S.properties.reduce((a,p)=>a+deprFor(p,y),0));
+ const exp=r2(Object.values(L).reduce((a,b)=>a+b,0));const total=r2(exp+depr);
+ return{L,rents,depr,miles,mileAmt,exp,total,net:r2(rents-total),cash:r2(rents-exp)};}
+function monthly(y,prop){return MON.map((n,i)=>{const m=y+"-"+pad(i+1);
+ const inc=S.payments.filter(p=>ym(p.d)===m&&p.kind!=="deposit"&&(!prop||propOfLease(leaseById(p.lease)||{})===prop)).reduce((a,p)=>a+(+p.amt||0),0);
+ const out=S.expenses.filter(e=>ym(e.d)===m&&!e.cap).reduce((a,e)=>a+expShare(e,prop),0)+S.trips.filter(t=>ym(t.d)===m&&(!prop||t.prop===prop||t.prop==="shared")).reduce((a,t)=>a+(t.prop==="shared"&&prop?t.miles/nProps():+t.miles)*mileRate(y),0);
+ return{l:n,a:r2(inc),b:r2(out),m};});}
+/* default tax year: last year until the end of April */
+const taxYearDefault=()=>{const d=new Date();return d.getMonth()<=3?d.getFullYear()-1:d.getFullYear();};
+const yearsWithData=()=>{const s=new Set([new Date().getFullYear(),taxYearDefault()]);[...S.payments,...S.expenses,...S.trips].forEach(x=>x.d&&s.add(+x.d.slice(0,4)));return[...s].sort((a,b)=>b-a);};
+/* 1099-NEC: contractors paid >= threshold in a year */
+function contractors(y){const m={};S.expenses.filter(e=>inYear(e.d,y)&&e.payee&&["rep","clean","mgmt","legal","comm"].includes(e.cat)).forEach(e=>{const k=e.payee.trim();m[k]=(m[k]||0)+(+e.amt||0);});return Object.entries(m).map(([n,a])=>({n,a:r2(a)})).sort((a,b)=>b.a-a.a);}
+
+/* ---------- receipts (photos) in IndexedDB ---------- */
+const RC={db:null,ok:true,
+ open(){return new Promise(res=>{if(this.db)return res(this.db);try{const rq=indexedDB.open("toolsian-landlord-receipts",1);rq.onupgradeneeded=()=>rq.result.createObjectStore("r",{keyPath:"id"});rq.onsuccess=()=>{this.db=rq.result;res(this.db);};rq.onerror=()=>{this.ok=false;res(null);};}catch(e){this.ok=false;res(null);}});},
+ async put(id,data){if(DEMO_SESSION){this.mem[id]=data;return true;}const db=await this.open();if(!db)return false;return new Promise(r=>{const t=db.transaction("r","readwrite");t.objectStore("r").put({id,data});t.oncomplete=()=>r(true);t.onerror=()=>r(false);});},
+ async get(id){if(this.mem[id])return this.mem[id];const db=await this.open();if(!db)return null;return new Promise(r=>{const q=db.transaction("r").objectStore("r").get(id);q.onsuccess=()=>r(q.result?q.result.data:null);q.onerror=()=>r(null);});},
+ async del(id){delete this.mem[id];const db=await this.open();if(!db)return;db.transaction("r","readwrite").objectStore("r").delete(id);},
+ async all(){const db=await this.open();if(!db)return[];return new Promise(r=>{const q=db.transaction("r").objectStore("r").getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([]);});},
+ async clear(){const db=await this.open();if(!db)return;db.transaction("r","readwrite").objectStore("r").clear();},
+ mem:{}};
+function shrinkImage(file,max){return new Promise((res,rej)=>{if(file.type==="application/pdf"){const rd=new FileReader();rd.onload=()=>res(rd.result);rd.onerror=rej;rd.readAsDataURL(file);return;}
+ const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,(max||1600)/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",0.78));};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("img"));};img.src=url;});}
+
+/* ---------- demo ---------- */
+function demoData(){
+ const D=blank();const s=D.settings;Object.assign(s,{owner:"Jordan Avery",company:"Avery Rentals LLC",phone:"(555) 214-8830",email:"jordan@averyrentals.com",address:"PO Box 118, Columbus, OH 43215",onboarded:true,demo:true});
+ const now=thisMonth();const y=+now.slice(0,4);const yr=k=>(y-k)+"";
+ const P=(name,address,type,color,units,o)=>{const p=Object.assign({id:uid(),name,address,type,color,units:units.map(n=>({id:uid(),name:n}))},o);D.properties.push(p);return p;};
+ const a=P("Maple St Duplex","412 Maple St, Columbus, OH","multi",PCOLORS[0],["Unit A","Unit B"],{bought:yr(4)+"-06-15",price:248000,closing:4200,land:52000,loan:"Huntington · 6.1%"});
+ const b=P("Cedar Court House","88 Cedar Ct, Westerville, OH","sfh",PCOLORS[1],["Main"],{bought:yr(2)+"-03-02",price:312000,closing:5100,land:68000,loan:"Chase · 6.8%"});
+ const c=P("Elm Ave Condo","1550 Elm Ave #3C, Columbus, OH","condo",PCOLORS[2],["Main"],{bought:yr(6)+"-10-20",price:176000,closing:3100,land:30000,hoa:310});
+ const L=(unit,names,start,end,rent,dep,o)=>{const l=Object.assign({id:uid(),unit,names,start,end,rent,deposit:dep,dueDay:1,phone:"",email:"",prorate:true},o);D.leases.push(l);return l;};
+ const start=addMonths(now,-13);
+ const sw=addMonths(now,-6);const l1=L(a.units[0].id,"Maria Lopez",sw+"-01",addMonths(sw,11)+"-"+pad(daysIn(addMonths(sw,11))),1350,1350,{phone:"(555) 301-4471",email:"maria.l@example.com"});
+ const l0=L(a.units[0].id,"Kevin Brooks",yr(3)+"-08-01",addMonths(sw,-1)+"-"+pad(daysIn(addMonths(sw,-1))),1275,1275,{moveOut:addMonths(sw,-1)+"-"+pad(daysIn(addMonths(sw,-1))),mtm:true});
+ const l2=L(a.units[1].id,"Dan & Priya Shah",yr(2)+"-05-01",yr(1)+"-04-30",1295,1295,{mtm:true,phone:"(555) 301-9902"});
+ const l3=L(b.units[0].id,"The Whitfield family",yr(2)+"-04-15",addMonths(now,1)+"-14",2150,2150,{phone:"(555) 640-1180",email:"whitfields@example.com"});
+ const l4=L(c.units[0].id,"Sam Ortega",yr(2)+"-11-01",addMonths(now,-1)+"-30",1480,1480,{moveOut:addMonths(now,-1)+"-"+pad(daysIn(addMonths(now,-1)))});
+ const pay=(l,m,d,amt,method)=>D.payments.push({id:uid(),lease:l.id,m,d,amt,method,kind:"rent"});
+ const first=D.leases.map(l=>ym(l.start)).sort()[0];
+ for(let m=first;m<=now;m=addMonths(m,1)){
+  const last=m===now;
+  const R=(l)=>{const dm=daysIn(m);let r=l.rent;if(l.prorate&&ym(l.start)===m&&+l.start.slice(8)>1)r=r*(dm-+l.start.slice(8)+1)/dm;return r2(r);};
+  if(leaseActiveIn(l0,m))pay(l0,m,m+"-03",R(l0),"Check");
+  if(leaseActiveIn(l1,m))pay(l1,m,m+"-01",R(l1),"Zelle");
+  if(leaseActiveIn(l2,m)){if(last){pay(l2,m,m+"-06",700,"Bank transfer");}else if(m===addMonths(now,-3)){pay(l2,m,m+"-09",R(l2)+50,"Bank transfer");D.charges.push({id:uid(),lease:l2.id,m,d:m+"-07",t:"Late fee",amt:50,late:true});}else pay(l2,m,m+"-02",R(l2),"Bank transfer");}
+  if(leaseActiveIn(l3,m)&&!last)pay(l3,m,m+"-01",R(l3),"Bank transfer");
+  if(leaseActiveIn(l4,m))pay(l4,m,m+"-04",R(l4),"Venmo");
+ }
+ D.payments.push({id:uid(),lease:l1.id,m:"",d:addMonths(sw,-1)+"-20",amt:1350,method:"Zelle",kind:"deposit"});
+ D.charges.push({id:uid(),lease:l3.id,m:addMonths(now,-1),d:addMonths(now,-1)+"-12",t:"Water bill-back",amt:64.20});
+ pay(l3,addMonths(now,-1),addMonths(now,-1)+"-15",64.20,"Bank transfer");
+ const E=(d,prop,cat,payee,amt,note,o)=>D.expenses.push(Object.assign({id:uid(),d,prop,cat,payee,amt,note},o));
+ for(let m=start;m<=now;m=addMonths(m,1)){
+  E(m+"-05",a.id,"mort","Huntington Bank",r2(905-(+m.slice(5))*1.8),"Mortgage interest portion");
+  E(m+"-05",b.id,"mort","Chase",r2(1240-(+m.slice(5))*2.1),"Mortgage interest portion");
+  E(m+"-10",c.id,"oth","Elm Ave HOA",310,"HOA dues");
+  E(m+"-18",a.id,"util","City of Columbus Utilities",r2(118+((+m.slice(5))%4)*9.5),"Water & sewer");
+  if(+m.slice(5)%2===0)E(m+"-22",b.id,"clean","GreenEdge Lawn Care",140,"Lawn service");
+  E(m+"-28","shared","oth","Bank",12,"Rental checking fee");
+ }
+ const mm=k=>addMonths(now,-k);
+ E(mm(11)+"-14",a.id,"ins","State Farm",1420,"Landlord policy, annual");
+ E(mm(9)+"-03",b.id,"ins","Allstate",1685,"Dwelling policy, annual");
+ E(mm(8)+"-30",a.id,"tax","Franklin County Treasurer",2316,"Property tax, 1st half");
+ E(mm(2)+"-20",a.id,"tax","Franklin County Treasurer",2316,"Property tax, 2nd half");
+ E(mm(7)+"-25",b.id,"tax","Franklin County Treasurer",2894,"Property tax, 1st half");
+ E(mm(1)+"-22",b.id,"tax","Franklin County Treasurer",2894,"Property tax, 2nd half");
+ E(mm(6)+"-11",a.id,"rep","Buckeye Plumbing",385,"Kitchen drain, Unit B",{receipt:true});
+ E(mm(5)+"-02",c.id,"rep","Ace Handyman Co.",1240,"Drywall + paint after move-out",{receipt:true});
+ E(mm(4)+"-16",b.id,"rep","Ace Handyman Co.",960,"Deck boards and railing");
+ E(mm(3)+"-09",a.id,"sup","Home Depot",142.37,"Smoke detectors, filters",{receipt:true});
+ E(mm(1)+"-05",c.id,"adv","Zillow Rental Manager",39.99,"Listing boost");
+ E(mm(1)+"-08",c.id,"adv","Tenant screening",35,"Background check, 1 applicant");
+ E(mm(10)+"-12","shared","legal","Morgan CPA",650,"Tax prep");
+ E(mm(4)+"-21",a.id,"rep","Ace Handyman Co.",425,"Gutter repair");
+ E(mm(2)+"-14",b.id,"rep","CoolAir HVAC",310,"Furnace service");
+ E(mm(6)+"-28",a.id,"rep","Buckeye Roofing",9800,"New roof",{cap:true,life:27.5});
+ E(mm(3)+"-15",c.id,"rep","Lowe's",1149,"New refrigerator",{cap:true,life:5});
+ const T=(d,prop,purpose,miles)=>D.trips.push({id:uid(),d,prop,purpose,miles});
+ for(let k=0;k<=12;k+=1){T(mm(k)+"-0"+(1+k%8),[a.id,b.id,c.id][k%3],["Rent pickup and inspection","Meet plumber","Home Depot run","Showing","Lawn check"][k%5],[14.2,22.6,9.8,31.4,12][k%5]);}
+ D.reminders.push({id:uid(),d:addDays(today(),9),t:"Renew Cedar Court lease or send notice",prop:b.id});
+ D.reminders.push({id:uid(),d:addDays(today(),20),t:"Smoke detector check, Maple St",prop:a.id});
+ D.reminders.push({id:uid(),d:(y+1)+"-01-31",t:"Send 1099-NEC forms to contractors",prop:""});
+ return D;}
+
+/* ---------- UI shell ---------- */
+const UI={view:"home",prop:"",month:null,rollMode:"month",year:null,lease:null,propOpen:null,expCat:"",q:"",expYear:null,tenFilter:"current"};
+const VIEWS=[["home","Overview"],["rent","Rent roll"],["tenants","Tenants & leases"],["expenses","Expenses"],["miles","Mileage"],["props","Properties"],["tax","Tax time"],["settings","Settings"],["help","Help"]];
+const ICONS={
+ home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+ rent:'<rect x="3" y="4" width="18" height="17" rx="1"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m8.5 15 2.2 2.2L15.5 12.5"/>',
+ tenants:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.6c2 .7 3.2 2.5 3.5 5.4"/>',
+ expenses:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ miles:'<path d="M4 19 9 5M20 19 15 5M12 6v2M12 11v2M12 16v2"/>',
+ props:'<path d="M3 21h18M5 21V8l5-4 5 4v13M15 21V12h4v9"/><path d="M8 11h4M8 15h4"/>',
+ tax:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6M10 8h2"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>',
+ more:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ clip:'<path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7.1"/>',
+ print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/>',
+ dl:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>'
+};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||""}</svg>`;
+const THEMES={evergreen:{n:"Evergreen",ink:"#1E3A2F",acc:"#B5832A",paper:"#F4EFE3"},harbor:{n:"Harbor",ink:"#1D3049",acc:"#C0703A",paper:"#EFF1F3"},brick:{n:"Brick & Brass",ink:"#4A2420",acc:"#C79A3B",paper:"#F6F0EA"}};
+let LOOK={theme:"evergreen"};try{Object.assign(LOOK,JSON.parse(localStorage.getItem(LOOK_KEY)||"{}"));}catch(e){}
+const T_=()=>THEMES[LOOK.theme]||THEMES.evergreen;
+function applyLook(){Object.keys(THEMES).forEach(k=>document.body.classList.remove("th-"+k));document.body.classList.add("th-"+(THEMES[LOOK.theme]?LOOK.theme:"evergreen"));const m=$("meta[name=theme-color]");if(m)m.content=T_().ink;}
+function setLook(k){LOOK.theme=k;try{localStorage.setItem(LOOK_KEY,JSON.stringify(LOOK));}catch(e){}applyLook();}
+/* logo: a house gable over ledger lines, in brass on ink */
+const LOGO=s=>{const t=T_();return`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="12" fill="${t.ink}" stroke="${t.acc}" stroke-width="3"/><path d="M20 46 50 21l30 25" fill="none" stroke="${t.acc}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 55h40M30 66h40M30 77h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`;};
+const HOUSE=`<svg viewBox="0 0 120 78" fill="none" stroke="#fff" stroke-width="3"><path d="M6 78V40L40 12l34 28v38"/><path d="M74 78V30h40v48"/><path d="M30 78V56h20v22M84 42h8v8h-8zM98 42h8v8h-8zM84 58h8v8h-8zM98 58h8v8h-8z"/></svg>`;
+
+function shell(){
+ document.body.insertAdjacentHTML("afterbegin",`
+<div id="banner"></div>
+<header class="mhead noprint"><span class="lg" data-s="32"></span><div><b>Landlord Ledger</b><small>by Toolsian</small></div><select data-prop-pick aria-label="Property"></select></header>
+<div class="mast noprint"><div class="in"><div class="brand"><span class="lg" data-s="44"></span><div><b>Landlord Ledger</b><small>Toolsian · rent · repairs · taxes</small></div></div><div class="pick"><label>Showing</label><select data-prop-pick aria-label="Property"></select><button class="tourbtn" data-act="tour">Tour</button></div></div></div>
+<nav class="tabs noprint"><div class="in" id="tabs"></div></nav>
+<main><div id="view"></div><footer class="noprint"><span>Toolsian Landlord Ledger v${APP_VERSION}</span><span>Private: everything stays on this device. Not tax advice.</span></footer></main>
+<nav class="mbar noprint" id="mbar"></nav><div class="drawer" id="drawer"></div><div id="print"></div>`);
+ $("#tabs").addEventListener("click",e=>{const a=e.target.closest("a[data-v]");if(a)go(a.dataset.v);});
+ $("#mbar").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.dataset.v==="more")$("#drawer").classList.add("open");else if(a.dataset.v==="add")quickAdd();else go(a.dataset.v);});
+ $("#drawer").addEventListener("click",e=>{const dr=$("#drawer");if(e.target===dr){dr.classList.remove("open");return;}const a=e.target.closest("a");if(!a)return;dr.classList.remove("open");if(a.dataset.tour)startTour();else if(a.dataset.v)go(a.dataset.v);});
+}
+function go(v){if(v!==UI.view)UI.q="";UI.view=v;UI.lease=null;UI.propOpen=null;render();window.scrollTo(0,0);}
+function chrome(){
+ $$(".lg").forEach(e=>e.innerHTML=LOGO(+e.dataset.s));
+ $("#tabs").innerHTML=VIEWS.filter(v=>v[0]!=="help").map(([k,l])=>`<a data-v="${k}" class="${UI.view===k?"on":""}">${ic(k)}${l}</a>`).join("")+`<a data-v="help" class="${UI.view==="help"?"on":""}" style="margin-left:auto">${ic("help")}Help</a>`;
+ const tabs=[["home","Overview"],["rent","Rent"],["add",""],["expenses","Expenses"],["more","More"]];const main=["home","rent","expenses"];
+ $("#mbar").innerHTML=tabs.map(([k,l])=>k==="add"?`<a data-v="add" class="fab" aria-label="Add"><span>${ic("plus")}</span></a>`:`<a data-v="${k}" class="${UI.view===k||(k==="more"&&!main.includes(UI.view))?"on":""}">${ic(k)}${l}</a>`).join("");
+ $("#drawer").innerHTML=`<div class="pane">${VIEWS.map(([k,l])=>`<a data-v="${k}" class="${UI.view===k?"on":""}">${ic(k)}${l}</a>`).join("")}<a data-tour="1">${ic("key")}Take the tour</a></div>`;
+ const opts=`<option value="">All properties</option>`+S.properties.map(p=>`<option value="${p.id}" ${UI.prop===p.id?"selected":""}>${esc(p.name)}</option>`).join("");
+ $$("[data-prop-pick]").forEach(s=>{s.innerHTML=opts;s.value=UI.prop;});
+ $("#banner").innerHTML=DEMO_SESSION?`<div class="banner noprint">Demo mode: try anything, nothing is saved. <a data-act="leave-demo">Unlock with your code</a></div>`:st().demo?`<div class="banner noprint">You're looking at sample rentals. <a data-act="clear-demo">Clear them and add my properties</a></div>`:"";
+}
+function toast(t){const o=$(".toast");o&&o.remove();const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+function modal(html,onMount,wide){closeModal();const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="box${wide?" wide":""}">${html}</div>`;document.body.appendChild(m);m.addEventListener("mousedown",e=>{if(e.target===m)closeModal();});m.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);onMount&&onMount(m);const f=m.querySelector("input:not([type=checkbox]):not([type=file]),select");if(f&&innerWidth>760)f.focus();return m;}
+function closeModal(){const m=$(".modal");m&&m.remove();}
+function alertBox(t,x){modal(`<h2>${esc(t)}</h2><p>${x}</p><div class="foot"><button class="btn" data-close>OK</button></div>`);}
+function confirmBox(t,x,yes,fn,danger){modal(`<h2>${esc(t)}</h2><p>${x}</p><div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn ${danger?"danger":""}" data-yes>${esc(yes)}</button></div>`,m=>{m.querySelector("[data-yes]").onclick=()=>{closeModal();fn();};});}
+function download(name,text,type){const b=text instanceof Blob?text:new Blob([text],{type:type||"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+let printDone=null;
+function endPrint(){document.body.classList.remove("printing");$("#print").innerHTML="";if(printDone)removeEventListener("afterprint",printDone);printDone=null;}
+function printHTML(html){if(printDone)endPrint();$("#print").innerHTML=html;document.body.classList.add("printing");printDone=()=>setTimeout(endPrint,0);addEventListener("afterprint",printDone);setTimeout(()=>window.print(),80);}
+const csvCell=v=>{const s=String(v==null?"":v);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+const toCSV=rows=>rows.map(r=>r.map(csvCell).join(",")).join("\n");
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===","){row.push(f);f="";}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f="";}else f+=c;}if(f||row.length){row.push(f);rows.push(row);}return rows.filter(r=>r.some(x=>x.trim()));}
+function pickFile(accept,fn,asFile){const i=document.createElement("input");i.type="file";i.accept=accept;i.onchange=()=>{const f=i.files[0];if(!f)return;if(asFile){fn(f);return;}const rd=new FileReader();rd.onload=()=>fn(String(rd.result));rd.readAsText(f);};i.click();}
+const stamp=(s,big)=>{const [t,c]=STAMP[s]||STAMP.none;return`<span class="stamp ${c}${big?" big":""}">${t}</span>`;};
+const propDot=id=>{const p=propById(id);return`<i class="dot" style="background:${p?p.color:"#999"}"></i>`;};
+const propOpts=(sel,shared)=>(shared?`<option value="shared" ${sel==="shared"?"selected":""}>All properties (split evenly)</option>`:"")+S.properties.map(p=>`<option value="${p.id}" ${sel===p.id?"selected":""}>${esc(p.name)}</option>`).join("");
+const catOpts=sel=>CATS.map(c=>`<option value="${c[0]}" ${sel===c[0]?"selected":""}>${c[1]}</option>`).join("");
+const unitOpts=sel=>S.properties.map(p=>`<optgroup label="${esc(p.name)}">${p.units.map(u=>`<option value="${u.id}" ${sel===u.id?"selected":""}>${esc(p.units.length>1?p.name+" · "+u.name:p.name)}</option>`).join("")}</optgroup>`).join("");
+
+/* bar chart: income vs expenses by month, with net line */
+function cashChart(data){const W=700,H=220,P={l:52,r:12,t:14,b:28};const mx=Math.max(1,...data.map(d=>Math.max(d.a,d.b)));const bw=(W-P.l-P.r)/data.length;const t=T_();const y=v=>P.t+(1-v/mx)*(H-P.t-P.b);let g="";
+ for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#E4DAC4" ${i?'stroke-dasharray="2 4"':""}/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#6B6A5E">${money(v,0)}</text>`;}
+ const thisM=thisMonth();
+ data.forEach((d,i)=>{const x=P.l+i*bw;const w=Math.min(18,bw/3);const fut=d.m>thisM;
+  g+=`<rect x="${x+bw/2-w-1}" y="${y(d.a)}" width="${w}" height="${H-P.b-y(d.a)}" fill="${t.ink}" opacity="${fut?.25:1}"><title>${d.l}: rent in ${money(d.a)}</title></rect>`;
+  g+=`<rect x="${x+bw/2+1}" y="${y(d.b)}" width="${w}" height="${H-P.b-y(d.b)}" fill="${t.acc}" opacity="${fut?.25:1}"><title>${d.l}: expenses ${money(d.b)}</title></rect>`;
+  g+=`<text x="${x+bw/2}" y="${H-9}" text-anchor="middle" font-size="11" fill="#6B6A5E">${d.l}</text>`;});
+ return`<div class="chart"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}</svg></div><div class="legend"><span><i style="background:${t.ink}"></i>Rent collected</span><span><i style="background:${t.acc}"></i>Expenses (incl. mileage)</span></div>`;}
+
+/* ---------- render ---------- */
+function render(){chrome();const v=UI.view;const f=VIEW_FN[v]||vHome;$("#view").innerHTML=f();afterRender();}
+const VIEW_FN={home:()=>vHome(),rent:()=>vRent(),tenants:()=>UI.lease?vLease():vTenants(),expenses:()=>vExpenses(),miles:()=>vMiles(),props:()=>UI.propOpen?vProp():vProps(),tax:()=>vTax(),settings:()=>vSettings(),help:()=>vHelp()};
+function afterRender(){/* receipt thumbnails */$$("img[data-rc]").forEach(async im=>{const d=await RC.get(im.dataset.rc);if(d&&d.startsWith("data:image"))im.src=d;else{im.replaceWith(Object.assign(document.createElement("span"),{className:"rthumb",textContent:d?"PDF":"–"}));}});}
+const ph=(eyebrow,title,btns)=>`<div class="ph"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1></div>${btns?`<div class="row">${btns}</div>`:""}</div>`;
+const unitsShown=()=>allUnits().filter(u=>!UI.prop||u.prop.id===UI.prop);
+const noProps=()=>!S.properties.length?`<div class="sheet"><div class="empty"><h3>Start with your first property</h3><p>Add the address and how many units it has. Then add your tenants and their rent.</p><button class="btn brass" data-act="new-prop">${ic("plus")}Add a property</button></div></div>`:"";
+
+/* ---------- Overview ---------- */
+function rentMonthSummary(m){let exp=0,col=0,out=0,late=0,occ=0,tot=0;const rows=[];
+ for(const u of unitsShown()){tot++;const l=leaseFor(u.id,m);if(!l){rows.push({u,s:"vacant"});continue;}occ++;const x=monthStatus(l,m);exp+=x.due;col+=Math.min(x.paid,x.due);out+=Math.max(0,x.bal);if(/late/.test(x.s))late++;rows.push(Object.assign({u,l},x));}
+ return{exp:r2(exp),col:r2(col),out:r2(out),late,occ,tot,rows};}
+function vHome(){
+ if(!S.properties.length)return ph(fmtDY(today()),"Welcome, landlord")+noProps();
+ const m=thisMonth(),y=new Date().getFullYear();const R=rentMonthSummary(m);const E=schedE(y,UI.prop);const pct=R.exp?Math.round(R.col/R.exp*100):0;
+ const latePct=R.exp?Math.min(100-pct,Math.round(R.rows.filter(r=>/late/.test(r.s)).reduce((a,r)=>a+r.bal,0)/R.exp*100)):0;
+ const attn=R.rows.filter(r=>r.l&&/late|partial|due/.test(r.s)).sort((a,b)=>b.lateDays-a.lateDays);
+ const ending=S.leases.filter(l=>!l.moveOut&&l.end&&!l.mtm&&diffDays(today(),l.end)<=60&&diffDays(today(),l.end)>=-31&&(!UI.prop||propOfLease(l)===UI.prop));
+ const rem=S.reminders.filter(r=>!r.done&&(!UI.prop||!r.prop||r.prop===UI.prop)).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
+ const props=S.properties.filter(p=>!UI.prop||p.id===UI.prop);
+ return ph(fmtDY(today()),esc(UI.prop?propName(UI.prop):(st().company||"Your rentals")),`<button class="btn ghost" data-act="new-exp">${ic("expenses")}Add expense</button><button class="btn brass" data-act="new-pay">${ic("plus")}Record rent</button>`)+
+ `<div class="hero" id="heroRent"><div><div class="eyebrow">${MONL[new Date().getMonth()]} rent</div><div class="big n">${money0(R.col)} <small>of ${money0(R.exp)}</small></div><p>${R.exp?pct+"% collected"+(R.out?" · "+money0(R.out)+" still out":" · all in"):"No rent due this month"}${R.tot-R.occ?" · "+(R.tot-R.occ)+" vacant":""}</p><div class="meter"><i style="width:${pct}%"></i><i class="l" style="width:${latePct}%"></i></div><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="go" data-v="rent">Open rent roll →</button></div></div>
+ <div class="side"><div><span>Expected</span><b>${money0(R.exp)}</b></div><div><span>Collected</span><b>${money0(R.col)}</b></div><div><span>Outstanding</span><b>${money0(R.out)}</b></div><div><span>Late</span><b>${R.late} of ${R.occ}</b></div><div><span>Occupied</span><b>${R.occ}/${R.tot} units</b></div></div></div>
+ <div class="kpis" id="kpis"><div class="kpi"><div class="l">Rent in, ${y}</div><div class="v n">${money0(E.rents)}</div><div class="s">cash received</div></div><div class="kpi"><div class="l">Expenses, ${y}</div><div class="v n">${money0(E.exp)}</div><div class="s">incl. ${Math.round(E.miles)} mi driven</div></div><div class="kpi"><div class="l">Cash flow</div><div class="v n ${E.cash<0?"neg":""}">${money0(E.cash)}</div><div class="s">before depreciation</div></div><div class="kpi"><div class="l">Taxable (est.)</div><div class="v n ${E.net<0?"neg":""}">${money0(E.net)}</div><div class="s">after ${money0(E.depr)} depreciation</div></div></div>
+ <div class="g2"><div>
+ <div class="sheet" id="attn"><div class="hd"><span class="lbl">Needs attention</span></div>${attn.length?attn.map(r=>`<div class="item"><div class="t"><b>${esc(r.l.names)}</b><span>${esc(unitLabel(r.u.id))} · ${money(r.bal)} of ${money(r.due)} open${r.lateDays?" · "+r.lateDays+" day"+(r.lateDays>1?"s":"")+" past grace":""}</span></div>${stamp(r.s)}<button class="btn sm ghost" data-act="pay-for" data-id="${r.l.id}" data-m="${m}">Record</button></div>`).join(""):`<div class="note ok">Everyone's paid up for ${MONL[new Date().getMonth()]}.</div>`}
+ ${ending.map(l=>`<div class="item"><div class="d"><small>${MON[pd(l.end).getMonth()]}</small><b>${pd(l.end).getDate()}</b></div><div class="t"><b>Lease ends ${relDays(diffDays(today(),l.end))}</b><span>${esc(l.names)} · ${esc(unitLabel(l.unit))}</span></div><button class="btn sm ghost" data-act="open-lease" data-id="${l.id}">Renew or end</button></div>`).join("")}</div>
+ <div class="sheet" id="chartCard"><div class="hd"><span class="lbl">Cash flow ${y}</span></div>${cashChart(monthly(y,UI.prop))}</div>
+ </div><div>
+ <div class="sheet margin" id="remCard"><div class="hd"><h3>Reminders</h3><div class="row"><button class="btn sm ghost" data-act="new-rem">${ic("plus")}Add</button></div></div>${rem.length?rem.map(r=>{const dd=diffDays(today(),r.d);return`<div class="item"><div class="d"><small>${MON[pd(r.d).getMonth()]}</small><b>${pd(r.d).getDate()}</b></div><div class="t"><b>${esc(r.t)}</b><span>${relDays(dd)}${r.prop?" · "+esc(propName(r.prop)):""}</span></div><label class="chk" title="Done"><input type="checkbox" data-rem-done="${r.id}"></label></div>`;}).join(""):`<p class="muted small">Insurance renewals, inspections, smoke detector checks, lease renewals… add them here.</p>`}</div>
+ <div class="sheet" id="propsCard"><div class="hd"><span class="lbl">Properties, ${y}</span></div><table><tbody>${props.map(p=>{const e=schedE(y,p.id);return`<tr class="click" data-act="open-prop" data-id="${p.id}"><td>${propDot(p.id)}<b>${esc(p.name)}</b><div class="small muted">${p.units.length} unit${p.units.length>1?"s":""}</div></td><td class="amt n">${money0(e.cash)}<div class="small muted">cash flow</div></td></tr>`;}).join("")}</tbody></table></div>
+ </div></div>`;}
+
+/* ---------- Rent roll ---------- */
+function vRent(){
+ if(!S.properties.length)return ph("Rent roll","Who's paid")+noProps();
+ const m=UI.month||thisMonth();UI.month=m;const yr=UI.year||+m.slice(0,4);
+ const toggle=`<div class="chips"><a class="chip ${UI.rollMode==="month"?"on":""}" data-act="roll-mode" data-v="month">Month</a><a class="chip ${UI.rollMode==="year"?"on":""}" data-act="roll-mode" data-v="year">12-month grid</a></div>`;
+ if(UI.rollMode==="year"){const months=Array.from({length:12},(_,i)=>yr+"-"+pad(i+1));
+  let tExp=0,tCol=0;
+  const body=unitsShown().map(u=>`<tr><td>${propDot(u.prop.id)}<b>${esc(u.prop.units.length>1?u.prop.name+" · "+u.name:u.prop.name)}</b><div class="small muted">${esc([...new Set(months.filter(mm=>mm<=thisMonth()||mm===months[0]).map(mm=>leaseFor(u.id,mm)).filter(Boolean).map(tenantShort))].slice(-2).join(" → "))}</div></td>${months.map(mm=>{const l=leaseFor(u.id,mm);if(!l)return`<td><span class="cell vacant" title="Vacant">—</span></td>`;const x=monthStatus(l,mm);if(mm<=thisMonth()){tExp+=x.due;tCol+=Math.min(x.paid,x.due);}const lbl=x.s==="paid"?"✓":x.s==="upcoming"?"·":x.paid?money0(x.paid):/late/.test(x.s)?"Late":"Due";return`<td><span class="cell ${x.s}" data-act="pay-for" data-id="${l.id}" data-m="${mm}" title="${esc(l.names)} · ${fmtM(mm)}: ${STAMP[x.s][0]} · paid ${money(x.paid)} of ${money(x.due)}">${lbl}</span></td>`;}).join("")}</tr>`).join("");
+  return ph("Rent roll",`${yr} at a glance`,`${toggle}<button class="btn ghost sm" data-act="year-nav" data-d="-1">← ${yr-1}</button><button class="btn ghost sm" data-act="year-nav" data-d="1">${yr+1} →</button>`)+
+  `<div class="sheet" id="gridCard"><div class="hd"><span class="lbl">Collected to date</span><b class="n" style="margin-left:8px">${money0(tCol)} of ${money0(tExp)}</b></div><div class="tw"><table class="grid12"><thead><tr><th>Unit</th>${MON.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+  <div class="legend"><span><i style="background:var(--ok-l);border:1px solid var(--ok)"></i>Paid</span><span><i style="background:var(--warn-l);border:1px solid var(--warn)"></i>Partial / due</span><span><i style="background:var(--bad-l);border:1px solid var(--bad)"></i>Late</span><span><i style="background:#fff;border:1px dashed var(--rule)"></i>Upcoming</span><span><i style="background:repeating-linear-gradient(135deg,transparent 0 3px,#ddd 3px 5px)"></i>Vacant</span><span>Click any month to record a payment.</span></div></div>`;}
+ const R=rentMonthSummary(m);
+ const rows=R.rows.map(r=>{if(!r.l)return`<div class="rr"><div class="who"><b>${propDot(r.u.prop.id)}${esc(unitLabel(r.u.id))}</b><span>No tenant this month</span></div><div class="c2 muted">–</div><div class="c3 amt">–</div><div class="amt">–</div><div>${stamp("vacant")}</div><div class="c4 right"><button class="btn sm ghost" data-act="new-lease" data-unit="${r.u.id}">Add tenant</button></div></div>`;
+  return`<div class="rr"><div class="who"><b>${esc(r.l.names)}</b><span>${propDot(r.u.prop.id)}${esc(unitLabel(r.u.id))}</span></div><div class="c2 small muted">Due ${fmtD(r.dd)}${r.extra?`<br>+ ${money(r.extra)} charges`:""}</div><div class="c3 amt n">${money(r.due)}<span>${r.rent!==+r.l.rent?"prorated":"rent"}</span></div><div class="amt n"><b>${money(r.paid)}</b><span>${r.bal>0?money(r.bal)+" open":"paid in full"}</span></div><div>${stamp(r.s)}${/late/.test(r.s)&&!hasLateFee(r.l,m)&&lateFeeAmt(r.l,m)?`<a class="lf" data-act="late-fee" data-id="${r.l.id}" data-m="${m}">+ ${money0(lateFeeAmt(r.l,m))} late fee</a>`:""}</div><div class="c4"><div class="acts"><button class="btn sm ${r.bal>0?"brass":"ghost"}" data-act="pay-for" data-id="${r.l.id}" data-m="${m}">${r.bal>0?"Record":"+ Pay"}</button><button class="btn sm ghost" data-act="open-lease" data-id="${r.l.id}">Ledger</button></div></div></div>`;}).join("");
+ return ph("Rent roll",fmtML(m),`${toggle}<button class="btn ghost sm" data-act="month-nav" data-d="-1">←</button><input type="month" value="${m}" data-month style="min-height:30px;padding:4px 8px"><button class="btn ghost sm" data-act="month-nav" data-d="1">→</button>`)+
+ `<div class="kpis"><div class="kpi"><div class="l">Expected</div><div class="v n">${money0(R.exp)}</div></div><div class="kpi"><div class="l">Collected</div><div class="v n">${money0(R.col)}</div></div><div class="kpi"><div class="l">Outstanding</div><div class="v n ${R.out?"neg":""}">${money0(R.out)}</div></div><div class="kpi"><div class="l">Occupancy</div><div class="v n">${R.occ}/${R.tot}</div></div></div>
+ <div class="sheet" id="rollCard"><div class="roll"><div class="rr head"><div>Tenant</div><div class="c2">Due</div><div class="c3 right">Owed</div><div class="right">Paid</div><div>Status</div><div></div></div>${rows}</div></div>`;}
+
+/* ---------- Tenants ---------- */
+function vTenants(){
+ const f=UI.tenFilter;const ls=S.leases.filter(l=>(!UI.prop||propOfLease(l)===UI.prop)).filter(l=>{const cur=leaseActiveIn(l,thisMonth())||ym(l.start)>thisMonth();return f==="all"||(f==="current"?cur:!cur);}).filter(l=>!UI.q||(l.names+" "+unitLabel(l.unit)).toLowerCase().includes(UI.q.toLowerCase())).sort((a,b)=>unitLabel(a.unit).localeCompare(unitLabel(b.unit)));
+ return ph("Tenants & leases","Your tenants",`<button class="btn brass" data-act="new-lease">${ic("plus")}Add tenant</button>`)+(!S.properties.length?noProps():
+ `<div class="toolbar"><div class="chips">${[["current","Current"],["past","Past"],["all","All"]].map(([k,l])=>`<a class="chip ${f===k?"on":""}" data-act="ten-filter" data-v="${k}">${l}</a>`).join("")}</div><input type="search" placeholder="Search tenants" data-search value="${esc(UI.q)}" style="margin-left:auto;min-width:220px"></div>
+ <div class="sheet" id="tenCard">${ls.length?`<div class="tw"><table class="mcards"><thead><tr><th>Tenant</th><th class="hm">Unit</th><th class="hm">Lease</th><th class="r hm">Rent</th><th class="r hm">Deposit</th><th class="r">Balance</th></tr></thead><tbody>${ls.map(l=>{const b=leaseBalance(l);const end=l.moveOut?"Moved out "+fmtD(l.moveOut):l.mtm?"Month-to-month":l.end?"Ends "+fmtD(l.end):"Open-ended";return`<tr class="click" data-act="open-lease" data-id="${l.id}"><td><b style="font-family:var(--serif);font-size:15px">${esc(l.names)}</b><div class="small muted">${propDot(propOfLease(l))}${esc(unitLabel(l.unit))}<span class="mo">${money(+l.rent)}/mo · ${end}</span></div></td><td class="hm">${esc(unitLabel(l.unit))}</td><td class="hm small">${fmtD(l.start)} → ${end}</td><td class="amt n hm">${money(+l.rent)}</td><td class="amt n hm">${money(+l.deposit||0)}</td><td class="amt n">${b>0?`<span style="color:var(--bad)">${money(b)} owed</span>`:b<0?`${money(-b)} credit`:"✓"}</td></tr>`;}).join("")}</tbody></table></div>`:`<div class="empty">No tenants here yet.</div>`}</div>`);}
+function vLease(){const l=leaseById(UI.lease);if(!l){UI.lease=null;return vTenants();}
+ const L=leaseLedger(l);const bal=L.length?L[L.length-1].bal:0;const pays=S.payments.filter(p=>p.lease===l.id).sort((a,b)=>b.d.localeCompare(a.d));
+ const end=l.moveOut?"Moved out "+fmtDY(l.moveOut):l.mtm?"Month-to-month":l.end?fmtDY(l.end):"No end date";
+ return ph(`<a data-act="back" style="cursor:pointer">← Tenants</a> · ${esc(unitLabel(l.unit))}`,esc(l.names),`<button class="btn ghost" data-act="edit-lease" data-id="${l.id}">Edit lease</button><button class="btn ghost" data-act="print-stmt" data-id="${l.id}">${ic("print")}Statement</button><button class="btn brass" data-act="pay-for" data-id="${l.id}" data-m="${thisMonth()}">${ic("plus")}Record payment</button>`)+
+ `<div class="g2"><div><div class="sheet margin" id="ledgerCard"><div class="hd"><h3>Tenant ledger</h3><div class="row"><button class="btn sm ghost" data-act="add-charge" data-id="${l.id}">+ Charge</button></div></div>${L.length?`<div class="tw"><table><thead><tr><th class="hm">Date</th><th>Entry</th><th class="r hm">Charge</th><th class="r hm">Paid</th><th class="r mo">Amount</th><th class="r">Balance</th><th class="hm"></th></tr></thead><tbody>${L.slice().reverse().map(r=>`<tr ${r.pid?`class="click" data-act="edit-pay" data-id="${r.pid}"`:""}><td class="nowrap small hm">${fmtD(r.d)}</td><td>${esc(r.t)}<span class="mo small muted">${fmtD(r.d)}</span></td><td class="amt n hm">${r.ch?money(r.ch):""}</td><td class="amt n hm" style="color:var(--ok)">${r.pay?money(r.pay):""}</td><td class="amt n mo" style="color:${r.pay?"var(--ok)":"inherit"}">${r.pay?"−"+money(r.pay):money(r.ch)}</td><td class="amt n"><b>${money(r.bal)}</b></td><td class="right nowrap hm">${r.pid?`<a class="small" data-act="edit-pay" data-id="${r.pid}" style="cursor:pointer">edit</a> · <a class="small" data-act="print-rcpt" data-id="${r.pid}" style="cursor:pointer">receipt</a>`:r.cid?`<a class="small" data-act="del-charge" data-id="${r.cid}" style="cursor:pointer">remove</a>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No charges yet. Rent shows up here from the lease start date.</div>`}</div></div>
+ <div><div class="sheet" id="leaseCard"><div class="hd"><span class="lbl">Balance</span><div class="row">${bal>0?stamp("late"):stamp("paid")}</div></div><div class="big n" style="font-family:var(--serif);font-size:34px;color:${bal>0?"var(--bad)":"var(--ink)"}">${bal<0?money(-bal)+" credit":money(bal)}</div>
+ <table style="margin-top:10px"><tbody><tr><td class="muted">Rent</td><td class="amt n">${money(+l.rent)} / mo</td></tr><tr><td class="muted">Due</td><td class="right">Day ${l.dueDay||st().dueDay} · grace ${l.grace!=null&&l.grace!==""?l.grace:st().grace} days</td></tr><tr><td class="muted">Lease</td><td class="right">${fmtDY(l.start)} → ${end}</td></tr><tr><td class="muted">Deposit held</td><td class="amt n">${money(+l.deposit||0)}</td></tr>${l.phone?`<tr><td class="muted">Phone</td><td class="right"><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a></td></tr>`:""}${l.email?`<tr><td class="muted">Email</td><td class="right"><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></td></tr>`:""}</tbody></table>
+ ${l.notes?`<div class="note">${esc(l.notes)}</div>`:""}
+ <div class="row" style="margin-top:12px">${!l.moveOut?`<button class="btn sm ghost" data-act="renew" data-id="${l.id}">Renew</button><button class="btn sm ghost" data-act="move-out" data-id="${l.id}">Move out</button>`:""}<button class="btn sm ghost" data-act="del-lease" data-id="${l.id}" style="margin-left:auto;color:var(--bad)">Delete</button></div></div>
+ <div class="sheet"><div class="hd"><span class="lbl">Payments</span></div>${pays.slice(0,8).map(p=>`<div class="item"><div class="t"><b class="n">${money(+p.amt)}</b><span>${fmtDY(p.d)} · ${esc(p.method||"")}${p.kind==="deposit"?" · deposit":p.kind==="kept"?" · deposit kept":p.m?" · for "+fmtM(p.m):""}</span></div><button class="btn sm ghost" data-act="print-rcpt" data-id="${p.id}">${ic("print")}</button></div>`).join("")||`<p class="muted small">No payments yet.</p>`}</div></div></div>`;}
+
+/* ---------- Expenses ---------- */
+function vExpenses(){
+ const y=UI.expYear||new Date().getFullYear();UI.expYear=y;
+ let ex=S.expenses.filter(e=>inYear(e.d,y)&&(!UI.prop||e.prop===UI.prop||e.prop==="shared")&&(!UI.expCat||(UI.expCat==="cap"?e.cap:e.cat===UI.expCat&&!e.cap))&&(!UI.q||(e.payee+" "+e.note+" "+catName(e.cat)).toLowerCase().includes(UI.q.toLowerCase()))).sort((a,b)=>b.d.localeCompare(a.d));
+ const tot=r2(ex.reduce((a,e)=>a+expShare(e,UI.prop),0));
+ const bycat={};S.expenses.filter(e=>inYear(e.d,y)&&!e.cap&&(!UI.prop||e.prop===UI.prop||e.prop==="shared")).forEach(e=>bycat[e.cat]=(bycat[e.cat]||0)+expShare(e,UI.prop));
+ const mx=Math.max(1,...Object.values(bycat));
+ const caps=S.expenses.filter(e=>e.cap&&inYear(e.d,y)&&(!UI.prop||e.prop===UI.prop));
+ return ph("Expenses",`${y} expenses`,`<select data-exp-year>${yearsWithData().map(x=>`<option ${x===y?"selected":""}>${x}</option>`).join("")}</select><button class="btn ghost" data-act="import-exp">${ic("dl")}Import bank CSV</button><button class="btn ghost" data-act="export-exp">Export CSV</button><button class="btn brass" data-act="new-exp">${ic("plus")}Add expense</button>`)+(!S.properties.length?noProps():
+ `<div class="g2"><div><div class="toolbar"><select data-exp-cat><option value="">All categories</option>${catOpts(UI.expCat)}<option value="cap" ${UI.expCat==="cap"?"selected":""}>Improvements (depreciated)</option></select><input type="search" placeholder="Search payee or note" data-search value="${esc(UI.q)}" style="flex:1;min-width:180px"></div>
+ <div class="sheet" id="expCard">${ex.length?`<div class="tw"><table class="mcards"><thead><tr><th class="hm">Date</th><th>Payee</th><th class="hm">Property</th><th class="hm">Category</th><th class="r">Amount</th><th class="hm"></th></tr></thead><tbody>${ex.map(e=>`<tr class="click" data-act="edit-exp" data-id="${e.id}"><td class="nowrap small hm">${fmtD(e.d)}</td><td><b>${esc(e.payee||"–")}</b>${e.receipt?` <span class="clip" title="Receipt attached">${ic("clip")}</span>`:""}<div class="small muted"><span class="mo">${fmtD(e.d)} · ${esc(e.cap?"Improvement":catName(e.cat))}</span>${esc(e.note||"")}</div></td><td class="hm small">${propDot(e.prop)}${esc(propName(e.prop))}</td><td class="hm small">${e.cap?`<span class="tag">Improvement · ${e.life||27.5} yr</span>`:esc(catName(e.cat))}</td><td class="amt n">${money(+e.amt)}</td><td class="hm">${e.receipt?`<img class="rthumb" data-rc="${e.id}" alt="">`:""}</td></tr>`).join("")}<tr class="tot"><td colspan="2" class="hm">${ex.length} entries</td><td class="hm"></td><td class="hm"></td><td class="amt n">${money(tot)}</td><td class="hm"></td></tr></tbody></table></div>`:`<div class="empty">No expenses for ${y}${UI.expCat||UI.q?" with this filter":""}.</div>`}</div></div>
+ <div><div class="sheet" id="catCard"><div class="hd"><span class="lbl">By Schedule E line</span></div>${CATS.filter(c=>bycat[c[0]]).map(c=>`<div style="margin:0 0 10px;cursor:pointer" data-act="exp-cat" data-v="${c[0]}"><div class="row" style="justify-content:space-between"><span><span class="tag">${c[2]}</span> ${c[1]}</span><b class="n">${money0(bycat[c[0]])}</b></div><div style="height:6px;background:var(--rule2);border-radius:1px;margin-top:4px"><div style="height:100%;width:${bycat[c[0]]/mx*100}%;background:var(--ink)"></div></div></div>`).join("")||`<p class="muted small">Nothing yet.</p>`}
+ ${caps.length?`<div class="note"><b>${caps.length} improvement${caps.length>1?"s":""}</b> (${money0(caps.reduce((a,e)=>a+(+e.amt),0))}) are depreciated over time instead of deducted at once. See the property page.</div>`:""}</div></div></div>`);}
+
+/* ---------- Mileage ---------- */
+function vMiles(){const y=UI.expYear||new Date().getFullYear();const rate=mileRate(y);
+ const ts=S.trips.filter(t=>inYear(t.d,y)&&(!UI.prop||t.prop===UI.prop||t.prop==="shared")).sort((a,b)=>b.d.localeCompare(a.d));const mi=milesIn(y,UI.prop);
+ return ph("Mileage log",`${y} trips`,`<select data-exp-year>${yearsWithData().map(x=>`<option ${x===y?"selected":""}>${x}</option>`).join("")}</select><button class="btn brass" data-act="new-trip">${ic("plus")}Log a trip</button>`)+(!S.properties.length?noProps():
+ `<div class="kpis"><div class="kpi"><div class="l">Miles</div><div class="v n">${(Math.round(mi*10)/10).toLocaleString()}</div></div><div class="kpi"><div class="l">IRS rate ${y}</div><div class="v n">${(rate*100).toFixed(1)}¢</div><div class="s">per mile, change in Settings</div></div><div class="kpi"><div class="l">Deduction</div><div class="v n">${money0(mi*rate)}</div><div class="s">goes to line 6</div></div><div class="kpi"><div class="l">Trips</div><div class="v n">${ts.length}</div></div></div>
+ <div class="sheet ruled" id="tripCard">${ts.length?`<table class="mcards"><thead><tr><th class="hm">Date</th><th>Purpose</th><th class="hm">Property</th><th class="r">Miles</th><th class="r hm">Value</th></tr></thead><tbody>${ts.map(t=>`<tr class="click" data-act="edit-trip" data-id="${t.id}"><td class="small nowrap hm">${fmtD(t.d)}</td><td><b>${esc(t.purpose||"Trip")}</b><div class="small muted"><span class="mo">${fmtD(t.d)} · ${esc(propName(t.prop))}</span>${esc(t.from||"")}${t.to?" → "+esc(t.to):""}</div></td><td class="hm small">${propDot(t.prop)}${esc(propName(t.prop))}</td><td class="amt n">${(+t.miles).toFixed(1)}</td><td class="amt n hm">${money(+t.miles*rate)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Log every drive to a rental: rent pickup, repairs, showings, supply runs. The IRS wants date, miles and purpose.</div>`}</div>
+ <p class="small muted">Uses the IRS standard mileage rate. If you deduct actual car expenses instead, add them under Auto and travel and leave this log for your records.</p>`);}
+
+/* ---------- Properties ---------- */
+function vProps(){const y=new Date().getFullYear();
+ return ph("Properties","Your properties",`<button class="btn brass" data-act="new-prop">${ic("plus")}Add property</button>`)+`<div class="pgrid" id="propGrid">${S.properties.map(p=>{const e=schedE(y,p.id);const occ=p.units.filter(u=>leaseFor(u.id,thisMonth())).length;return`<div class="pcard" data-act="open-prop" data-id="${p.id}"><div class="top" style="background:${p.color}">${HOUSE}<span class="tag">${esc((PTYPES.find(t=>t[0]===p.type)||PTYPES[4])[1])}</span></div><div class="bd"><b>${esc(p.name)}</b><div class="muted">${esc(p.address||"")}</div><div class="nums"><div>Units<b>${occ}/${p.units.length}</b></div><div>Rent ${y}<b>${money0(e.rents)}</b></div><div>Cash flow<b style="color:${e.cash<0?"var(--bad)":"inherit"}">${money0(e.cash)}</b></div></div></div></div>`;}).join("")}<div class="pcard add" data-act="new-prop">+ Add a property</div></div>`;}
+function vProp(){const p=propById(UI.propOpen);if(!p){UI.propOpen=null;return vProps();}const y=new Date().getFullYear();const e=schedE(y,p.id);
+ const assets=[{n:"Building",d:p.inService||p.bought,b:propBasis(p),life:27.5}].concat(S.expenses.filter(x=>x.cap&&x.prop===p.id).map(x=>({n:(x.note||x.payee||"Improvement"),d:x.d,b:+x.amt,life:+x.life||27.5,id:x.id})));
+ const accum=a=>{let t=0;if(!a.d)return 0;for(let yy=+a.d.slice(0,4);yy<=y;yy++)t+=deprAsset(a.b,a.d,a.life,yy);return r2(t);};
+ return ph(`<a data-act="back-prop" style="cursor:pointer">← Properties</a>`,esc(p.name),`<button class="btn ghost" data-act="edit-prop" data-id="${p.id}">Edit property</button><button class="btn brass" data-act="new-exp" data-prop="${p.id}">${ic("plus")}Add expense</button>`)+
+ `<div class="kpis"><div class="kpi"><div class="l">Rent ${y}</div><div class="v n">${money0(e.rents)}</div></div><div class="kpi"><div class="l">Expenses ${y}</div><div class="v n">${money0(e.exp)}</div></div><div class="kpi"><div class="l">Depreciation ${y}</div><div class="v n">${money0(e.depr)}</div></div><div class="kpi"><div class="l">Taxable (est.)</div><div class="v n ${e.net<0?"neg":""}">${money0(e.net)}</div></div></div>
+ <div class="g2"><div><div class="sheet" id="unitsCard"><div class="hd"><h3>Units</h3></div>${p.units.map(u=>{const l=leaseFor(u.id,thisMonth());const x=l?monthStatus(l,thisMonth()):null;return`<div class="item"><div class="t"><b>${esc(u.name)}</b><span>${l?esc(l.names)+" · "+money(+l.rent)+"/mo":"Vacant"}</span></div>${l?stamp(x.s):stamp("vacant")}${l?`<button class="btn sm ghost" data-act="open-lease" data-id="${l.id}">Ledger</button>`:`<button class="btn sm ghost" data-act="new-lease" data-unit="${u.id}">Add tenant</button>`}</div>`;}).join("")}</div>
+ <div class="sheet" id="deprCard"><div class="hd"><h3>Depreciation</h3><span class="lbl">estimate · straight line, mid-month</span></div><div class="tw"><table class="dep"><thead><tr><th>Asset</th><th>In service</th><th class="r">Basis</th><th class="r">Life</th><th class="r">${y}</th><th class="r">To date</th></tr></thead><tbody>${assets.map(a=>`<tr ${a.id?`class="click" data-act="edit-exp" data-id="${a.id}"`:""}><td>${esc(a.n)}</td><td class="small">${a.d?fmtDY(a.d):`<span style="color:var(--bad)">add purchase date</span>`}</td><td class="amt n">${money0(a.b)}</td><td class="amt n">${a.life}</td><td class="amt n">${money0(deprAsset(a.b,a.d,a.life,y))}</td><td class="amt n">${money0(accum(a))}</td></tr>`).join("")}</tbody></table></div><p class="small muted" style="margin-top:8px">Building basis = purchase price + closing costs − land value. Land isn't depreciated. Mark big upgrades (roof, HVAC, appliances) as <b>Improvements</b> when you add the expense. Check with your tax preparer, especially for bonus or 5/7/15-year property.</p></div></div>
+ <div><div class="sheet" id="propInfo"><div class="hd"><span class="lbl">Details</span></div><table><tbody><tr><td class="muted">Address</td><td class="right">${esc(p.address||"–")}</td></tr><tr><td class="muted">Type</td><td class="right">${esc((PTYPES.find(t=>t[0]===p.type)||PTYPES[4])[1])}</td></tr><tr><td class="muted">Bought</td><td class="right">${p.bought?fmtDY(p.bought):"–"}</td></tr><tr><td class="muted">Price</td><td class="amt n">${money0(+p.price||0)}</td></tr><tr><td class="muted">Closing costs</td><td class="amt n">${money0(+p.closing||0)}</td></tr><tr><td class="muted">Land value</td><td class="amt n">${money0(+p.land||0)}</td></tr><tr><td class="muted">Loan</td><td class="right">${esc(p.loan||"–")}</td></tr></tbody></table>${p.notes?`<div class="note">${esc(p.notes)}</div>`:""}</div>
+ <div class="sheet"><div class="hd"><span class="lbl">Cash flow ${y}</span></div>${cashChart(monthly(y,p.id))}</div></div></div>`;}
+
+/* ---------- Tax time ---------- */
+function vTax(){const y=UI.year||taxYearDefault();UI.year=y;
+ const ps=S.properties.filter(p=>!UI.prop||p.id===UI.prop);const cols=ps.map(p=>({p,e:schedE(y,p.id)}));const T=schedE(y,UI.prop);
+ const showTot=cols.length>1;const cell=v=>`<td class="amt">${v?money(v):"–"}</td>`;
+ const lines=CATS.slice().sort((a,b)=>a[2]-b[2]);
+ const rows=`<tr class="k"><td class="ln">3</td><td><b>Rents received</b></td>${cols.map(c=>cell(c.e.rents)).join("")}${showTot?cell(T.rents):""}</tr>`+
+  lines.filter(c=>c[2]<18).map(c=>`<tr><td class="ln">${c[2]}</td><td>${c[1]}${c[0]==="auto"&&T.miles?`<div class="small muted">incl. ${Math.round(T.miles)} mi × ${(mileRate(y)*100).toFixed(1)}¢</div>`:""}</td>${cols.map(x=>cell(x.e.L[c[0]])).join("")}${showTot?cell(T.L[c[0]]):""}</tr>`).join("")+
+  `<tr><td class="ln">18</td><td>Depreciation <span class="small muted">(estimate)</span></td>${cols.map(c=>cell(c.e.depr)).join("")}${showTot?cell(T.depr):""}</tr>`+
+  `<tr><td class="ln">19</td><td>Other</td>${cols.map(x=>cell(x.e.L.oth)).join("")}${showTot?cell(T.L.oth):""}</tr>`+
+  `<tr class="tot"><td class="ln">20</td><td>Total expenses</td>${cols.map(c=>cell(c.e.total)).join("")}${showTot?cell(T.total):""}</tr>`+
+  `<tr class="tot"><td class="ln">21</td><td>Income or (loss)</td>${cols.map(c=>`<td class="amt" style="color:${c.e.net<0?"var(--bad)":"inherit"}">${c.e.net<0?"("+money(-c.e.net)+")":money(c.e.net)}</td>`).join("")}${showTot?`<td class="amt">${T.net<0?"("+money(-T.net)+")":money(T.net)}</td>`:""}</tr>`;
+ const con=contractors(y);const nec=+st().nec||2000;const big=con.filter(c=>c.a>=nec);
+ const noRc=S.expenses.filter(e=>inYear(e.d,y)&&!e.receipt&&+e.amt>=75&&!["mort","tax","ins"].includes(e.cat)).length;
+ const missDate=S.properties.filter(p=>!p.bought||!p.price).length;
+ return ph(`Schedule E worksheet`,`Tax time, ${y}`,`<select data-tax-year>${yearsWithData().map(x=>`<option ${x===y?"selected":""}>${x}</option>`).join("")}</select><button class="btn ghost" data-act="tax-csv">${ic("dl")}CSV</button><button class="btn ghost" data-act="print-rcpts">${ic("clip")}Receipt pack</button><button class="btn brass" data-act="print-tax">${ic("print")}Print for my preparer</button>`)+
+ `<div class="g2"><div><div class="sheet" id="schedCard"><div class="hd"><h3>Supplemental Income and Loss, Part I</h3><span class="lbl">by property</span></div><div class="tw"><table class="sche"><thead><tr><th>Line</th><th></th>${cols.map(c=>`<th class="r colp">${propDot(c.p.id)}${esc(c.p.name)}</th>`).join("")}${showTot?`<th class="r colp">Total</th>`:""}</tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="small muted" style="margin-top:10px">Cash basis: rent counts in the year you received it, deposits you hold aren't income. Shared expenses are split evenly across properties. Line numbers follow IRS Schedule E (Form 1040). This is an organizer, not tax advice: give it to your preparer or use it with your tax software.</p></div></div>
+ <div><div class="sheet margin" id="checkCard"><div class="hd"><h3>Year-end checklist</h3></div>
+ ${[[missDate===0,missDate?`${missDate} propert${missDate>1?"ies need":"y needs"} a purchase date and price for depreciation`:"Purchase details entered for depreciation"],[true,`Mortgage interest: match your Form 1098 for ${y}`],[true,"Property tax and insurance: match your statements"],[noRc===0,noRc?`${noRc} expense${noRc>1?"s":""} over $75 without a receipt photo`:"Receipts attached for larger expenses"],[big.length===0,big.length?`${big.length} contractor${big.length>1?"s":""} paid ${money0(nec)}+: you may need to send Form 1099-NEC by Jan 31`:"No contractors over the 1099-NEC threshold"]].map(([ok,t])=>`<div class="item"><span class="stamp ${ok?"ok":"warn"}">${ok?"✓":"!"}</span><div class="t">${t}</div></div>`).join("")}</div>
+ <div class="sheet" id="necCard"><div class="hd"><h3>Contractors paid in ${y}</h3></div>${con.length?`<table><tbody>${con.map(c=>`<tr><td>${esc(c.n)}</td><td class="amt n">${money(c.a)}</td><td class="right">${c.a>=nec?'<span class="stamp warn">1099</span>':""}</td></tr>`).join("")}</tbody></table><p class="small muted" style="margin-top:8px">Repairs, cleaning, management, legal and commissions by payee. Threshold ${money0(nec)} (2026 and later; it was $600 before). Corporations and card payments are usually exempt: get a W-9 and ask your preparer.</p>`:`<p class="muted small">Add the payee on repair and service expenses to see totals here.</p>`}</div></div></div>`;}
+
+/* ---------- Settings ---------- */
+function vSettings(){const s=st();const yrs=[...new Set([...Object.keys(MILE_RATES).map(Number),new Date().getFullYear(),new Date().getFullYear()+1])].sort();
+ return ph("Settings","Settings")+`<div class="g2e"><div>
+ <div class="sheet"><div class="hd"><h3>You, on receipts and statements</h3></div><div class="form"><label>Your name<input type="text" data-s="owner" value="${esc(s.owner)}"></label><label>Business / LLC (optional)<input type="text" data-s="company" value="${esc(s.company)}"></label><label>Phone<input type="tel" data-s="phone" value="${esc(s.phone)}"></label><label>Email<input type="email" data-s="email" value="${esc(s.email)}"></label><label class="span2">Mailing address<input type="text" data-s="address" value="${esc(s.address)}"></label><label class="span2">Note on rent receipts<input type="text" data-s="receiptNote" value="${esc(s.receiptNote)}"></label></div></div>
+ <div class="sheet"><div class="hd"><h3>Rent defaults</h3><span class="lbl">each lease can override</span></div><div class="form g3f"><label>Rent due day<input type="number" min="1" max="28" data-s="dueDay" value="${s.dueDay}"></label><label>Grace days<input type="number" min="0" data-s="grace" value="${s.grace}"></label><label>Late fee<input type="number" min="0" step="0.01" data-s="lateFee" value="${s.lateFee}"></label><label>Late fee type<select data-s="lateMode"><option value="flat" ${s.lateMode==="flat"?"selected":""}>Flat amount</option><option value="pct" ${s.lateMode==="pct"?"selected":""}>% of rent</option></select></label><label>Currency symbol<input type="text" data-s="currency" value="${esc(s.currency)}" maxlength="3"></label><label>1099-NEC threshold<input type="number" data-s="nec" value="${s.nec}"></label></div><p class="small muted" style="margin-top:8px">Check your state's limits on late fees and grace periods.</p></div>
+ <div class="sheet"><div class="hd"><h3>Mileage rate per year</h3></div><div class="form g3f">${yrs.map(y=>`<label>${y}<input type="number" step="0.005" data-mile="${y}" value="${s.mileRates&&s.mileRates[y]!=null?s.mileRates[y]:""}" placeholder="${MILE_RATES[y]!=null?MILE_RATES[y]:"IRS rate"}"></label>`).join("")}</div><p class="small muted" style="margin-top:8px">Built in: 2024 $0.67, 2025 $0.70, 2026 $0.725 (IRS). Type the new rate when the IRS announces it.</p></div>
+ </div><div>
+ <div class="sheet"><div class="hd"><h3>Look</h3></div><div class="looks">${Object.entries(THEMES).map(([k,t])=>`<div class="look ${LOOK.theme===k?"on":""}" data-act="theme" data-v="${k}"><div class="sw" style="background:${t.ink}"><i></i><u style="background:${t.acc}"></u></div><span>${t.n}</span></div>`).join("")}</div></div>
+ <div class="sheet" id="backupCard"><div class="hd"><h3>Backup</h3></div><p>Your data lives only in this browser on this device. Save a backup file every month and keep it in Dropbox, Google Drive or email.</p><p class="small muted">Last backup: ${s.lastBackup?fmtDY(s.lastBackup):"never"}</p><label class="chk" style="margin:6px 0 12px"><input type="checkbox" id="bkRc" checked> Include receipt photos (bigger file)</label><div class="row"><button class="btn brass" data-act="backup">${ic("dl")}Save backup file</button><button class="btn ghost" data-act="restore">Restore from backup</button></div></div>
+ <div class="sheet"><div class="hd"><h3>Export</h3></div><div class="row"><button class="btn ghost" data-act="export-pay">Payments CSV</button><button class="btn ghost" data-act="export-exp">Expenses CSV</button><button class="btn ghost" data-act="export-trips">Mileage CSV</button></div></div>
+ <div class="sheet"><div class="hd"><h3>Start over</h3></div><div class="row"><button class="btn ghost" data-act="load-demo">Load sample rentals</button><button class="btn danger" data-act="reset">Erase everything</button></div></div>
+ </div></div>`;}
+
+/* ---------- Help ---------- */
+function vHelp(){const q=[
+ ["How do I start?","Add your properties (Properties → Add property). A duplex or triplex gets one unit per door. Then add each tenant with their rent, due day and deposit (Tenants → Add tenant). Rent appears on the Rent roll every month automatically."],
+ ["How do I record rent?","Rent roll → Record next to the tenant. Pick the month it's for, the amount and how they paid. Partial payments are fine: the row shows Partial and what's still open. Print a receipt from the tenant's ledger."],
+ ["Late fees","Set your default fee and grace period in Settings (or per lease). After the grace period, the Rent roll shows Late and a + Late fee button. Fees go on the tenant's ledger. Check your state's limits."],
+ ["What goes on Schedule E?","Tax time lists every line from 3 (rents) to 21 (income or loss) for each property. Expenses are sorted by the category you chose, mileage goes to line 6, and depreciation is estimated for line 18."],
+ ["Repairs vs improvements","A repair keeps the place working (fix a leak, patch drywall): deduct it now. An improvement makes it better or lasts longer (new roof, HVAC, appliances, remodel): tick Improvement when you add it, and the app depreciates it over its life."],
+ ["Security deposits","A deposit you hold isn't income. If you keep part of it at move-out for damage or unpaid rent, use Move out on the lease and enter the amount kept: it counts as income that year."],
+ ["Receipts","Tap the camera/file button on an expense to attach a photo or PDF. Photos are shrunk and stored on this device. Tax time → Receipt pack prints them all with their details."],
+ ["Phone and computer","They keep separate copies. Move data with Settings → Save backup file on one and Restore from backup on the other."],
+ ["Is my data private?","Yes. There's no account and nothing leaves your device. That also means you're the backup: save a backup file monthly."],
+ ["Is this tax advice?","No. It's an organizer that follows the IRS Schedule E layout. Rules change and every situation is different, so review the numbers with a tax professional."]];
+ return ph("Help","How it works",`<button class="btn ghost" data-act="tour">Take the tour</button>`)+`<div class="g2e">${[0,1].map(c=>`<div>${q.filter((_,i)=>i%2===c).map(([h,t])=>`<div class="sheet"><h3>${h}</h3><p style="margin:0">${t}</p></div>`).join("")}</div>`).join("")}</div>`;}
+
+/* ---------- editors ---------- */
+function readF(m){const o={};$$("[data-f]",m).forEach(e=>{const k=e.dataset.f;o[k]=e.type==="checkbox"?e.checked:e.type==="number"?num(e.value):e.value.trim();});return o;}
+function rerender(){const y=scrollY;render();window.scrollTo(0,y);}
+function needProps(){if(!S.properties.length){toast("Add a property first");editProp(null);return true;}return false;}
+
+function editPay(id,leaseId,m){if(needProps())return;
+ const p=id?S.payments.find(x=>x.id===id):null;const l=leaseById(p?p.lease:leaseId)||null;
+ const leases=S.leases.slice().sort((a,b)=>unitLabel(a.unit).localeCompare(unitLabel(b.unit)));if(!leases.length){toast("Add a tenant first");editLease(null);return;}
+ const L=l||leases.find(x=>leaseActiveIn(x,thisMonth()))||leases[0];const mm=p?p.m:(m||thisMonth());const x=monthStatus(L,mm);
+ const amt=p?p.amt:(x.bal>0?x.bal:+L.rent);
+ modal(`<h2>${p?"Edit payment":"Record a payment"}</h2><p class="muted">${p?"":"Partial payments are fine. Record each one when it arrives."}</p><div class="form">
+ <label class="span2">Tenant<select data-f="lease">${leases.map(z=>`<option value="${z.id}" ${z.id===L.id?"selected":""}>${esc(z.names)} · ${esc(unitLabel(z.unit))}${z.moveOut?" (past)":""}</option>`).join("")}</select></label>
+ <label>Amount<input type="number" step="0.01" data-f="amt" value="${amt}"></label><label>Date received<input type="date" data-f="d" value="${p?p.d:today()}"></label>
+ <label>What for<select data-f="kind"><option value="rent" ${!p||p.kind==="rent"?"selected":""}>Rent / charges</option><option value="deposit" ${p&&p.kind==="deposit"?"selected":""}>Security deposit (held, not income)</option><option value="kept" ${p&&p.kind==="kept"?"selected":""}>Deposit kept (income)</option></select></label>
+ <label>For month<input type="month" data-f="m" value="${mm}"></label>
+ <label>Method<select data-f="method">${METHODS.map(z=>`<option ${p&&p.method===z?"selected":""}>${z}</option>`).join("")}</select></label><label>Note / check #<input type="text" data-f="note" value="${esc(p?p.note||"":"")}"></label></div>
+ <div class="foot">${p?`<button class="btn ghost l" data-del style="color:var(--bad)">Delete</button>`:""}<button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>${p?"Save":"Record payment"}</button></div>`,mo=>{
+  const sel=mo.querySelector("[data-f=lease]"),mi=mo.querySelector("[data-f=m]"),ai=mo.querySelector("[data-f=amt]");
+  const upd=()=>{if(p)return;const z=leaseById(sel.value);const s=monthStatus(z,mi.value||thisMonth());ai.value=s.bal>0?s.bal:z.rent;};sel.onchange=upd;mi.onchange=upd;
+  mo.querySelector("[data-ok]").onclick=()=>{const f=readF(mo);if(!f.amt){toast("Enter the amount");return;}if(f.kind!=="rent")f.m="";const o=p||{id:uid()};Object.assign(o,f);if(!p)S.payments.push(o);save();closeModal();rerender();toast(p?"Saved":money(f.amt)+" recorded");};
+  const d=mo.querySelector("[data-del]");if(d)d.onclick=()=>{S.payments=S.payments.filter(z=>z!==p);save();closeModal();rerender();toast("Payment deleted");};});}
+
+function editLease(id,unit){if(needProps())return;const l=id?leaseById(id):null;const s=st();
+ const o=l||{unit:unit||allUnits()[0].id,start:today().slice(0,8)+"01",rent:"",deposit:"",dueDay:s.dueDay,prorate:true};
+ modal(`<h2>${l?"Edit lease":"Add a tenant"}</h2><div class="form">
+ <label class="span2">Tenant name(s)<input type="text" data-f="names" value="${esc(o.names||"")}" placeholder="e.g. Maria Lopez"></label>
+ <label class="span2">Unit<select data-f="unit">${unitOpts(o.unit)}</select></label>
+ <label>Phone<input type="tel" data-f="phone" value="${esc(o.phone||"")}"></label><label>Email<input type="email" data-f="email" value="${esc(o.email||"")}"></label>
+ <label>Lease start<input type="date" data-f="start" value="${o.start||""}"></label><label>Lease end<input type="date" data-f="end" value="${o.end||""}"></label>
+ <label>Monthly rent<input type="number" step="0.01" data-f="rent" value="${o.rent}"></label><label>Security deposit held<input type="number" step="0.01" data-f="deposit" value="${o.deposit||""}"></label>
+ <label>Rent due day<input type="number" min="1" max="28" data-f="dueDay" value="${o.dueDay||s.dueDay}"></label><label>Grace days<input type="number" min="0" data-f="grace" value="${o.grace!=null?o.grace:""}" placeholder="${s.grace} (default)"></label>
+ <label>Late fee<input type="number" min="0" step="0.01" data-f="lateFee" value="${o.lateFee!=null?o.lateFee:""}" placeholder="${s.lateFee} (default)"></label><label>&nbsp;<span class="hint">${s.lateMode==="pct"?"% of rent":"flat amount"}, change type in Settings</span></label>
+ <label class="chk span2"><input type="checkbox" data-f="mtm" ${o.mtm?"checked":""}> Month-to-month after the end date</label>
+ <label class="chk span2"><input type="checkbox" data-f="prorate" ${o.prorate?"checked":""}> Prorate a partial first or last month</label>
+ <label class="span2">Notes<textarea rows="2" data-f="notes">${esc(o.notes||"")}</textarea></label></div>
+ <div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>${l?"Save":"Add tenant"}</button></div>`,mo=>{
+  mo.querySelector("[data-ok]").onclick=()=>{const f=readF(mo);if(!f.names||!f.rent||!f.start){toast("Name, rent and start date are needed");return;}
+   if(f.grace==null)delete f.grace;if(f.lateFee==null)delete f.lateFee;
+   const t=l||{id:uid()};Object.assign(t,f);if(!l)S.leases.push(t);save();closeModal();UI.view="tenants";UI.lease=t.id;render();window.scrollTo(0,0);toast(l?"Lease saved":"Tenant added");};});}
+
+function editExp(id,prop){if(needProps())return;const e=id?S.expenses.find(x=>x.id===id):null;
+ const o=e||{d:today(),prop:prop||UI.prop||S.properties[0].id,cat:"rep",amt:"",payee:"",note:""};let rcData=null,rcDel=false;
+ modal(`<h2>${e?"Edit expense":"Add an expense"}</h2><div class="form">
+ <label>Date<input type="date" data-f="d" value="${o.d}"></label><label>Amount<input type="number" step="0.01" data-f="amt" value="${o.amt}"></label>
+ <label class="span2">Paid to<input type="text" data-f="payee" value="${esc(o.payee||"")}" list="payees" placeholder="Plumber, county treasurer, insurer…"><datalist id="payees">${[...new Set(S.expenses.map(x=>x.payee).filter(Boolean))].slice(0,200).map(x=>`<option value="${esc(x)}">`).join("")}</datalist></label>
+ <label>Property<select data-f="prop">${propOpts(o.prop,true)}</select></label><label>Schedule E category<select data-f="cat">${catOpts(o.cat)}</select></label>
+ <label class="span2">Note<input type="text" data-f="note" value="${esc(o.note||"")}" placeholder="What was it for?"></label>
+ <label class="chk span2"><input type="checkbox" data-f="cap" ${o.cap?"checked":""}> This is an improvement (depreciate it instead of deducting now)</label>
+ <label class="span2" data-life style="${o.cap?"":"display:none"}">Recovery period<select data-f="life">${LIVES.map(([v,n])=>`<option value="${v}" ${+o.life===v?"selected":""}>${n}</option>`).join("")}</select></label>
+ <div class="span2"><div class="hint small muted" id="catHint">${esc((CAT[o.cat]||[])[3]||"")}</div></div>
+ <div class="span2" style="display:flex;gap:12px;align-items:center;border:1px dashed var(--rule);padding:10px;border-radius:4px"><span id="rcPrev">${o.receipt?`<img class="rthumb" data-rc="${e.id}" style="width:56px;height:56px">`:`<span class="clip" style="width:26px;height:26px">${ic("clip")}</span>`}</span><div class="grow small muted" id="rcTxt">${o.receipt?"Receipt attached":"Attach a receipt photo or PDF"}</div><button class="btn sm ghost" data-rc-add>${o.receipt?"Replace":"Attach"}</button>${o.receipt?`<button class="btn sm ghost" data-rc-view>View</button><button class="btn sm ghost" data-rc-del>Remove</button>`:""}</div></div>
+ <div class="foot">${e?`<button class="btn ghost l" data-del style="color:var(--bad)">Delete</button>`:""}<button class="btn ghost" data-close>Cancel</button>${!e?`<button class="btn ghost" data-ok data-more="1">Save + add another</button>`:""}<button class="btn brass" data-ok>${e?"Save":"Add expense"}</button></div>`,mo=>{
+  afterRender();
+  const cap=mo.querySelector("[data-f=cap]");cap.onchange=()=>mo.querySelector("[data-life]").style.display=cap.checked?"":"none";
+  const cs=mo.querySelector("[data-f=cat]");cs.onchange=()=>$("#catHint").textContent=(CAT[cs.value]||[])[3]||"";
+  mo.querySelector("[data-rc-add]").onclick=()=>pickFile("image/*,application/pdf",async f=>{try{rcData=await shrinkImage(f,1600);rcDel=false;$("#rcPrev").innerHTML=rcData.startsWith("data:image")?`<img class="rthumb" src="${rcData}" style="width:56px;height:56px">`:`<span class="rthumb">PDF</span>`;$("#rcTxt").textContent=f.name+" ready";}catch(x){toast("Couldn't read that file");}},true);
+  const vw=mo.querySelector("[data-rc-view]");if(vw)vw.onclick=()=>viewReceipt(e.id);
+  const rd=mo.querySelector("[data-rc-del]");if(rd)rd.onclick=()=>{rcDel=true;rcData=null;$("#rcPrev").innerHTML="";$("#rcTxt").textContent="Receipt will be removed";};
+  $$("[data-ok]",mo).forEach(b=>b.onclick=async()=>{const f=readF(mo);if(!f.amt){toast("Enter the amount");return;}f.life=f.cap?num(f.life):undefined;const t=e||{id:uid()};Object.assign(t,f);
+   if(rcData){const ok=await RC.put(t.id,rcData);t.receipt=!!ok;if(!ok)toast("Receipt couldn't be saved on this browser");}else if(rcDel){await RC.del(t.id);t.receipt=false;}
+   if(!e)S.expenses.push(t);save();closeModal();rerender();toast(e?"Saved":"Expense added");if(b.dataset.more)editExp(null,f.prop);});
+  const d=mo.querySelector("[data-del]");if(d)d.onclick=()=>confirmBox("Delete this expense?",esc(e.payee||"")+" "+money(+e.amt),"Delete",async()=>{S.expenses=S.expenses.filter(z=>z!==e);await RC.del(e.id);save();rerender();},true);});}
+async function viewReceipt(id){const d=await RC.get(id);if(!d){toast("No receipt saved");return;}if(d.startsWith("data:application/pdf")){const b=await(await fetch(d)).blob();download("receipt-"+id+".pdf",b);return;}modal(`<img class="rview" src="${d}"><div class="foot"><button class="btn ghost" data-close>Close</button></div>`,null,true);}
+
+function editTrip(id){if(needProps())return;const t=id?S.trips.find(x=>x.id===id):null;const o=t||{d:today(),prop:UI.prop||S.properties[0].id,miles:"",purpose:""};
+ modal(`<h2>${t?"Edit trip":"Log a trip"}</h2><div class="form"><label>Date<input type="date" data-f="d" value="${o.d}"></label><label>Miles (round trip)<input type="number" step="0.1" data-f="miles" value="${o.miles}"></label>
+ <label class="span2">Property<select data-f="prop">${propOpts(o.prop,true)}</select></label><label class="span2">Purpose<input type="text" data-f="purpose" value="${esc(o.purpose)}" list="purps" placeholder="Rent pickup, meet plumber, showing…"><datalist id="purps"><option value="Rent pickup"><option value="Meet contractor"><option value="Showing"><option value="Inspection"><option value="Supply run"><option value="Bank / post office"></datalist></label>
+ <label>From<input type="text" data-f="from" value="${esc(o.from||"")}"></label><label>To<input type="text" data-f="to" value="${esc(o.to||"")}"></label></div>
+ <div class="foot">${t?`<button class="btn ghost l" data-del style="color:var(--bad)">Delete</button>`:""}<button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>Save</button></div>`,mo=>{
+  mo.querySelector("[data-ok]").onclick=()=>{const f=readF(mo);if(!f.miles){toast("Enter the miles");return;}const x=t||{id:uid()};Object.assign(x,f);if(!t)S.trips.push(x);save();closeModal();rerender();toast("Trip saved");};
+  const d=mo.querySelector("[data-del]");if(d)d.onclick=()=>{S.trips=S.trips.filter(z=>z!==t);save();closeModal();rerender();};});}
+
+function editProp(id){const p=id?propById(id):null;const o=p||{name:"",address:"",type:"sfh",color:PCOLORS[S.properties.length%PCOLORS.length],units:[{id:uid(),name:"Main"}]};
+ let units=JSON.parse(JSON.stringify(o.units));
+ const uHTML=()=>units.map((u,i)=>`<div class="row" style="margin-bottom:6px"><input type="text" value="${esc(u.name)}" data-un="${i}" style="flex:1">${units.length>1?`<button class="btn sm ghost" data-urm="${i}">${ic("x")}</button>`:""}</div>`).join("");
+ modal(`<h2>${p?"Edit property":"Add a property"}</h2><div class="form">
+ <label class="span2">Nickname<input type="text" data-f="name" value="${esc(o.name)}" placeholder="e.g. Maple St Duplex"></label>
+ <label class="span2">Address<input type="text" data-f="address" value="${esc(o.address||"")}"></label>
+ <label>Type<select data-f="type">${PTYPES.map(([k,n])=>`<option value="${k}" ${o.type===k?"selected":""}>${n}</option>`).join("")}</select></label>
+ <label>Color<div class="row">${PCOLORS.map(c=>`<span data-col="${c}" style="width:24px;height:24px;border-radius:3px;background:${c};cursor:pointer;outline:${o.color===c?"3px solid var(--brass)":"none"};outline-offset:1px"></span>`).join("")}</div></label>
+ <div class="span2"><label style="margin-bottom:6px">Units / doors</label><div id="uList">${uHTML()}</div><button class="btn sm ghost" data-uadd>+ Add unit</button></div></div>
+ <fieldset><legend>For depreciation (optional now, needed at tax time)</legend><div class="form">
+ <label>Purchase date<input type="date" data-f="bought" value="${o.bought||""}"></label><label>Placed in service<input type="date" data-f="inService" value="${o.inService||""}"><span class="hint">First day it was available to rent, if later</span></label>
+ <label>Purchase price<input type="number" data-f="price" value="${o.price||""}"></label><label>Closing costs added to basis<input type="number" data-f="closing" value="${o.closing||""}"></label>
+ <label>Land value<input type="number" data-f="land" value="${o.land||""}"><span class="hint">From your county assessor's land/building split</span></label><label>Loan (lender, rate)<input type="text" data-f="loan" value="${esc(o.loan||"")}"></label></div></fieldset>
+ <div class="form" style="margin-top:12px"><label class="span2">Notes<textarea rows="2" data-f="notes">${esc(o.notes||"")}</textarea></label></div>
+ <div class="foot">${p?`<button class="btn ghost l" data-del style="color:var(--bad)">Delete</button>`:""}<button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>${p?"Save":"Add property"}</button></div>`,mo=>{
+  let color=o.color;
+  const bindU=()=>{$$("[data-un]",mo).forEach(i=>i.oninput=()=>units[+i.dataset.un].name=i.value);$$("[data-urm]",mo).forEach(b=>b.onclick=()=>{const u=units[+b.dataset.urm];if(S.leases.some(l=>l.unit===u.id)){toast("That unit has tenants. Remove them first.");return;}units.splice(+b.dataset.urm,1);$("#uList").innerHTML=uHTML();bindU();});};bindU();
+  mo.querySelector("[data-uadd]").onclick=()=>{if(units.length===1&&units[0].name==="Main")units[0].name="Unit A";units.push({id:uid(),name:"Unit "+String.fromCharCode(65+units.length)});$("#uList").innerHTML=uHTML();bindU();};
+  $$("[data-col]",mo).forEach(c=>c.onclick=()=>{color=c.dataset.col;$$("[data-col]",mo).forEach(x=>x.style.outline=x===c?"3px solid var(--brass)":"none");});
+  mo.querySelector("[data-ok]").onclick=()=>{const f=readF(mo);if(!f.name){toast("Give it a nickname");return;}units=units.filter(u=>u.name.trim());if(!units.length)units=[{id:uid(),name:"Main"}];const t=p||{id:uid()};Object.assign(t,f,{color,units});if(!p)S.properties.push(t);save();closeModal();UI.view="props";UI.propOpen=t.id;render();window.scrollTo(0,0);toast(p?"Saved":"Property added. Add your tenants next.");};
+  const d=mo.querySelector("[data-del]");if(d)d.onclick=()=>{const uids=p.units.map(u=>u.id);const n=S.leases.filter(l=>uids.includes(l.unit)).length;const ne=S.expenses.filter(e=>e.prop===p.id).length;confirmBox("Delete "+esc(p.name)+"?",`This also deletes ${n} lease${n!==1?"s":""} with their payments, and ${ne} expense${ne!==1?"s":""}. Save a backup first if unsure.`,"Delete",()=>{const lids=S.leases.filter(l=>uids.includes(l.unit)).map(l=>l.id);S.leases=S.leases.filter(l=>!lids.includes(l.id));S.payments=S.payments.filter(x=>!lids.includes(x.lease));S.charges=S.charges.filter(x=>!lids.includes(x.lease));S.expenses=S.expenses.filter(e=>e.prop!==p.id);S.trips=S.trips.filter(t=>t.prop!==p.id);S.properties=S.properties.filter(x=>x!==p);if(UI.prop===p.id)UI.prop="";save();UI.propOpen=null;render();},true);};});}
+
+function addCharge(leaseId){const l=leaseById(leaseId);modal(`<h2>Add a charge</h2><p class="muted">For ${esc(l.names)}: utilities bill-back, repair the tenant caused, pet fee, late fee…</p><div class="form"><label class="span2">What<input type="text" data-f="t" list="chg" placeholder="Water bill-back"><datalist id="chg"><option value="Late fee"><option value="Water bill-back"><option value="Utilities"><option value="Pet rent"><option value="Damage repair"><option value="Returned check fee"><option value="Parking"></datalist></label><label>Amount<input type="number" step="0.01" data-f="amt"></label><label>Add to month<input type="month" data-f="m" value="${thisMonth()}"></label></div><div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>Add charge</button></div>`,mo=>{mo.querySelector("[data-ok]").onclick=()=>{const f=readF(mo);if(!f.t||!f.amt){toast("Add what and how much");return;}S.charges.push({id:uid(),lease:l.id,m:f.m,d:today(),t:f.t,amt:f.amt,late:/late/i.test(f.t)});save();closeModal();rerender();};});}
+function editRem(){modal(`<h2>Add a reminder</h2><div class="form"><label class="span2">What<input type="text" data-f="t" placeholder="Insurance renews, HVAC service, lease renewal…"></label><label>Date<input type="date" data-f="d" value="${addDays(today(),30)}"></label><label>Property<select data-f="prop"><option value="">Any</option>${propOpts("")}</select></label></div><div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>Add</button></div>`,mo=>{mo.querySelector("[data-ok]").onclick=()=>{const f=readF(mo);if(!f.t){toast("What's the reminder?");return;}S.reminders.push(Object.assign({id:uid()},f));save();closeModal();rerender();};});}
+function moveOut(l){modal(`<h2>Move out: ${esc(l.names)}</h2><p class="muted">Ends the lease and settles the ${money(+l.deposit||0)} deposit.</p><div class="form"><label>Move-out date<input type="date" data-f="d" value="${today()}"></label><label>Deposit kept<input type="number" step="0.01" data-f="kept" value="0"><span class="hint">For damage or unpaid rent. Counts as income.</span></label><label class="span2">Reason kept (for your records)<input type="text" data-f="why"></label></div><div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>End lease</button></div>`,mo=>{mo.querySelector("[data-ok]").onclick=()=>{const f=readF(mo);l.moveOut=f.d;l.mtm=false;if(f.kept>0)S.payments.push({id:uid(),lease:l.id,m:"",d:f.d,amt:f.kept,method:"Deposit",kind:"kept",note:f.why});l.depReturned=r2((+l.deposit||0)-(f.kept||0));save();closeModal();rerender();toast("Lease ended. Return "+money(l.depReturned)+" of the deposit.");};});}
+function quickAdd(){modal(`<h2>Add</h2><div class="row" style="flex-direction:column;align-items:stretch;gap:10px;margin-top:10px"><button class="btn brass" data-q="pay">${ic("rent")}Record rent payment</button><button class="btn" data-q="exp">${ic("expenses")}Add expense + receipt</button><button class="btn ghost" data-q="trip">${ic("miles")}Log a trip</button><button class="btn ghost" data-q="rem">Add a reminder</button></div>`,m=>$$("[data-q]",m).forEach(b=>b.onclick=()=>{const k=b.dataset.q;closeModal();if(k==="pay")editPay();if(k==="exp")editExp();if(k==="trip")editTrip();if(k==="rem")editRem();}));}
+
+/* ---------- printed documents ---------- */
+const docHead=(title,sub)=>{const s=st();return`<div class="dh"><div><h1>${title}</h1><div class="small" style="color:#555;margin-top:4px">${sub||""}</div></div><div class="meta"><b style="font-size:11pt;color:#111">${esc(s.company||s.owner||"Landlord")}</b><br>${[s.company&&s.owner,s.address,s.phone,s.email].filter(Boolean).map(esc).join("<br>")}</div></div>`;};
+function receiptDoc(p){const l=leaseById(p.lease)||{};const n="R-"+p.d.replace(/-/g,"").slice(2)+"-"+p.id.slice(-4).toUpperCase();
+ return`<div class="doc"><div class="rcp">${docHead("Rent receipt","No. "+n)}<table><tbody><tr><td>Received from</td><td><b>${esc(l.names||"")}</b></td></tr><tr><td>Property</td><td>${esc(unitLabel(l.unit))}${(unitById(l.unit)||{prop:{}}).prop.address?"<br>"+esc(unitById(l.unit).prop.address):""}</td></tr><tr><td>Amount</td><td><b style="font-size:16pt">${money(+p.amt)}</b></td></tr><tr><td>For</td><td>${p.kind==="deposit"?"Security deposit":p.kind==="kept"?"Deposit applied":"Rent"+(p.m?" for "+fmtML(p.m):"")}</td></tr><tr><td>Date received</td><td>${fmtDY(p.d)}</td></tr><tr><td>Method</td><td>${esc(p.method||"")}${p.note?" · "+esc(p.note):""}</td></tr>${p.kind==="rent"&&p.m&&l.id?`<tr><td>Balance after this payment</td><td>${money(Math.max(0,leaseBalance(l)))}</td></tr>`:""}</tbody></table><div style="position:absolute;right:30px;bottom:70px"><span class="stamp ok">Paid</span></div><p class="small" style="margin-top:14px">${esc(st().receiptNote||"")}</p><div class="sig"><div>Received by</div><div>Date</div></div></div></div>`;}
+function stmtDoc(l){const L=leaseLedger(l);const bal=L.length?L[L.length-1].bal:0;return`<div class="doc">${docHead("Tenant statement",esc(l.names)+" · "+esc(unitLabel(l.unit))+" · as of "+fmtDY(today()))}<table><thead><tr><th>Date</th><th>Description</th><th class="r">Charges</th><th class="r">Payments</th><th class="r">Balance</th></tr></thead><tbody>${L.map(r=>`<tr><td>${fmtDY(r.d)}</td><td>${esc(r.t)}</td><td class="amt">${r.ch?money(r.ch):""}</td><td class="amt">${r.pay?money(r.pay):""}</td><td class="amt">${money(r.bal)}</td></tr>`).join("")}<tr class="tot"><td colspan="4">${bal>0?"Balance due":bal<0?"Credit":"Paid in full"}</td><td class="amt">${money(Math.abs(bal))}</td></tr></tbody></table><p class="small" style="margin-top:14px">Security deposit held: ${money(+l.deposit||0)}</p></div>`;}
+function taxDoc(y){const ps=S.properties;const T=schedE(y,"");const lines=CATS.slice().sort((a,b)=>a[2]-b[2]);
+ const part=(p)=>{const e=schedE(y,p?p.id:"");return`<table class="sche"><tbody><tr><td class="ln">3</td><td>Rents received</td><td class="amt">${money(e.rents)}</td></tr>${lines.filter(c=>c[2]<18).map(c=>`<tr><td class="ln">${c[2]}</td><td>${c[1]}${c[0]==="auto"&&e.miles?` (${Math.round(e.miles)} mi × $${mileRate(y)})`:""}</td><td class="amt">${money(e.L[c[0]])}</td></tr>`).join("")}<tr><td class="ln">18</td><td>Depreciation (estimate, see schedule)</td><td class="amt">${money(e.depr)}</td></tr><tr><td class="ln">19</td><td>Other</td><td class="amt">${money(e.L.oth)}</td></tr><tr class="tot"><td class="ln">20</td><td>Total expenses</td><td class="amt">${money(e.total)}</td></tr><tr class="tot"><td class="ln">21</td><td>Income or (loss)</td><td class="amt">${e.net<0?"("+money(-e.net)+")":money(e.net)}</td></tr></tbody></table>`;};
+ const dep=ps.map(p=>{const as=[{n:"Building",d:p.inService||p.bought,b:propBasis(p),life:27.5}].concat(S.expenses.filter(x=>x.cap&&x.prop===p.id).map(x=>({n:x.note||x.payee||"Improvement",d:x.d,b:+x.amt,life:+x.life||27.5})));return as.map(a=>`<tr><td>${esc(p.name)}</td><td>${esc(a.n)}</td><td>${a.d?fmtDY(a.d):"–"}</td><td class="amt">${money0(a.b)}</td><td class="amt">${a.life}</td><td class="amt">${money(deprAsset(a.b,a.d,a.life,y))}</td></tr>`).join("");}).join("");
+ const con=contractors(y).filter(c=>c.a>=(+st().nec||2000));
+ return ps.map((p,i)=>`<div class="doc pb">${docHead("Schedule E worksheet "+y,"Property "+String.fromCharCode(65+i)+": "+esc(p.name)+(p.address?" · "+esc(p.address):"")+" · "+esc((PTYPES.find(t=>t[0]===p.type)||PTYPES[4])[1]))}${part(p)}</div>`).join("")+
+ `<div class="doc">${docHead("Summary "+y,ps.length+" propert"+(ps.length>1?"ies":"y")+" · prepared "+fmtDY(today()))}${part(null)}<h3 style="margin-top:20px">Depreciation detail (straight line, mid-month)</h3><table><thead><tr><th>Property</th><th>Asset</th><th>In service</th><th class="r">Basis</th><th class="r">Years</th><th class="r">${y}</th></tr></thead><tbody>${dep}</tbody></table>${con.length?`<h3 style="margin-top:20px">Contractors paid ${money0(+st().nec||2000)} or more</h3><table><tbody>${con.map(c=>`<tr><td>${esc(c.n)}</td><td class="amt">${money(c.a)}</td></tr>`).join("")}</tbody></table>`:""}<p class="small" style="margin-top:20px;color:#555">Cash basis. Shared expenses split evenly across properties. Mileage at the IRS standard rate. Depreciation is an estimate for review by a tax professional. Prepared with Toolsian Landlord Ledger.</p></div>`;}
+async function receiptPack(y){const ex=S.expenses.filter(e=>inYear(e.d,y)&&e.receipt).sort((a,b)=>a.d.localeCompare(b.d));if(!ex.length){alertBox("No receipts for "+y,"Attach receipt photos to expenses and they'll print here, one per half page with the details.");return;}
+ let h=`<div class="doc pb">${docHead("Receipts "+y,ex.length+" receipts · "+money(ex.reduce((a,e)=>a+(+e.amt),0)))}<table><thead><tr><th>#</th><th>Date</th><th>Payee</th><th>Property</th><th>Category</th><th class="r">Amount</th></tr></thead><tbody>${ex.map((e,i)=>`<tr><td>${i+1}</td><td>${fmtDY(e.d)}</td><td>${esc(e.payee||"")}</td><td>${esc(propName(e.prop))}</td><td>${e.cap?"Improvement":esc(catName(e.cat))}</td><td class="amt">${money(+e.amt)}</td></tr>`).join("")}</tbody></table></div>`;
+ for(let i=0;i<ex.length;i++){const e=ex[i];const d=await RC.get(e.id);h+=`<div class="doc" style="page-break-inside:avoid;margin-bottom:24px"><div style="font-family:var(--sans);font-size:10pt;border-bottom:1px solid #111;padding-bottom:4px;margin-bottom:8px"><b>#${i+1}</b> · ${fmtDY(e.d)} · ${esc(e.payee||"")} · ${money(+e.amt)} · ${esc(propName(e.prop))} · ${e.cap?"Improvement":esc(catName(e.cat))}</div>${d&&d.startsWith("data:image")?`<img src="${d}" style="max-width:100%;max-height:4.2in;display:block">`:`<p class="small">${d?"PDF receipt: open it from the expense in the app.":"Receipt missing."}</p>`}</div>`;}
+ printHTML(h);}
+
+/* ---------- actions ---------- */
+document.addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(!a)return;if(/^(A|TR|DIV|SPAN)$/.test(a.tagName))e.preventDefault();const fn=ACT[a.dataset.act];if(fn)fn(a,a.dataset.id,e);});
+const ACT={
+ go:a=>go(a.dataset.v),tour:()=>startTour(),
+ "new-pay":()=>editPay(),"pay-for":(a,id)=>editPay(null,id,a.dataset.m),"edit-pay":(a,id)=>editPay(id),
+ "new-exp":a=>editExp(null,a.dataset.prop),"edit-exp":(a,id)=>editExp(id),
+ "new-trip":()=>editTrip(),"edit-trip":(a,id)=>editTrip(id),
+ "new-lease":a=>editLease(null,a.dataset.unit),"edit-lease":(a,id)=>editLease(id),
+ "open-lease":(a,id)=>{UI.view="tenants";UI.lease=id;render();window.scrollTo(0,0);},
+ back:()=>{UI.lease=null;render();},
+ "new-prop":()=>editProp(null),"edit-prop":(a,id)=>editProp(id),
+ "open-prop":(a,id)=>{UI.view="props";UI.propOpen=id;render();window.scrollTo(0,0);},
+ "back-prop":()=>{UI.propOpen=null;render();},
+ "new-rem":()=>editRem(),
+ "roll-mode":a=>{UI.rollMode=a.dataset.v;render();},
+ "month-nav":a=>{UI.month=addMonths(UI.month||thisMonth(),+a.dataset.d);render();},
+ "year-nav":a=>{UI.year=(UI.year||+(UI.month||thisMonth()).slice(0,4))+ +a.dataset.d;render();},
+ "ten-filter":a=>{UI.tenFilter=a.dataset.v;render();},
+ "exp-cat":a=>{UI.expCat=a.dataset.v;render();},
+ "late-fee":(a,id)=>{const l=leaseById(id);const m=a.dataset.m;const amt=lateFeeAmt(l,m);S.charges.push({id:uid(),lease:id,m,d:today(),t:"Late fee",amt,late:true});save();rerender();toast(money(amt)+" late fee added to "+tenantShort(l)+"'s ledger");},
+ "add-charge":(a,id)=>addCharge(id),
+ "del-charge":(a,id)=>{S.charges=S.charges.filter(c=>c.id!==id);save();rerender();},
+ renew:(a,id)=>{const l=leaseById(id);modal(`<h2>Renew lease</h2><p class="muted">${esc(l.names)} · now ${money(+l.rent)}/mo until ${l.end?fmtDY(l.end):"open"}</p><div class="form"><label>New end date<input type="date" data-f="end" value="${l.end?addDays(addMonths(ym(l.end),12)+l.end.slice(7),0):""}"></label><label>New rent from next term<input type="number" step="0.01" data-f="rent" value="${l.rent}"></label></div><p class="small muted">A rent change starts a new lease record from the day after the old end date, so past months keep the old rent.</p><div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>Renew</button></div>`,mo=>mo.querySelector("[data-ok]").onclick=()=>{const f=readF(mo);if(!f.end){toast("Pick the new end date");return;}if(f.rent!==+l.rent&&l.end){const n=Object.assign(JSON.parse(JSON.stringify(l)),{id:uid(),start:addDays(l.end,1),end:f.end,rent:f.rent,prorate:false});l.moveOut=null;l.mtm=false;S.leases.push(n);n.renewOf=l.id;l.renewed=true;save();closeModal();UI.lease=n.id;render();}else{l.end=f.end;l.rent=f.rent;save();closeModal();rerender();}toast("Lease renewed");});},
+ "move-out":(a,id)=>moveOut(leaseById(id)),
+ "del-lease":(a,id)=>{const l=leaseById(id);confirmBox("Delete this lease?","Deletes "+esc(l.names)+" with all their payments and charges. Use Move out instead to keep the history.","Delete",()=>{S.leases=S.leases.filter(x=>x!==l);S.payments=S.payments.filter(p=>p.lease!==id);S.charges=S.charges.filter(c=>c.lease!==id);save();UI.lease=null;render();},true);},
+ "print-rcpt":(a,id)=>printHTML(receiptDoc(S.payments.find(p=>p.id===id))),
+ "print-stmt":(a,id)=>printHTML(stmtDoc(leaseById(id))),
+ "print-tax":()=>{if(!S.properties.length)return;printHTML(taxDoc(UI.year||taxYearDefault()));},
+ "print-rcpts":()=>receiptPack(UI.year||taxYearDefault()),
+ "tax-csv":()=>{const y=UI.year||taxYearDefault();const ps=S.properties;const rows=[["Line","Item",...ps.map(p=>p.name),"Total"]];const E=ps.map(p=>schedE(y,p.id));const T=schedE(y,"");
+  rows.push([3,"Rents received",...E.map(e=>e.rents),T.rents]);CATS.slice().sort((a,b)=>a[2]-b[2]).forEach(c=>{if(c[2]===19)rows.push([18,"Depreciation (estimate)",...E.map(e=>e.depr),T.depr]);rows.push([c[2],c[1],...E.map(e=>e.L[c[0]]),T.L[c[0]]]);});rows.push([20,"Total expenses",...E.map(e=>e.total),T.total]);rows.push([21,"Income or (loss)",...E.map(e=>e.net),T.net]);
+  download("schedule-e-"+y+".csv",toCSV(rows),"text/csv");},
+ "export-exp":()=>{const rows=[["Date","Payee","Property","Category","Schedule E line","Amount","Improvement","Life (yrs)","Note","Receipt"]].concat(S.expenses.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(e=>[e.d,e.payee,propName(e.prop),catName(e.cat),e.cap?"":(CAT[e.cat]||[])[2],e.amt,e.cap?"yes":"",e.cap?e.life:"",e.note,e.receipt?"yes":""]));download("landlord-expenses-"+today()+".csv",toCSV(rows),"text/csv");},
+ "export-pay":()=>{const rows=[["Date received","Tenant","Unit","For month","Kind","Amount","Method","Note"]].concat(S.payments.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(p=>{const l=leaseById(p.lease)||{};return[p.d,l.names,unitLabel(l.unit),p.m,p.kind,p.amt,p.method,p.note];}));download("landlord-payments-"+today()+".csv",toCSV(rows),"text/csv");},
+ "export-trips":()=>{const rows=[["Date","Property","Purpose","From","To","Miles","Rate","Value"]].concat(S.trips.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(t=>{const r=mileRate(+t.d.slice(0,4));return[t.d,propName(t.prop),t.purpose,t.from,t.to,t.miles,r,r2(t.miles*r)];}));download("landlord-mileage-"+today()+".csv",toCSV(rows),"text/csv");},
+ "import-exp":()=>{if(needProps())return;pickFile(".csv,text/csv",importBank);},
+ theme:a=>{setLook(a.dataset.v);render();},
+ backup:async()=>{const inc=$("#bkRc")?$("#bkRc").checked:true;const rc=inc?await RC.all():[];download("toolsian-landlord-backup-"+today()+".json",JSON.stringify({app:"toolsian-landlord",v:APP_VERSION,saved:new Date().toISOString(),data:S,receipts:rc}),"application/json");st().lastBackup=today();save();render();toast("Backup saved to your Downloads");},
+ restore:()=>pickFile(".json,application/json",txt=>{try{const o=JSON.parse(txt);if(o.app!=="toolsian-landlord"||!o.data)throw 0;confirmBox("Restore this backup?",`Saved ${fmtDY(o.saved.slice(0,10))}${o.receipts&&o.receipts.length?" with "+o.receipts.length+" receipt photos":""}. It replaces everything in the app now.`,"Restore",async()=>{S=Object.assign(blank(),o.data);S.settings=Object.assign(blank().settings,o.data.settings||{});await RC.clear();for(const r of o.receipts||[])await RC.put(r.id,r.data);save();UI.lease=null;UI.propOpen=null;render();toast("Backup restored");});}catch(e){alertBox("Not a backup file","Choose a file named toolsian-landlord-backup-….json.");}}),
+ reset:()=>confirmBox("Erase everything?","All properties, tenants, payments, expenses and receipts will be deleted from this browser. Save a backup first if you might want them.","Erase",async()=>{await RC.clear();localStorage.removeItem(KEY);location.reload();},true),
+ "load-demo":()=>confirmBox("Load sample rentals?","This replaces what's in the app now with three sample properties.","Load samples",()=>{const t=st().toured;S=demoData();S.settings.toured=t;save();UI.view="home";render();}),
+ "leave-demo":()=>{DEMO_SESSION=false;location.reload();},
+ "clear-demo":()=>confirmBox("Clear the sample rentals?","You'll start with an empty ledger. Your look stays.","Clear samples",async()=>{const t=st().toured;S=blank();S.settings.onboarded=true;S.settings.toured=t;await RC.clear();save();UI.prop="";UI.view="home";render();setupWizard();})
+};
+/* bank CSV import: Date, Description/Payee, Amount (debits) */
+function importBank(txt){const rows=parseCSV(txt);if(rows.length<2){alertBox("Nothing to import","The file needs a header row and at least one line.");return;}
+ const h=rows[0].map(x=>x.trim().toLowerCase());const col=(...ns)=>h.findIndex(x=>ns.some(n=>x.includes(n)));
+ const ci={d:col("date"),p:col("payee","description","merchant","name","memo"),a:col("amount","debit","withdrawal"),c:col("category")};
+ if(ci.d<0||ci.a<0){alertBox("Columns not found","Your CSV needs a Date and an Amount (or Debit) column. Most bank exports have them.");return;}
+ const items=rows.slice(1).map(r=>{let a=num(r[ci.a]);const raw=String(r[ci.d]||"").trim();let d=raw;const m1=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(m1)d=(m1[3].length===2?"20"+m1[3]:m1[3])+"-"+pad(m1[1])+"-"+pad(m1[2]);return{d:d.slice(0,10),p:ci.p>=0?(r[ci.p]||"").trim():"",a,c:ci.c>=0?r[ci.c]:""};}).filter(x=>x.a&&/^\d{4}-\d\d-\d\d$/.test(x.d));
+ const debits=items.filter(x=>x.a<0).length>items.length/3?items.filter(x=>x.a<0).map(x=>Object.assign(x,{a:-x.a})):items.filter(x=>x.a>0);
+ const guess=p=>{p=p.toLowerCase();return/insur|state farm|allstate|geico|progressive/.test(p)?"ins":/treasur|county|tax/.test(p)?"tax":/water|sewer|electric|gas co|energy|utilit|trash|waste/.test(p)?"util":/mortgage|loan|bank of|chase|wells|rocket/.test(p)?"mort":/home depot|lowe|ace hard|menards|hardware/.test(p)?"sup":/plumb|hvac|roof|handyman|electrician|repair/.test(p)?"rep":/lawn|clean|pest|snow/.test(p)?"clean":/zillow|apartments|craigslist|facebook|ad/.test(p)?"adv":/cpa|attorney|law|legal|tax prep/.test(p)?"legal":/hoa|association/.test(p)?"oth":"rep";};
+ if(!debits.length){alertBox("No expenses found","Couldn't find any spending lines in that file.");return;}
+ modal(`<h2>Import ${debits.length} lines</h2><p class="muted">Untick anything that isn't a rental expense. Check the category and property for each line.</p><div style="max-height:52vh;overflow:auto;border:1px solid var(--rule)"><table><thead><tr><th></th><th>Date</th><th>Payee</th><th class="r">Amount</th><th>Category</th><th>Property</th></tr></thead><tbody>${debits.map((x,i)=>`<tr><td><input type="checkbox" data-ii="${i}" checked></td><td class="small nowrap">${fmtD(x.d)}</td><td class="small">${esc(x.p)}</td><td class="amt n">${money(x.a)}</td><td><select data-ic="${i}" style="min-height:30px;padding:3px">${catOpts(guess(x.p))}</select></td><td><select data-ip="${i}" style="min-height:30px;padding:3px">${propOpts(UI.prop||S.properties[0].id,true)}</select></td></tr>`).join("")}</tbody></table></div><div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn brass" data-ok>Import selected</button></div>`,mo=>{mo.querySelector("[data-ok]").onclick=()=>{let n=0;debits.forEach((x,i)=>{if(!mo.querySelector(`[data-ii="${i}"]`).checked)return;if(S.expenses.some(e=>e.d===x.d&&+e.amt===x.a&&e.payee===x.p))return;S.expenses.push({id:uid(),d:x.d,payee:x.p,amt:r2(x.a),cat:mo.querySelector(`[data-ic="${i}"]`).value,prop:mo.querySelector(`[data-ip="${i}"]`).value,note:"Imported"});n++;});save();closeModal();rerender();toast(n+" expenses imported");};},true);}
+
+/* ---------- field edits ---------- */
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.hasAttribute("data-prop-pick")){UI.prop=t.value;UI.propOpen=null;UI.lease=null;render();return;}
+ if(t.hasAttribute("data-month")){if(t.value){UI.month=t.value;render();}return;}
+ if(t.hasAttribute("data-exp-year")){UI.expYear=+t.value;render();return;}
+ if(t.hasAttribute("data-tax-year")){UI.year=+t.value;render();return;}
+ if(t.hasAttribute("data-exp-cat")){UI.expCat=t.value;render();return;}
+ if(t.dataset.remDone){const r=S.reminders.find(x=>x.id===t.dataset.remDone);if(r){r.done=true;save();setTimeout(rerender,250);toast("Done: "+r.t);}return;}
+ if(t.dataset.mile){st().mileRates=st().mileRates||{};const v=num(t.value);if(v==null)delete st().mileRates[t.dataset.mile];else st().mileRates[t.dataset.mile]=v;save();return;}
+ if(t.dataset.s){const k=t.dataset.s;st()[k]=t.type==="number"?(num(t.value)||0):t.value;save();if(k==="currency")rerender();return;}
+});
+let sT;document.addEventListener("input",e=>{const t=e.target;if(!t.hasAttribute("data-search"))return;clearTimeout(sT);sT=setTimeout(()=>{UI.q=t.value;const pos=t.selectionStart;render();const n=$("[data-search]");if(n){n.focus();n.setSelectionRange(pos,pos);}},200);});
+
+/* ---------- first-run ---------- */
+function setupWizard(){modal(`<div class="eyebrow" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brass-d);font-weight:700">Step 1 of 2</div><h2>About you</h2><p class="muted">This goes on rent receipts and statements. You can skip it.</p><div class="form"><label class="span2">Your name<input type="text" data-f="owner" value="${esc(st().owner)}"></label><label class="span2">Business / LLC (optional)<input type="text" data-f="company" value="${esc(st().company)}"></label><label>Phone<input type="tel" data-f="phone" value="${esc(st().phone)}"></label><label>Email<input type="email" data-f="email" value="${esc(st().email)}"></label></div><div class="foot"><button class="btn ghost l" data-close>Skip</button><button class="btn brass" data-ok>Next: first property →</button></div>`,m=>m.querySelector("[data-ok]").onclick=()=>{Object.assign(st(),readF(m));save();closeModal();editProp(null);});}
+const WELCOME=[
+ {k:"Toolsian Landlord Ledger",h:"Rent in. Repairs out. Taxes done.",p:"A private rent and expense book for landlords with 1 to 20 doors. No subscription, no bank login.",
+  b:`<div class="wsteps"><div class="wstep"><div class="n">I.</div><b>Rent roll</b><span>See who's paid, partial or late this month. Late fees, receipts and a ledger for every tenant.</span></div><div class="wstep"><div class="n">II.</div><b>Expenses & receipts</b><span>Snap the receipt, pick the Schedule E line. Import from your bank CSV. Log mileage.</span></div><div class="wstep"><div class="n">III.</div><b>Tax time</b><span>Schedule E for every property, depreciation estimate and a 1099 list, ready for your preparer.</span></div></div>`},
+ {k:"Make it yours",h:"Pick your ledger.",p:"Change it any time in Settings.",b:()=>`<div class="looks">${Object.entries(THEMES).map(([k,t])=>`<div class="look ${LOOK.theme===k?"on":""}" data-look="${k}"><div class="sw" style="background:${t.ink}"><i></i><u style="background:${t.acc}"></u></div><span>${t.n}</span></div>`).join("")}</div>`},
+ {k:"Private by design",h:"Your books stay with you.",p:"Everything is saved on this device only.",
+  b:`<div class="wfeat"><div class="ic">✓</div><div><b>No account, no bank connection</b><br><span class="muted">Nothing is sent anywhere. Works offline.</span></div><div class="ic">⇩</div><div><b>One-click backups</b><br><span class="muted">Save a backup file monthly. Use it to move to a new computer or your phone.</span></div><div class="ic">§</div><div><b>Built around Schedule E</b><br><span class="muted">An organizer, not tax advice. Review with your preparer.</span></div></div><p class="muted small" style="margin:14px 0 0">Look around with three sample rentals first, or set up yours now. Samples clear with one click.</p>`}];
+function showWelcome(i){i=i||0;let w=$(".welcome");if(!w){w=document.createElement("div");w.className="welcome";document.body.appendChild(w);}const c=WELCOME[i],last=i===WELCOME.length-1;
+ w.innerHTML=`<div class="wbox"><div class="wtop"><div class="eyebrow">${c.k}</div><h2>${c.h}</h2><p>${c.p}</p>${i===0?'<span class="stamp ok big">Paid</span>':""}</div><div class="wbody">${typeof c.b==="function"?c.b():c.b}</div><div class="wfoot"><div class="dots">${WELCOME.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div>${i?'<button class="btn ghost" data-w="back">Back</button>':""}${last?`<button class="btn ghost" data-w="demo">See sample rentals</button><button class="btn brass" data-w="start">Set up my rentals</button>`:'<button class="btn brass" data-w="next">Next →</button>'}</div></div>`;
+ w.onclick=e=>{const lk=e.target.closest("[data-look]");if(lk){setLook(lk.dataset.look);render();showWelcome(i);return;}const b=e.target.closest("[data-w]");if(!b)return;const a=b.dataset.w;
+  if(a==="next")showWelcome(i+1);else if(a==="back")showWelcome(i-1);else{w.remove();if(a==="demo"){const t=st().toured;S=demoData();S.settings.toured=t;save();UI.view="home";render();startTour();}else{st().onboarded=true;save();render();setupWizard();}}};}
+
+/* ---------- tour ---------- */
+const TOUR=[
+ {view:"home",sel:"#heroRent",t:"This month's rent",x:"What's expected, what's in, and what's still out. Red on the bar is rent past the grace period."},
+ {view:"home",sel:"#attn",t:"Who needs a nudge",x:"Late and partial payments, plus leases ending soon. Record a payment right here."},
+ {view:"home",sel:"#kpis",t:"The year so far",x:"Rent in, expenses, cash flow and an estimate of your taxable income after depreciation."},
+ {view:"rent",pre:()=>UI.rollMode="month",sel:"#rollCard",t:"Rent roll",x:"Every unit, every month: owed, paid and a stamp. Add a late fee with one click after the grace period."},
+ {view:"rent",pre:()=>UI.rollMode="year",sel:"#gridCard",t:"12 months at a glance",x:"Spot slow payers fast. Click any month to record a payment for it."},
+ {view:"tenants",pre:()=>{const l=S.leases.find(x=>leaseActiveIn(x,thisMonth()));if(l)UI.lease=l.id;},sel:"#ledgerCard",t:"A ledger for every tenant",x:"Rent, charges and payments with a running balance. Print a receipt for any payment or a full statement."},
+ {view:"expenses",sel:"#expCard",t:"Expenses with receipts",x:"Pick the Schedule E line, attach a photo of the receipt, or import a whole year from your bank's CSV."},
+ {view:"props",pre:()=>{if(S.properties[0])UI.propOpen=S.properties[0].id;},sel:"#deprCard",t:"Depreciation, estimated",x:"From the purchase price and land value, plus big improvements like a new roof. Straight line, mid-month."},
+ {view:"tax",sel:"#schedCard",t:"Tax time in one page",x:"Every Schedule E line for every property. Print it or export CSV for your preparer, with a receipt pack."},
+ {view:"settings",sel:"#backupCard",t:"Save a backup",x:"Your data lives on this device only. Save a backup file monthly. That's the tour. Replay it from Help."}];
+let tourI=-1;
+function startTour(){closeModal();$(".welcome")&&$(".welcome").remove();$("#drawer").classList.remove("open");tourI=0;tourStep(1);}
+function endTour(){tourI=-1;[".tour-hole",".tour-tip",".tour-block"].forEach(x=>{const e=$(x);e&&e.remove();});st().toured=true;save();UI.view="home";UI.lease=null;UI.propOpen=null;UI.rollMode="month";render();window.scrollTo(0,0);toast("Tour finished");}
+function tourStep(dir){const t=TOUR[tourI];if(!t){endTour();return;}UI.lease=null;UI.propOpen=null;if(t.pre)t.pre();UI.view=t.view;render();window.scrollTo(0,0);
+ const el=$(t.sel);if(!el){tourI+=dir;if(tourI<0)tourI=0;if(tourI>=TOUR.length){endTour();return;}return tourStep(dir);}
+ if(innerWidth<=760){const tipH=($(".tour-tip")&&$(".tour-tip").offsetHeight)||230;const r0=el.getBoundingClientRect();const room=innerHeight-tipH-80;window.scrollBy(0,r0.top-64-Math.max(0,(room-Math.min(r0.height,room))/2));}else el.scrollIntoView({block:"center"});
+ let blk=$(".tour-block");if(!blk){blk=document.createElement("div");blk.className="tour-block";document.body.appendChild(blk);}
+ let hole=$(".tour-hole");if(!hole){hole=document.createElement("div");hole.className="tour-hole";document.body.appendChild(hole);}
+ let tip=$(".tour-tip");if(!tip){tip=document.createElement("div");tip.className="tour-tip";document.body.appendChild(tip);}
+ tip.innerHTML=`<div class="bar"><i style="width:${(tourI+1)/TOUR.length*100}%"></i></div><div class="k">Step ${tourI+1} of ${TOUR.length}</div><h3>${t.t}</h3><p>${t.x}</p><div class="row" style="justify-content:space-between"><a class="small muted" style="cursor:pointer" data-t="end">Skip tour</a><div class="row">${tourI>0?'<button class="btn sm ghost" data-t="back">Back</button>':""}<button class="btn sm brass" data-t="next">${tourI===TOUR.length-1?"Finish":"Next →"}</button></div></div>`;
+ tip.onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;const a=b.dataset.t;if(a==="end")endTour();else if(a==="next"){tourI++;tourStep(1);}else{tourI--;tourStep(-1);}};placeTour();}
+function placeTour(){if(tourI<0)return;const t=TOUR[tourI];const el=$(t.sel),hole=$(".tour-hole"),tip=$(".tour-tip");if(!el||!hole||!tip)return;
+ const r=el.getBoundingClientRect();const mobile=innerWidth<=760;const maxH=mobile?innerHeight-tip.offsetHeight-90:innerHeight-20;const h=Math.min(r.height,Math.max(80,maxH));
+ Object.assign(hole.style,{left:r.left-6+"px",top:Math.max(4,r.top-6)+"px",width:r.width+12+"px",height:h+12+"px"});if(mobile)return;
+ const tw=330,th=tip.offsetHeight;let left=r.right+16,top=r.top;if(left+tw>innerWidth-10){left=r.left-tw-16;if(left<10){left=r.left;top=r.bottom+16;if(top+th>innerHeight-10)top=r.top-th-16;}}
+ if(top<10)top=Math.min(innerHeight-th-10,Math.max(10,r.top+20));left=Math.max(10,Math.min(left,innerWidth-tw-10));top=Math.max(10,Math.min(top,innerHeight-th-10));Object.assign(tip.style,{left:left+"px",top:top+"px"});}
+addEventListener("resize",placeTour);addEventListener("scroll",placeTour,{passive:true});
+addEventListener("keydown",e=>{if(tourI<0){if(e.key==="Escape")closeModal();return;}if(e.key==="Escape")endTour();if(e.key==="ArrowRight"){tourI++;tourStep(1);}if(e.key==="ArrowLeft"&&tourI>0){tourI--;tourStep(-1);}});
+
+/* ---------- phone / web version: unlock + install ---------- */
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,"");
+function isUnlocked(){try{return localStorage.getItem(UNLOCK_KEY)==="1";}catch(e){return false;}}
+function showGate(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+ const g=document.createElement("div");g.className="gate";g.innerHTML=`<div class="wbox">${LOGO(52)}<h2 style="margin-top:12px">Landlord Ledger</h2><p class="muted">Enter the access code from the Start Here guide in your Etsy download.</p><input type="text" id="gCode" placeholder="RENT-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="err" id="gErr"></div><button class="btn brass" id="gGo">Unlock</button><button class="btn ghost" id="gDemo">Try the demo first</button>${ios&&!standalone?`<div class="ios"><b>On iPhone or iPad:</b> first tap Share, then <b>Add to Home Screen</b>. Open the app from your Home Screen and enter the code there, so your books are kept safely.</div>`:""}<p class="small muted" style="margin:14px 0 0">Lost the code? Re-download from your Etsy Purchases page or message Toolsian on Etsy.</p></div>`;
+ document.body.appendChild(g);
+ const go=async()=>{const c=normCode($("#gCode").value);if(!c){$("#gErr").textContent="Type your code first.";return;}let ok=false;try{ok=(await sha(c))===UNLOCK_HASH;}catch(e){$("#gErr").textContent="This browser can't check the code. Try Safari or Chrome.";return;}if(!ok){$("#gErr").textContent="That code doesn't match. Check for typos.";return;}try{localStorage.setItem(UNLOCK_KEY,"1");}catch(e){}g.remove();begin();};
+ $("#gGo").onclick=go;$("#gCode").onkeydown=e=>{if(e.key==="Enter")go();};
+ $("#gDemo").onclick=()=>{g.remove();DEMO_SESSION=true;S=demoData();S.settings.toured=false;render();startTour();};}
+function pwa(){if(!HOSTED)return;const add=(tag,attrs)=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);document.head.appendChild(e);};
+ add("link",{rel:"manifest",href:"manifest.webmanifest"});add("link",{rel:"apple-touch-icon",href:"icon-180.png"});add("meta",{name:"apple-mobile-web-app-capable",content:"yes"});add("meta",{name:"apple-mobile-web-app-title",content:"Ledger"});
+ if("serviceWorker"in navigator&&(location.protocol==="https:"||LOCALHOST))navigator.serviceWorker.register("sw.js").catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}
+
+/* ---------- start ---------- */
+function begin(){load();render();if(!st().onboarded)showWelcome(0);}
+function start(){load();applyLook();shell();pwa();
+ if(!HOSTED&&/[\\/]Temp[\\/]|\.zip[\\/]|\/private\/var\/folders\//i.test(decodeURIComponent(location.pathname)))document.body.insertAdjacentHTML("afterbegin",`<div class="banner bad">It looks like you opened the app from inside the ZIP. Unzip it first and open the file from your Documents folder, or your data may disappear.</div>`);
+ if(HOSTED&&!isUnlocked()){render();showGate();return;}begin();}
+start();
+
+</script>
+</body>
+</html>

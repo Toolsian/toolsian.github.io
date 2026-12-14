@@ -189,6 +189,7 @@ table.t tr.click{cursor:pointer}table.t tr.click:hover td{background:#FFFBF9}
 .rc table,.menu table{width:100%;border-collapse:collapse;font-size:14px}.rc td,.menu td{padding:7px 0;border-bottom:1px solid #eee}.rc td.n,.menu td.n{text-align:right;white-space:nowrap}
 .rc tr.g td{font-weight:700;font-size:16px;border-top:2px solid #222}
 .menu h2{font-size:22px;margin:22px 0 6px;border-bottom:1px solid #C3A06A;padding-bottom:4px}.menu td span{display:block;font-size:12px;color:#888}
+.mb .po{max-width:none;margin:0;padding:0}.mb .po h2{margin-top:14px}
 .pol{font-size:12px;color:#666;margin-top:16px}
 @media (max-width:860px){.hide-m{display:none}}
 @media print{.po .btn{display:none}}
@@ -576,7 +577,7 @@ V.today=()=>{const t=today();const d=pd(t);const L=dayAppts(t).filter(tf);const 
  ${!due.length&&!soon.length&&!low.length&&!bdays.length?`<div class="card"><div class="hd"><h3>All caught up</h3></div><p class="muted small" style="margin:0">Clients past their usual gap, unpaid deposits, low supplies and birthdays show up here.</p></div>`:""}</div></div>`;};
 function openGaps(d){const s=st();const day=pd(d).getDay();if(!(s.days||[]).includes(day))return"";const T=activeTeam().filter(t=>t.pay!=="rent"||true);if(!T.length)return"";const now=d===today()?new Date().getHours()*60+new Date().getMinutes():0;
  let free=0;T.forEach(t=>{if(UI.techF!=="all"&&UI.techF!==t.id)return;let cur=Math.max(tMin(s.open),Math.ceil(now/15)*15);const L=dayAppts(d).filter(a=>a.techId===t.id&&!["cancelled","noshow","late"].includes(a.status));L.forEach(a=>{const st_=tMin(a.time);if(st_-cur>=60)free+=st_-cur;cur=Math.max(cur,st_+apSum(a).dur);});if(tMin(s.close)-cur>=60)free+=tMin(s.close)-cur;});
- return free>=60?durS(free)+" open":"";}
+ return free>=60?durS(free)+(T.length>1&&UI.techF==="all"?" of open chair time":" open"):"";}
 
 /* Calendar */
 V.calendar=()=>{const phone=innerWidth<=860;UI.week=UI.week||weekStart(today());UI.day=UI.day||today();const mode=UI.calMode||(phone?"day":"week");

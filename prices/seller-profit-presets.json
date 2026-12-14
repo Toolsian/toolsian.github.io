@@ -1,110 +1,278 @@
 {
- "updated": "2026-12-13",
- "label": "December 13, 2026",
+ "updated": "2026-12-14",
+ "label": "December 14, 2026",
  "presets": [
   {
    "p": "Printful",
-   "n": "Wall calendar 2027, 8.26×11.69 in",
-   "unit": 12.19,
-   "ship": 8.79,
-   "shipAdd": 3,
-   "src": "Printful catalog + US shipping page"
-  },
-  {
-   "p": "Printful",
-   "n": "Wall calendar 2027, 11×17 in",
-   "unit": 19.33,
-   "ship": 8.79,
-   "shipAdd": 3,
-   "src": "Printful catalog + US shipping page"
-  },
-  {
-   "p": "Printful",
-   "n": "Poster, enhanced matte 12×16 in",
-   "unit": 11.11,
-   "ship": 4.99,
-   "shipAdd": 0.4,
-   "src": "Printful catalog + US shipping page"
-  },
-  {
-   "p": "Printful",
-   "n": "Poster, enhanced matte 12×18 in",
-   "unit": 11.62,
-   "ship": 4.99,
-   "shipAdd": 0.4,
-   "src": "Printful catalog + US shipping page"
-  },
-  {
-   "p": "Printful",
-   "n": "Poster, enhanced matte 18×24 in",
-   "unit": 13.15,
-   "ship": 7.99,
-   "shipAdd": 0.4,
-   "src": "Printful catalog + US shipping page"
-  },
-  {
-   "p": "Printful",
-   "n": "Poster, enhanced matte 24×36 in",
-   "unit": 18.25,
-   "ship": 7.99,
-   "shipAdd": 0.4,
-   "src": "Printful catalog + US shipping page"
-  },
-  {
-   "p": "Printful",
-   "n": "Mug, white glossy 11 oz",
-   "unit": 6.07,
-   "ship": 6.69,
-   "shipAdd": 3.5,
-   "src": "Printful catalog + US shipping page"
-  },
-  {
-   "p": "Printful",
-   "n": "Mug, white glossy 15 oz",
-   "unit": 8.11,
-   "ship": 7.29,
-   "shipAdd": 4,
-   "src": "Printful catalog + US shipping page"
-  },
-  {
-   "p": "Printful",
    "n": "T-shirt, Bella+Canvas 3001 (S–XL)",
-   "unit": 12.25,
+   "unit": 11.92,
    "ship": 4.95,
-   "shipAdd": 2.2,
-   "src": "Printful catalog + US shipping page"
+   "shipAdd": 2.4,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "T-shirt, Gildan 64000 Softstyle (S–XL)",
+   "unit": 9.63,
+   "ship": 4.95,
+   "shipAdd": 2.4,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "T-shirt, Comfort Colors 1717 (S–XL)",
+   "unit": 15.6,
+   "ship": 4.95,
+   "shipAdd": 2.4,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Sweatshirt, Gildan 18000 (S–XL)",
+   "unit": 19.17,
+   "ship": 8.79,
+   "shipAdd": 2.09,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
   },
   {
    "p": "Printful",
    "n": "Hoodie, Gildan 18500 (S–XL)",
    "unit": 22.63,
    "ship": 8.79,
-   "shipAdd": 2.5,
-   "src": "Printful catalog + US shipping page"
+   "shipAdd": 2.09,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Mug, white glossy 11 oz",
+   "unit": 6.07,
+   "ship": 7.29,
+   "shipAdd": 3.09,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Mug, white glossy 15 oz",
+   "unit": 8.11,
+   "ship": 9.39,
+   "shipAdd": 3.99,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Mug, black glossy 11 oz",
+   "unit": 8.11,
+   "ship": 7.29,
+   "shipAdd": 3.09,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Tote bag, Econscious EC8000 organic",
+   "unit": 15.87,
+   "ship": 4.95,
+   "shipAdd": 2.4,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Dad hat, Yupoong 6245CM (embroidered)",
+   "unit": 14.94,
+   "ship": 5.09,
+   "shipAdd": 2.19,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Kiss-cut sticker 3×3 in",
+   "unit": 2.34,
+   "ship": 4.79,
+   "shipAdd": 0.09,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
   },
   {
    "p": "Printful",
    "n": "Kiss-cut sticker 4×4 in",
    "unit": 2.54,
-   "ship": 4.49,
-   "shipAdd": 0.05,
-   "src": "Printful catalog + US shipping page"
+   "ship": 4.79,
+   "shipAdd": 0.09,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Poster, enhanced matte 12×16 in",
+   "unit": 11.11,
+   "ship": 6.99,
+   "shipAdd": 0.99,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Poster, enhanced matte 18×24 in",
+   "unit": 13.15,
+   "ship": 7.99,
+   "shipAdd": 0.99,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Poster, enhanced matte 24×36 in",
+   "unit": 18.25,
+   "ship": 7.99,
+   "shipAdd": 0.99,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Framed poster 12×16 in",
+   "unit": 32.2,
+   "ship": 12.49,
+   "shipAdd": 5.99,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Canvas 12×18 in",
+   "unit": 24.99,
+   "ship": "",
+   "shipAdd": "",
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026 (check canvas shipping)"
+  },
+  {
+   "p": "Printful",
+   "n": "Canvas 16×24 in",
+   "unit": 31.11,
+   "ship": "",
+   "shipAdd": "",
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026 (check canvas shipping)"
+  },
+  {
+   "p": "Printful",
+   "n": "Wall calendar 2027, 8.26×11.69 in",
+   "unit": 12.19,
+   "ship": 8.79,
+   "shipAdd": 3.0,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printful",
+   "n": "Wall calendar 2027, 11×17 in",
+   "unit": 19.33,
+   "ship": 8.79,
+   "shipAdd": 3.0,
+   "src": "Printful catalog API + Printful US standard shipping, Dec 2026"
   },
   {
    "p": "Printify",
-   "n": "T-shirt, Bella+Canvas 3001 (Free plan, from)",
+   "n": "T-shirt, Bella+Canvas 3001 (from)",
    "unit": 11.29,
    "ship": 4.95,
-   "shipAdd": 2.4,
-   "src": "Printify 'from' price, Printify Choice standard shipping"
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
   },
   {
    "p": "Printify",
    "n": "T-shirt, Bella+Canvas 3001 (Premium plan, from)",
    "unit": 9.04,
    "ship": 4.95,
-   "shipAdd": 2.4,
-   "src": "Printify 'from' price, Printify Choice standard shipping"
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "T-shirt, Gildan 5000 heavy cotton (from)",
+   "unit": 8.55,
+   "ship": 4.95,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "T-shirt, Comfort Colors 1717 (from)",
+   "unit": 12.65,
+   "ship": 4.95,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Sweatshirt, Gildan 18000 (from)",
+   "unit": 17.15,
+   "ship": 10.39,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Hoodie, Gildan 18500 (from)",
+   "unit": 19.86,
+   "ship": 8.79,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Mug, white ceramic 11 oz (from)",
+   "unit": 5.02,
+   "ship": 7.29,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Mug, black 11 oz (from)",
+   "unit": 7.11,
+   "ship": 7.29,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Tote bag, cotton canvas (from)",
+   "unit": 9.67,
+   "ship": 4.95,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Phone case, tough (from)",
+   "unit": 11.48,
+   "ship": 4.99,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Poster, matte vertical (smallest size, from)",
+   "unit": 4.96,
+   "ship": 6.99,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Canvas, stretched 1.25 in (smallest size, from)",
+   "unit": 10.63,
+   "ship": 10.89,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Pillow, spun polyester square (from)",
+   "unit": 16.64,
+   "ship": 10.19,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
+  },
+  {
+   "p": "Printify",
+   "n": "Blanket, velveteen plush (from)",
+   "unit": 13.64,
+   "ship": 6.89,
+   "shipAdd": "",
+   "src": "Printify catalog, lowest US provider 'from' price, US standard shipping, Dec 2026"
   },
   {
    "p": "Printify",

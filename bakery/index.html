@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toolsian Bakery Manager</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230F2A3D'/%3E%3Crect x='14' y='14' width='22' height='22' rx='4' fill='%232ED3A0'/%3E%3Crect x='39' y='14' width='22' height='22' rx='4' fill='%232ED3A0'/%3E%3Crect x='64' y='14' width='22' height='22' rx='4' fill='%232ED3A0'/%3E%3Crect x='39' y='39' width='22' height='22' rx='4' fill='%232ED3A0'/%3E%3Crect x='39' y='64' width='22' height='22' rx='4' fill='%232ED3A0'/%3E%3C/svg%3E">
+<style>
+:root{--acc-t:#11855F;--acc-b:#BDEEDC;--on-dark:#9FB3C3;--on-dark2:#C9D6E0;--navy:#0F2A3D;--navy2:#1B3D55;--navy3:#2C506A;--mint:#2ED3A0;--mint-d:#1FA97F;--mint-l:#E3F8F1;--bg:#F4F7F9;--card:#fff;--line:#E3E9EE;--text:#13212C;--muted:#5D7180;--red:#D64545;--red-l:#FDECEC;--amber:#C98A12;--amber-l:#FFF5E0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+nav.side{width:224px;flex:none;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 22px}
+.brand b{font-size:17px;letter-spacing:-.3px;font-weight:800}
+.brand small{display:block;color:var(--mint);font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+nav.side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--on-dark2);text-decoration:none;font-weight:500;cursor:pointer;margin-bottom:2px}
+nav.side a:hover{background:var(--navy2);color:#fff}
+nav.side a.on{background:var(--mint);color:var(--navy);font-weight:700}
+nav.side a svg{width:18px;height:18px;flex:none}
+.side .spacer{flex:1}
+.side .offline{font-size:12px;color:var(--on-dark);padding:10px;border-top:1px solid var(--navy2);display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+main{flex:1;min-width:0;padding:24px 32px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.top h1{font-size:22px;margin:0;letter-spacing:-.4px;flex:1}
+select,input[type=text],input[type=number],input[type=date],textarea{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;outline:none;min-width:0}
+select:focus,input:focus,textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-l)}
+.btn{border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--navy2)}
+.btn.mint{background:var(--mint);color:var(--navy)}
+.btn.mint:hover{background:var(--mint-d)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--navy3)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #F2C4C4}
+.btn.sm{padding:5px 10px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px;letter-spacing:-.2px}
+.card h2 small{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .l{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted)}
+.kpi.hero{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.hero .l{color:var(--mint)}
+.kpi.hero .s{color:var(--on-dark)}
+.grid2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.grid2 .card{margin-bottom:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#FAFCFD;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--mint-l)}
+tr.detail td{background:#FAFCFD;padding:12px 18px}
+.tablewrap{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:10px}
+.tablewrap table th:first-child,.tablewrap table td:first-child{padding-left:14px;white-space:nowrap}
+.pos{color:#11855F;font-weight:700}
+.neg{color:var(--red);font-weight:700}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#EEF2F5;color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--mint-l);color:var(--acc-t)}
+.badge.warn{background:var(--amber-l);color:var(--amber)}
+.badge.bad{background:var(--red-l);color:var(--red)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.bar{height:10px;border-radius:99px;background:#EEF2F5;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--mint)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+.stack div{height:100%}
+.legend{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 12px;align-items:center;font-variant-numeric:tabular-nums}
+.sw{width:12px;height:12px;border-radius:3px}
+.banner{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:500}
+.banner.info{background:var(--mint-l);color:var(--acc-t)}
+.banner.warn{background:var(--amber-l);color:#7A5409}
+.banner .grow{flex:1}
+.drop{border:2px dashed #C5D3DD;border-radius:12px;padding:26px;text-align:center;background:#FAFCFD;cursor:pointer;transition:.15s}
+.drop.over{border-color:var(--mint);background:var(--mint-l)}
+.drop b{display:block;font-size:15px;margin-bottom:4px}
+.steps{margin:0;padding-left:18px}
+.steps li{margin-bottom:6px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.form label.chk{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--text);font-weight:500;padding-top:18px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px;color:var(--navy)}
+input.cell{width:96px;text-align:right;padding:5px 8px}
+.modal{position:fixed;inset:0;background:rgba(15,42,61,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal .card{max-width:640px;width:100%;margin:0;max-height:90vh;overflow:auto}
+/* onboarding */
+.welcome{position:fixed;inset:0;background:rgba(15,42,61,.72);display:flex;align-items:center;justify-content:center;z-index:80;padding:20px;animation:fade .25s}
+.wbox{background:#fff;border-radius:18px;max-width:620px;width:100%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.whero{background:var(--navy);color:#fff;padding:30px 34px 26px;position:relative}
+.whero .k{color:var(--mint);font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+.whero h2{font-size:28px;letter-spacing:-.8px;margin:6px 0 8px;line-height:1.15}
+.whero p{color:var(--on-dark2);margin:0;max-width:440px;font-size:15px}
+.wbody{padding:24px 34px 26px}
+.wsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wstep{border:1px solid var(--line);border-radius:12px;padding:14px}
+.wstep .n{width:28px;height:28px;border-radius:8px;background:var(--mint);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.wstep b{display:block;margin-bottom:2px}
+.wstep span{font-size:13px;color:var(--muted)}
+.wfeat{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start}
+.wfeat .ic{width:30px;height:30px;border-radius:8px;background:var(--mint-l);color:var(--acc-t);display:flex;align-items:center;justify-content:center;font-weight:800}
+.wfoot{display:flex;align-items:center;gap:10px;padding:0 34px 26px}
+.wfoot .dots{flex:1;display:flex;gap:6px}
+.wfoot .dots i{width:8px;height:8px;border-radius:99px;background:#D5DFE6;transition:.2s}
+.wfoot .dots i.on{width:22px;background:var(--mint)}
+.wmini{position:absolute;right:28px;top:28px;display:grid;grid-template-columns:repeat(3,22px);gap:5px;opacity:.9}
+.wmini i{width:22px;height:22px;border-radius:5px;background:var(--navy2)}
+.wmini i.m{background:var(--mint)}
+.tour-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(15,42,61,.62);z-index:70;pointer-events:none;transition:all .3s ease;outline:3px solid var(--mint);outline-offset:3px}
+.tour-tip{position:fixed;z-index:72;background:#fff;border-radius:14px;width:330px;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.3);transition:top .3s ease,left .3s ease;animation:fade .25s}
+.tour-tip .k{font-size:11px;font-weight:700;color:var(--acc-t);letter-spacing:.5px;text-transform:uppercase}
+.tour-tip h3{margin:4px 0 6px;font-size:17px;letter-spacing:-.3px}
+.tour-tip p{margin:0 0 14px;color:#3A4D5C}
+.tour-tip .bar{height:4px;margin-bottom:12px}
+.tour-block{position:fixed;inset:0;z-index:69}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.setup{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.setup .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.setup .hd b{font-size:15px;flex:1}
+.setup .items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.setup .it{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.setup .it.done{background:var(--mint-l);border-color:var(--acc-b)}
+.setup .it .t{display:flex;gap:8px;align-items:center;font-weight:600}
+.setup .ck{width:20px;height:20px;border-radius:99px;border:2px solid #C5D3DD;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.setup .it.done .ck{background:var(--mint-d);border-color:var(--mint-d)}
+.setup .it span.d{font-size:12px;color:var(--muted);flex:1}
+nav.side a.help{color:var(--mint);border:1px dashed var(--navy3);margin-top:8px}
+@media (max-width:980px){.setup .items{grid-template-columns:repeat(2,minmax(0,1fr))}.wsteps{grid-template-columns:1fr}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.bk{display:grid;grid-template-columns:1fr auto;gap:4px 24px;max-width:460px;font-variant-numeric:tabular-nums}
+.bk .t{border-top:1px solid var(--line);padding-top:4px;font-weight:800}
+footer{margin-top:28px;font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+svg text{font-family:inherit}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.grid2 .card{margin-bottom:16px}.out{grid-template-columns:1fr}}
+.mhead,.mtabs,.drawer{display:none}
+select{max-width:100%;text-overflow:ellipsis}.form label,.form select,.form input{min-width:0;width:100%}.form label.chk input{width:auto}
+.card{min-width:0}.card>table{display:block;overflow-x:auto}
+@media (max-width:760px){
+ .app{display:block}
+ nav.side{display:none}
+ .mhead{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));position:sticky;top:0;z-index:40}
+ .mhead b{font-size:16px;font-weight:800;letter-spacing:-.3px}.mhead small{display:block;color:var(--mint);font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1}
+ .mhead .grow{flex:1}
+ .mhead button{background:var(--navy2);color:var(--mint);border:0;border-radius:10px;height:40px;padding:0 12px;font-weight:700;display:flex;align-items:center;gap:6px}
+ .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:6px 4px;padding-bottom:max(6px,env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(15,42,61,.08)}
+ .mtabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;padding:4px 0;min-height:44px;justify-content:center;cursor:pointer}
+ .mtabs a svg{width:22px;height:22px}
+ .mtabs a.on{color:var(--navy)}.mtabs a.on svg{color:var(--mint-d)}
+ .drawer.open{display:flex;position:fixed;inset:0;z-index:90;background:rgba(15,42,61,.5);align-items:flex-end}
+ .drawer .sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:10px 12px;padding-bottom:max(14px,env(safe-area-inset-bottom));max-height:85vh;overflow:auto;animation:fade .2s}
+ .drawer .grab{width:40px;height:4px;border-radius:9px;background:#D5DFE6;margin:2px auto 10px}
+ .drawer a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:10px;font-weight:600;color:var(--text);cursor:pointer}
+ .drawer a.on{background:var(--mint-l)}
+ .drawer a svg{width:20px;height:20px;color:var(--navy3)}
+ .drawer .note{font-size:12px;color:var(--muted);padding:8px 12px 2px;display:flex;gap:8px;align-items:center}
+ main{padding:14px 14px calc(84px + env(safe-area-inset-bottom))}
+ .top{gap:8px;margin-bottom:12px}.top h1{font-size:20px;flex-basis:100%}
+ .top .row{width:100%}.top .row select{flex:1}
+ select,input[type=text],input[type=number],input[type=date],textarea{font-size:16px}
+ .kpis{gap:8px}.kpi{padding:12px}.kpi .v{font-size:20px}.kpi .l{font-size:11px}
+ .card{padding:14px;border-radius:12px}
+ .banner{flex-wrap:wrap;gap:8px;padding:12px}.banner .grow{flex-basis:100%}
+ .setup .items{grid-template-columns:1fr}.setup .hd{flex-wrap:wrap}.setup .hd .bar{order:3;flex-basis:100%;width:auto!important}
+ th,td{padding:8px 7px}
+ tr.detail td{padding:12px}
+ .bk{gap:4px 14px}
+ .tablewrap{max-height:none}
+ .modal{padding:0;align-items:flex-end}.modal .card{border-radius:18px 18px 0 0;max-height:92vh;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ .modal .row[style*="justify-content:flex-end"] .btn{flex:1;justify-content:center}
+ .welcome{padding:10px;align-items:flex-end}
+ .wbox{border-radius:18px;max-height:calc(100vh - 20px);overflow:auto}
+ .whero{padding:22px 20px 18px}.whero h2{font-size:23px}.whero p{font-size:14px}
+ .wmini{position:static;margin-bottom:12px;grid-template-columns:repeat(3,12px);gap:3px}.wmini i{width:12px;height:12px;border-radius:3px}
+ .wbody{padding:16px 20px}
+ .wfoot{flex-wrap:wrap;padding:0 20px 20px}
+ .wfoot .dots{flex-basis:100%;justify-content:center;margin-bottom:4px}
+ .wfoot .btn{flex:1;justify-content:center;min-height:44px}
+ .wfoot .btn.mint{flex-basis:100%;order:3}
+ .tour-tip{left:10px!important;right:10px;width:auto!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom));padding:16px}
+ .tour-tip .btn{min-height:40px}
+ footer{flex-direction:column;gap:4px}
+ .btn{min-height:40px}
+ .btn.sm{min-height:34px}
+}
+
+body.th-rose{--navy:#4A2340;--navy2:#653457;--navy3:#87577A;--mint:#F28DAB;--mint-d:#D9577D;--mint-l:#FDEBF1;--bg:#FBF6F8;--acc-t:#B23A62;--acc-b:#F6C3D3;--on-dark:#D9B8CC;--on-dark2:#EBD3E1;--line:#EFE3E9}
+body.th-steel{--navy:#14202E;--navy2:#24364A;--navy3:#3A5068;--mint:#5AB0F2;--mint-d:#2B86D0;--mint-l:#E4F1FC;--bg:#F2F5F8;--acc-t:#1E6FB0;--acc-b:#B9DBF6;--on-dark:#9FB2C6;--on-dark2:#C6D3E0;--line:#E1E7EE}
+
+body.th-cocoa{--navy:#3B2A22;--navy2:#54402F;--navy3:#76604D;--mint:#E7A766;--mint-d:#C9823D;--mint-l:#FBF0E4;--bg:#FAF6F1;--acc-t:#93561B;--acc-b:#F2D3B0;--on-dark:#D8C4B0;--on-dark2:#EADBCB;--line:#ECE3D9}
+.hero2{background:var(--navy);color:#fff;border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:16px;border:0}
+.hero2 .k{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.hero2 h2{margin:4px 0 4px;font-size:26px;letter-spacing:-.7px;line-height:1.15;color:#fff}
+.hero2 p{margin:0;color:var(--on-dark2)}
+.hero2 .btn.ghost.light{background:transparent;color:#fff;border-color:var(--navy3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer;user-select:none;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--text)}
+.chip:hover{border-color:var(--navy3)}
+.chip.on{background:var(--mint-l);border-color:var(--acc-b);color:var(--acc-t)}
+.chip em{font-style:normal;font-size:11px;background:var(--bg);border-radius:99px;padding:0 6px;color:var(--muted)}
+.lks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lk{border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:center;background:#fff}
+.lk:hover{border-color:var(--navy3)}
+.lk.on{border-color:var(--mint-d);box-shadow:0 0 0 3px var(--mint-l)}
+.lk span{display:block;font-weight:700;font-size:13px;margin-top:6px}
+.lkp{border-radius:8px;height:64px;padding:9px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.lkp i{display:block;height:6px;width:60%;border-radius:9px}
+.lkp b{display:flex;align-items:center;margin-top:auto;width:100%;height:16px;border-radius:5px;padding:0 4px}
+.lkp b u{display:block;height:6px;width:50%;border-radius:9px}
+.lg{display:inline-flex;line-height:0}
+.demo-bar{background:var(--amber-l);color:#7A5409;font-weight:600;padding:8px 16px;text-align:center;font-size:13px}
+.demo-bar a{color:var(--navy);text-decoration:underline;cursor:pointer;margin-left:8px}
+.warnbar{background:var(--red-l);color:var(--red)}
+.grid2.wide-l{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}
+.grid2.wide-r{grid-template-columns:minmax(300px,1fr) minmax(0,1.2fr)}
+.grid2>div>.card{margin-bottom:16px}
+.sticky{position:sticky;top:16px}
+.form.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.form.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 14px}
+.form .span2{grid-column:span 2}
+.form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.form label input,.form label select,.form label textarea{color:var(--text);font-weight:500;width:100%}
+label.chk{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:500!important;color:var(--text)!important;font-size:13.5px!important;cursor:pointer}
+label.inl{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--muted);font-size:13px}
+label.fl{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-weight:600;font-size:12.5px;color:var(--muted)}
+label.fl input,label.fl textarea{color:var(--text);width:100%}
+label.mini{display:flex;flex-direction:column;font-size:11px;color:var(--muted);font-weight:600;align-items:flex-end}
+textarea{width:100%;resize:vertical}
+.row.nowrap{flex-wrap:nowrap}
+.row.nowrap input{min-width:0}
+table.lines{margin-bottom:8px}
+table.lines td{vertical-align:top;padding:6px 6px}
+table.lines select,table.lines input[type=text],table.lines input[type=date]{width:100%;min-width:0}
+table.lines td:first-child{min-width:180px}
+input.cell{width:84px;text-align:right}
+a.x{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:8px;color:var(--muted);cursor:pointer}
+a.x:hover{background:var(--red-l);color:var(--red)}
+a.x svg{width:16px;height:16px}
+.btn svg{width:15px;height:15px;vertical-align:-2px}
+h3.sub{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:18px 0 8px}
+.err{color:var(--red)}
+.scaled{color:var(--acc-t);font-weight:700}
+table.tot{width:100%;margin:8px 0}
+table.tot td{padding:5px 0;border:0}
+table.tot tr.big td{font-weight:800;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+table.tot tr.due td{color:var(--amber);font-weight:700}
+.profitbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.profitbox div{background:var(--bg);border-radius:10px;padding:10px}
+.profitbox span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.profitbox b{font-size:17px}
+.pricebig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pricebig div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pricebig span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.pricebig b{font-size:24px;letter-spacing:-.5px}
+.pricebig small{display:block;color:var(--muted);font-size:11.5px}
+.pricebig input{width:100%;font-size:20px;font-weight:800;margin-top:2px}
+.ordline{padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.ordline:hover{color:var(--acc-t)}
+.algs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;margin:6px 0}
+.lbl{font-weight:700;font-size:12.5px;color:var(--muted);margin:14px 0 4px}
+.hide{display:none}
+.libl{max-height:46vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.modal .card.wide{max-width:760px}
+.modal .k{color:var(--acc-t);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.faq{border-bottom:1px solid var(--line);padding:10px 0}
+.faq p{margin:4px 0 0;color:var(--muted)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* label */
+.zoomw{zoom:1.7}
+@media (max-width:760px){.zoomw{zoom:1.2}}
+.lprev{background:repeating-conic-gradient(#F1F4F6 0% 25%,#fff 0% 50%) 0 0/16px 16px;border-radius:12px;padding:24px;display:flex;justify-content:center;align-items:center;min-height:260px;border:1px solid var(--line)}
+.lab{background:#fff;color:#000;box-shadow:0 1px 6px rgba(0,0,0,.18);overflow:hidden;padding:.09in .1in;font-family:Arial,Helvetica,sans-serif;line-height:1.18;position:relative}
+.lab.round{border-radius:50%;padding:.28in .26in;text-align:center}
+.lab .lin{font-size:11px}
+.lab .ln{font-weight:800;font-size:1.45em;line-height:1.1;margin-bottom:.25em}
+.lab .ls{font-weight:700;font-size:.92em;margin-bottom:.3em}
+.lab .li{margin-bottom:.25em}
+.lab .la{font-weight:700;margin-bottom:.25em}
+.lab .lw{font-weight:700;margin-bottom:.2em}
+.lab .lp{float:right;font-weight:800}
+.lab .lb{font-size:.88em}
+.lab.test{outline:1px dashed #999}
+#print{display:none}
+#print.measure{display:block;position:absolute;left:-10000px;top:0;width:8.5in}
+.sheet{position:relative;width:8.5in;height:11in;page-break-after:always;break-after:page;overflow:hidden}
+.sheet:last-child{page-break-after:auto;break-after:auto}
+.sheet .lab{position:absolute;box-shadow:none}
+/* docs */
+.doc{max-width:7.3in;margin:0 auto;font-size:13px;color:#111}
+.doc .dh{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:18px}
+.doc h1{margin:0 0 4px;font-size:26px;letter-spacing:-.5px}
+.doc .dk{text-align:right}
+.doc .dk b{font-size:20px;letter-spacing:2px;color:var(--navy)}
+.doc .dto{display:flex;gap:40px;margin-bottom:18px}
+.doc .dto span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#666;font-weight:700}
+.doc .dto b{font-size:15px}
+.doc table.dt{width:100%;border-collapse:collapse}
+.doc table.dt th{text-align:left;border-bottom:2px solid #222;padding:6px 4px;font-size:12px}
+.doc table.dt td{border-bottom:1px solid #ddd;padding:7px 4px}
+.doc .n{text-align:right}
+.doc table.dsum{margin:12px 0 0 auto;min-width:280px}
+.doc table.dsum td{padding:4px 4px}
+.doc table.dsum tr.b td{font-weight:800;font-size:15px;border-top:1px solid #222}
+.doc .dn{margin-top:16px}
+.doc .dn b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#666}
+.doc .dfoot{margin-top:28px;text-align:center;font-weight:700;color:var(--navy)}
+.docs-list h1{font-size:20px}
+.docs-list .card{border:0;box-shadow:none;padding:0;margin-bottom:20px}
+.docs-list .ordline{cursor:default}
+@media print{
+ @page{size:letter;margin:0}
+ body.printing>*:not(#print){display:none!important}
+ body.printing #print{display:block!important;position:static}
+ body.printing #print.docs{padding:.6in}
+ body{background:#fff}
+ .lab{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:980px){.grid2.wide-l,.grid2.wide-r{grid-template-columns:1fr}.sticky{position:static}}
+@media (max-width:760px){.grid2>div{min-width:0}table.lines{display:block;overflow-x:auto;max-width:100%}.card{min-width:0}table.tot{display:table}.hero2{grid-template-columns:1fr;padding:18px}.hero2 h2{font-size:22px}.form.g3,.form.g2{grid-template-columns:1fr}.form .span2{grid-column:auto}.algs,.libl{grid-template-columns:1fr 1fr}.profitbox{grid-template-columns:1fr 1fr 1fr}.profitbox b{font-size:14px}.zoomw{zoom:1.7}
+@media (max-width:760px){.zoomw{zoom:1.2}}
+.lprev{padding:12px;overflow:auto;justify-content:flex-start}table.lines td:first-child{min-width:140px}.lks{grid-template-columns:1fr 1fr 1fr}}
+
+input[type=time]{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;outline:none;min-width:0}
+.gate{position:fixed;inset:0;background:var(--navy);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.gate .box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:28px 26px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gate h2{margin:12px 0 6px;font-size:24px;letter-spacing:-.6px}
+.gate p{color:var(--muted);margin:0 0 14px}
+.gate input{width:100%;font-size:18px;letter-spacing:2px;text-transform:uppercase;text-align:center;padding:12px}
+.gate .btn{width:100%;justify-content:center;min-height:46px;margin-top:10px;font-size:15px}
+.gate .err{color:var(--red);font-weight:600;font-size:13px;min-height:18px;margin-top:8px}
+.gate .ios{background:var(--mint-l);color:var(--acc-t);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+
+</style>
+</head>
+<body>
+<script>
+"use strict";
+/* Toolsian Bakery Manager — recipe costing, pricing, orders and cottage food labels. */
+const APP_VERSION="1.0";
+const KEY="toolsian-bakery-v1";
+const LOOK_KEY="toolsian-bakery-look";
+const UNLOCK_KEY="toolsian-bakery-unlocked";
+const UNLOCK_HASH="2f196f8bb277c7e61d4457085afbcf6059f74c45bdaeafd31cbe6b8a3aeda91a";
+const LOCALHOST=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const HOSTED=/^https?:$/.test(location.protocol)&&(!LOCALHOST||/[?&]hosted=1/.test(location.search));
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{if(v===""||v==null)return null;const n=parseFloat(String(v).replace(/[^0-9.,\-]/g,"").replace(",","."));return isFinite(n)?n:null;};
+const r2=n=>Math.round(n*100)/100;
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const [y,m,d]=s.slice(0,10).split("-").map(Number);return new Date(y,m-1,d);};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d);};
+const diffDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtD=s=>{if(!s)return"";const d=pd(s);return MON[d.getMonth()]+" "+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?", "+d.getFullYear():"");};
+const fmtDL=s=>{if(!s)return"";const d=pd(s);return DOW[d.getDay()]+", "+MON[d.getMonth()]+" "+d.getDate();};
+const fmtT=t=>{if(!t)return"";let [h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+pad(m)+" "+ap;};
+const relDays=n=>n===0?"today":n===1?"tomorrow":n===-1?"yesterday":n>0?"in "+n+" days":Math.abs(n)+" days ago";
+const money=(n,d)=>{if(n==null||!isFinite(n))return"–";const c=st().currency||"$";const neg=n<0;const v=Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});return(neg?"−":"")+c+v;};
+
+/* ---------- units ---------- */
+const UNITS={
+ g:{d:"m",f:1,n:"g"},kg:{d:"m",f:1000,n:"kg"},oz:{d:"m",f:28.3495,n:"oz"},lb:{d:"m",f:453.592,n:"lb"},
+ tsp:{d:"v",f:4.92892,n:"tsp"},tbsp:{d:"v",f:14.7868,n:"tbsp"},cup:{d:"v",f:236.588,n:"cup"},floz:{d:"v",f:29.5735,n:"fl oz"},
+ ml:{d:"v",f:1,n:"ml"},l:{d:"v",f:1000,n:"L"},pt:{d:"v",f:473.176,n:"pint"},qt:{d:"v",f:946.353,n:"quart"},gal:{d:"v",f:3785.41,n:"gallon"},
+ each:{d:"c",f:1,n:"each"},dozen:{d:"c",f:12,n:"dozen"}
+};
+const UNIT_KEYS=Object.keys(UNITS);
+const unitOpts=sel=>`<optgroup label="Weight">${["g","kg","oz","lb"].map(u=>`<option value="${u}" ${u===sel?"selected":""}>${UNITS[u].n}</option>`).join("")}</optgroup><optgroup label="Volume">${["tsp","tbsp","cup","floz","ml","l","pt","qt","gal"].map(u=>`<option value="${u}" ${u===sel?"selected":""}>${UNITS[u].n}</option>`).join("")}</optgroup><optgroup label="Count">${["each","dozen"].map(u=>`<option value="${u}" ${u===sel?"selected":""}>${UNITS[u].n}</option>`).join("")}</optgroup>`;
+/* grams for qty+unit of an ingredient (null if unknown) */
+function toGrams(q,u,ing){const U=UNITS[u];if(!U||q==null)return null;
+ if(U.d==="m")return q*U.f;
+ if(U.d==="v")return ing&&ing.gPerCup?q*U.f/236.588*ing.gPerCup:null;
+ if(U.d==="c")return ing&&ing.gEach?q*U.f*ing.gEach:null;return null;}
+/* convert qty from unit a to unit b for an ingredient; null if impossible */
+function conv(q,a,b,ing){const A=UNITS[a],B=UNITS[b];if(!A||!B||q==null)return null;
+ if(A.d===B.d)return q*A.f/B.f;
+ const g=toGrams(q,a,ing);if(g==null)return null;
+ if(B.d==="m")return g/B.f;
+ if(B.d==="v")return ing.gPerCup?g/ing.gPerCup*236.588/B.f:null;
+ if(B.d==="c")return ing.gEach?g/ing.gEach/B.f:null;return null;}
+function friendly(q,u,ing){const d=UNITS[u].d;if(d==="m"){const g=q*UNITS[u].f;return g>=453.592?fmtQ(g/453.592)+" lb":fmtQ(g/28.3495)+" oz";}if(d==="v"){const ml=q*UNITS[u].f;return ml>=946.353*2?fmtQ(ml/946.353)+" qt":ml>=59?fmtQ(ml/236.588)+" cups":ml>=14.7?fmtQ(ml/14.7868)+" tbsp":fmtQ(ml/4.92892)+" tsp";}return fmtQ(q*UNITS[u].f)+" "+(UNITS[u].f===12?"each":"each");}
+const fmtQ=q=>{if(q==null)return"–";const a=Math.abs(q);return a>=100?Math.round(q).toLocaleString():a>=10?(Math.round(q*10)/10).toString():(Math.round(q*100)/100).toString();};
+
+/* ---------- allergens ---------- */
+const ALLERGENS=[["milk","Milk"],["eggs","Eggs"],["fish","Fish"],["shellfish","Crustacean Shellfish"],["treenuts","Tree Nuts"],["peanuts","Peanuts"],["wheat","Wheat"],["soy","Soy"],["sesame","Sesame"]];
+const ALG=Object.fromEntries(ALLERGENS);
+
+/* ---------- built-in ingredient library (typical US grocery prices, Dec 2026 — edit to yours) ---------- */
+const LIB=[
+ ["All-purpose flour","Baking","Enriched Wheat Flour (Wheat Flour, Niacin, Reduced Iron, Thiamine Mononitrate, Riboflavin, Folic Acid)",["wheat"],"",120,0,5,"lb",4.29],
+ ["Bread flour","Baking","Enriched Bread Flour (Wheat Flour, Malted Barley Flour, Niacin, Reduced Iron, Thiamine Mononitrate, Riboflavin, Folic Acid)",["wheat"],"",127,0,5,"lb",5.49],
+ ["Cake flour","Baking","Bleached Enriched Cake Flour (Wheat Flour, Niacin, Reduced Iron, Thiamine Mononitrate, Riboflavin, Folic Acid)",["wheat"],"",114,0,2,"lb",4.79],
+ ["Whole wheat flour","Baking","Whole Wheat Flour",["wheat"],"",120,0,5,"lb",5.29],
+ ["Almond flour","Baking","Blanched Almond Flour",["treenuts"],"Almonds",96,0,16,"oz",9.99],
+ ["Granulated sugar","Sugar","Sugar",[],"",200,0,4,"lb",3.99],
+ ["Brown sugar","Sugar","Brown Sugar",[],"",213,0,2,"lb",2.99],
+ ["Powdered sugar","Sugar","Powdered Sugar (Sugar, Corn Starch)",[],"",120,0,2,"lb",2.79],
+ ["Honey","Sugar","Honey",[],"",340,0,12,"oz",4.99],
+ ["Maple syrup","Sugar","Pure Maple Syrup",[],"",315,0,12,"floz",8.99],
+ ["Unsalted butter","Dairy","Butter (Cream)",["milk"],"",227,0,1,"lb",4.99],
+ ["Salted butter","Dairy","Butter (Cream, Salt)",["milk"],"",227,0,1,"lb",4.99],
+ ["Large eggs","Dairy","Eggs",["eggs"],"",243,50,12,"each",3.49],
+ ["Whole milk","Dairy","Whole Milk, Vitamin D3",["milk"],"",245,0,1,"gal",3.99],
+ ["Buttermilk","Dairy","Cultured Low Fat Buttermilk (Milk)",["milk"],"",245,0,1,"qt",2.49],
+ ["Heavy cream","Dairy","Heavy Cream (Cream)",["milk"],"",238,0,1,"qt",6.49],
+ ["Cream cheese","Dairy","Cream Cheese (Pasteurized Milk and Cream, Salt, Carob Bean Gum)",["milk"],"",232,0,8,"oz",2.49],
+ ["Sour cream","Dairy","Sour Cream (Cultured Cream)",["milk"],"",242,0,16,"oz",2.29],
+ ["Vegetable oil","Fats","Vegetable Oil (Soybean Oil)",[],"",218,0,48,"floz",4.99],
+ ["Shortening","Fats","Vegetable Shortening (Soybean Oil, Fully Hydrogenated Palm Oil, Palm Oil, Mono and Diglycerides)",[],"",205,0,16,"oz",4.49],
+ ["Baking powder","Leavening","Baking Powder (Sodium Acid Pyrophosphate, Sodium Bicarbonate, Corn Starch, Monocalcium Phosphate)",[],"",230,0,8.1,"oz",2.49],
+ ["Baking soda","Leavening","Baking Soda",[],"",288,0,1,"lb",1.29],
+ ["Active dry yeast","Leavening","Yeast",[],"",150,0,4,"oz",6.49],
+ ["Salt","Flavor","Salt",[],"",288,0,26,"oz",1.29],
+ ["Vanilla extract","Flavor","Vanilla Extract (Water, Alcohol, Vanilla Bean Extractives)",[],"",208,0,4,"floz",8.99],
+ ["Ground cinnamon","Flavor","Cinnamon",[],"",125,0,2.37,"oz",2.99],
+ ["Cocoa powder","Flavor","Cocoa Powder",[],"",85,0,8,"oz",4.49],
+ ["Semi-sweet chocolate chips","Add-ins","Semi-Sweet Chocolate Chips (Sugar, Chocolate, Cocoa Butter, Milkfat, Soy Lecithin, Natural Flavor)",["milk","soy"],"",170,0,12,"oz",3.99],
+ ["Peanut butter","Add-ins","Peanut Butter (Roasted Peanuts, Sugar, Hydrogenated Vegetable Oils, Salt)",["peanuts"],"",258,0,16,"oz",3.49],
+ ["Chopped walnuts","Add-ins","Walnuts",["treenuts"],"Walnuts",117,0,8,"oz",5.49],
+ ["Chopped pecans","Add-ins","Pecans",["treenuts"],"Pecans",109,0,8,"oz",6.99],
+ ["Rolled oats","Add-ins","Whole Grain Rolled Oats",[],"",90,0,42,"oz",5.49],
+ ["Sesame seeds","Add-ins","Sesame Seeds",["sesame"],"",144,0,4,"oz",3.99],
+ ["Rainbow sprinkles","Decor","Sprinkles (Sugar, Corn Starch, Palm Kernel Oil, Confectioner's Glaze, Carnauba Wax, Artificial Colors)",[],"",190,0,3,"oz",3.49],
+ ["Cornstarch","Baking","Corn Starch",[],"",128,0,16,"oz",2.49],
+ ["Lemon juice","Flavor","Lemon Juice",[],"",240,0,15,"floz",3.29],
+ ["Cupcake liners","Packaging","",[],"",0,0,100,"each",3.99],
+ ["Cookie bags","Packaging","",[],"",0,0,100,"each",7.99],
+ ["Cake box 10 in","Packaging","",[],"",0,0,10,"each",12.99],
+ ["Cake board 10 in","Packaging","",[],"",0,0,12,"each",9.99],
+ ["Cupcake box (6)","Packaging","",[],"",0,0,25,"each",17.99],
+ ["Labels","Packaging","",[],"",0,0,300,"each",14.99]
+];
+const libIng=r=>({id:uid(),name:r[0],cat:r[1],label:r[2],alg:r[3].slice(),algNote:r[4],gPerCup:r[5]||null,gEach:r[6]||null,buyQty:r[7],buyUnit:r[8],buyPrice:r[9],pack:r[1]==="Packaging"});
+
+/* ---------- state presets for the label statement (checked Dec 2026; always confirm with your state) ---------- */
+const STATES=[
+ ["AL","Alabama","This food is not inspected by the Alabama Department of Public Health or a local health department."],
+ ["AR","Arkansas","This product was produced in a private residence that is exempt from state licensing and inspection."],
+ ["CA","California","Made in a Home Kitchen"],
+ ["CT","Connecticut","Made in a Cottage Food Operation that is not Subject to Routine Government Food Safety Inspection."],
+ ["DE","Delaware","This food is made in a Cottage Food Establishment and is NOT subject to routine Government Food Safety Inspections"],
+ ["DC","District of Columbia","Made by a cottage food business that is not subject to the District of Columbia's food safety regulations."],
+ ["FL","Florida","Made in a cottage food operation that is not subject to Florida's food safety regulations."],
+ ["GA","Georgia","This product was produced at a residential property that is exempt from state inspection."],
+ ["HI","Hawaii","Made in a home kitchen not routinely inspected by the Department of Health"],
+ ["ID","Idaho","This product is not subject to government food safety inspection or licensing requirements."],
+ ["IA","Iowa","This product was produced at a residential property that is exempt from state licensing and inspection."],
+ ["KY","Kentucky","This product is home-produced and processed"],
+ ["LA","Louisiana","This food was not produced in a licensed or regulated facility."],
+ ["MD","Maryland","Made by a cottage food business that is not subject to Maryland's food safety regulations."],
+ ["MI","Michigan","Made in a home kitchen that has not been inspected by the Michigan Department of Agriculture and Rural Development."],
+ ["MN","Minnesota","These products are homemade and not subject to state inspection."],
+ ["MS","Mississippi","Made in a cottage food operation that is not subject to Mississippi's food safety regulations."],
+ ["MT","Montana","This food has not been licensed, permitted, certified, packaged, labeled, or inspected per any official regulations."],
+ ["NV","Nevada","MADE IN A COTTAGE FOOD OPERATION THAT IS NOT SUBJECT TO GOVERNMENT FOOD SAFETY INSPECTION"],
+ ["NH","New Hampshire","This product is exempt from New Hampshire licensing and inspection."],
+ ["NM","New Mexico","This product is home produced and is exempt from state licensing and inspection."],
+ ["NY","New York","Made in a Home Kitchen"],
+ ["ND","North Dakota","This product is made in a home kitchen that is not inspected by the state or local health department."],
+ ["OH","Ohio","This product is home produced."],
+ ["OK","Oklahoma","This product was produced in a private residence that is exempt from government licensing and inspection."],
+ ["RI","Rhode Island","Made by a Cottage Food Business Registrant that is not Subject to Routine Government Food Safety Inspection"],
+ ["TN","Tennessee","This product was produced at a private residence that is exempt from state licensing and inspection."],
+ ["TX","Texas","THIS PRODUCT WAS PRODUCED IN A PRIVATE RESIDENCE THAT IS NOT SUBJECT TO GOVERNMENTAL LICENSING OR INSPECTION."],
+ ["UT","Utah","Not for resale. Processed and prepared without state or local inspection."],
+ ["VT","Vermont","Made in a home kitchen not inspected by the Vermont Department of Health."],
+ ["VA","Virginia","NOT FOR RESALE — PROCESSED AND PREPARED WITHOUT STATE INSPECTION."],
+ ["WA","Washington","Made in a Home Kitchen that has not been subject to standard inspection criteria."],
+ ["WI","Wisconsin","This product was made in a private home not subject to state licensing or inspection."],
+ ["WY","Wyoming","This food was made in a home kitchen, is not regulated or inspected and may contain allergens."],
+ ["XX","Other state / write my own",""]
+];
+const stateText=k=>(STATES.find(s=>s[0]===k)||[])[2]||"";
+
+/* ---------- label sizes (US Letter sheets) ---------- */
+const SHEETS={
+ "2x2":{n:'2" × 2" square, 12 per sheet (Avery 22806 style)',w:2,h:2,cols:3,rows:4,top:0.625,left:0.625,gx:0.625,gy:0.583},
+ "2x4":{n:'2" × 4", 10 per sheet (Avery 5163 style)',w:4,h:2,cols:2,rows:5,top:0.5,left:0.156,gx:0.188,gy:0},
+ "3.33x4":{n:'3⅓" × 4", 6 per sheet (Avery 5164 style)',w:4,h:3.333,cols:2,rows:3,top:0.5,left:0.156,gx:0.188,gy:0},
+ "r2.5":{n:'2½" round, 12 per sheet',w:2.5,h:2.5,cols:3,rows:4,top:0.35,left:0.25,gx:0.25,gy:0.1,round:1},
+ "4x6":{n:'4" × 6" one per page (thermal / half-sheet)',w:4,h:6,cols:1,rows:1,top:0.25,left:0.25,gx:0,gy:0,single:1}
+};
+
+/* ---------- state ---------- */
+function blank(){return{v:1,settings:{currency:"$",bizName:"",ownerName:"",city:"",zip:"",phone:"",email:"",state:"",statement:"",permit:"",agency:"",hourly:20,overheadPct:10,priceMode:"mult",mult:3,margin:60,feePct:0,taxPct:0,depositPct:50,onboarded:false,toured:false,demo:false,invoiceNote:"Thank you for your order!",payInfo:"",labelSheet:"2x2",labelNudgeX:0,labelNudgeY:0,showPrice:false,lastBackup:null},ingredients:[],recipes:[],orders:[],customers:[],expenses:[]};}
+let S,DEMO_SESSION=false,saveFail=false;
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(blank(),o);S.settings=Object.assign(blank().settings,o.settings||{});return;}}catch(e){console.warn(e);}S=blank();}
+function save(){if(DEMO_SESSION)return;try{localStorage.setItem(KEY,JSON.stringify(S));saveFail=false;}catch(e){if(!saveFail){saveFail=true;alertBox("Couldn't save","Your browser refused to save. Storage may be full or blocked (private browsing). Save a backup file from Settings now.");}}}
+const st=()=>S.settings;
+const ingById=id=>S.ingredients.find(i=>i.id===id);
+const recById=id=>S.recipes.find(r=>r.id===id);
+const ordById=id=>S.orders.find(o=>o.id===id);
+
+/* ---------- costing ---------- */
+function unitCost(ing){/* cost per 1 of ing.buyUnit */return ing&&ing.buyQty>0&&ing.buyPrice!=null?ing.buyPrice/ing.buyQty:null;}
+function lineCost(line){
+ if(line.rec){const r=recById(line.rec);if(!r)return{cost:0,err:"Missing recipe"};const c=recipeCost(r,new Set([line.rec]));
+  if(line.unit==="batch")return{cost:c.batch*line.qty,grams:c.grams!=null?c.grams*line.qty:null};
+  if(line.unit==="yield")return{cost:c.batch/(r.yield||1)*line.qty,grams:c.grams!=null?c.grams/(r.yield||1)*line.qty:null};
+  const g=toGrams(line.qty,line.unit,null);if(g==null||!c.grams)return{cost:0,err:"Use batch or weight for a sub-recipe"};return{cost:c.batch*g/c.grams,grams:g};}
+ const ing=ingById(line.ing);if(!ing)return{cost:0,err:"Missing ingredient"};
+ const u=unitCost(ing);const q=conv(line.qty,line.unit,ing.buyUnit,ing);
+ const grams=toGrams(line.qty,line.unit,ing);
+ if(u==null)return{cost:0,grams,err:"No price for "+ing.name};
+ if(q==null)return{cost:0,grams,err:`Can't convert ${UNITS[line.unit].n} to ${UNITS[ing.buyUnit].n} for ${ing.name}. Add its weight per cup${UNITS[line.unit].d==="c"||UNITS[ing.buyUnit].d==="c"?" or per piece":""}.`};
+ return{cost:u*q,grams};}
+function recipeCost(r,seen){
+ seen=seen||new Set([r.id]);let ingr=0,pack=0,grams=0,gOK=true;const errs=[];
+ for(const l of r.items||[]){if(l.rec&&seen.has(l.rec)){errs.push("A recipe can't contain itself");continue;}
+  const c=lineCost(l);if(c.err)errs.push(c.err);ingr+=c.cost||0;if(c.grams==null)gOK=false;else grams+=c.grams;}
+ for(const l of r.pack||[]){const c=lineCost(l);if(c.err)errs.push(c.err);pack+=(c.cost||0);}
+ const labor=(r.laborMin||0)/60*(st().hourly||0);
+ const sub=ingr+pack+labor;const over=sub*(st().overheadPct||0)/100;
+ const batch=ingr+pack+labor+over;const y=r.yield||1;
+ return{ingr,pack,labor,over,batch,per:batch/y,grams:gOK&&grams>0?grams:null,errs:[...new Set(errs)]};}
+function suggestPrice(cost,r){
+ const s=st();let p=s.priceMode==="margin"?cost/(1-Math.min(95,s.margin||0)/100):cost*(s.mult||1);
+ const fee=(s.feePct||0)/100;if(fee>0&&fee<1)p=p/(1-fee);return p;}
+function priceOf(r){const c=recipeCost(r);return r.price!=null&&r.price!==""?+r.price:roundPrice(suggestPrice(c.per,r));}
+const roundPrice=p=>p<5?Math.ceil(p*4)/4:p<20?Math.ceil(p*2)/2:Math.ceil(p);
+function profitOf(r){const c=recipeCost(r);const p=priceOf(r);const fee=p*(st().feePct||0)/100;const prof=p-fee-c.per;const hrs=(r.laborMin||0)/60;
+ return{price:p,cost:c.per,profit:prof,margin:p>0?prof/p:0,perHour:hrs>0?(prof*(r.yield||1)+(c.labor))/hrs:null,c};}
+
+/* ---------- label ---------- */
+function flatten(r,mult,acc,seen,warn){/* collect grams per ingredient, label-eligible only */
+ for(const l of r.items||[]){
+  if(l.rec){if(seen.has(l.rec))continue;const sr=recById(l.rec);if(!sr)continue;const c=recipeCost(sr);let f=null;
+   if(l.unit==="batch")f=l.qty;else if(l.unit==="yield")f=l.qty/(sr.yield||1);else{const g=toGrams(l.qty,l.unit,null);if(g!=null&&c.grams)f=g/c.grams;}
+   if(f==null){warn.add(`Can't weigh "${sr.name}" inside this recipe`);continue;}
+   const s2=new Set(seen);s2.add(l.rec);flatten(sr,mult*f,acc,s2,warn);continue;}
+  const ing=ingById(l.ing);if(!ing||ing.pack)continue;const g=toGrams(l.qty,l.unit,ing);
+  if(g==null)warn.add(`Add a weight per ${UNITS[l.unit].d==="c"?"piece":"cup"} for "${ing.name}" so it can be sorted by weight`);
+  const k=ing.id;acc[k]=acc[k]||{ing,g:0};acc[k].g+=(g||0)*mult;}
+ return acc;}
+function labelData(r){
+ const warn=new Set();const acc=flatten(r,1,{},new Set([r.id]),warn);
+ const list=Object.values(acc).sort((a,b)=>b.g-a.g);
+ const algs=new Map();for(const x of list){for(const a of x.ing.alg||[]){if(!algs.has(a))algs.set(a,new Set());if(x.ing.algNote)x.ing.algNote.split(/,\s*/).forEach(n=>n&&algs.get(a).add(n));}}
+ const missingLabel=list.filter(x=>!x.ing.label).map(x=>x.ing.name);
+ if(missingLabel.length)warn.add("Using the pantry name for: "+missingLabel.join(", ")+". Add the label wording from the package.");
+ const ingText=list.map(x=>x.ing.label||x.ing.name).join(", ");
+ const contains=ALLERGENS.filter(([k])=>algs.has(k)).map(([k,n])=>{const s=[...algs.get(k)];return s.length?n+" ("+s.join(", ")+")":n;});
+ const nw=r.netG||null;
+ return{name:r.labelName||r.name,ingText,contains,net:nw,count:r.netCount||"",warn:[...warn],list};}
+const netText=(g,count)=>{if(!g&&!count)return"";const parts=[];if(g){const oz=g/28.3495;parts.push(`Net Wt. ${oz>=16?(Math.floor(oz/16)+" lb "+(Math.round(oz%16*10)/10)+" oz"):(Math.round(oz*10)/10)+" oz"} (${Math.round(g)} g)`);}if(count)parts.push(count);return parts.join(" · ");};
+function estNetG(r){const c=recipeCost(r);return c.grams?c.grams/(r.yield||1)*0.9:null;}
+
+/* ---------- orders ---------- */
+const STATUSES=[["inquiry","Inquiry"],["quoted","Quote sent"],["confirmed","Confirmed"],["ready","Ready"],["done","Picked up"],["cancelled","Cancelled"]];
+const stName=k=>(STATUSES.find(s=>s[0]===k)||[,k])[1];
+function orderTotals(o){
+ const items=(o.items||[]).reduce((a,l)=>a+(+l.qty||0)*(+l.price||0),0);
+ const extras=(o.extras||[]).reduce((a,l)=>a+(+l.amt||0),0);
+ const sub=items+extras+(+o.delivery||0)-(+o.discount||0);const tax=sub*(+o.taxPct||0)/100;const total=sub+tax;
+ const paid=(o.payments||[]).reduce((a,p)=>a+(+p.amt||0),0);
+ let cost=0;for(const l of o.items||[]){const r=recById(l.rec);if(r)cost+=recipeCost(r).per*(+l.qty||0);}
+ cost+=(o.extras||[]).reduce((a,l)=>a+(+l.cost||0),0);
+ const fee=total*(+o.feePct||0)/100;
+ return{items,extras,sub,tax,total,paid,due:total-paid,cost,fee,profit:sub-cost-fee};}
+const activeOrder=o=>!["done","cancelled","inquiry"].includes(o.status);
+const nextNum=()=>1001+S.orders.reduce((m,o)=>Math.max(m,(o.num||1000)-1000),0);
+
+/* production + shopping list for a set of orders */
+function production(orders){
+ const need={};for(const o of orders)for(const l of o.items||[]){const r=recById(l.rec);if(!r)continue;need[r.id]=(need[r.id]||0)+(+l.qty||0);}
+ const bake=Object.entries(need).map(([id,q])=>{const r=recById(id);return{r,qty:q,batches:q/(r.yield||1)};}).sort((a,b)=>a.r.name.localeCompare(b.r.name));
+ const shop={};const add=(r,mult,seen)=>{for(const l of [...(r.items||[]),...(r.pack||[])]){
+  if(l.rec){if(seen.has(l.rec))continue;const sr=recById(l.rec);if(!sr)continue;let f=null;const c=recipeCost(sr);if(l.unit==="batch")f=l.qty;else if(l.unit==="yield")f=l.qty/(sr.yield||1);else{const g=toGrams(l.qty,l.unit,null);if(g!=null&&c.grams)f=g/c.grams;}if(f==null)continue;const s2=new Set(seen);s2.add(l.rec);add(sr,mult*f,s2);continue;}
+  const ing=ingById(l.ing);if(!ing)continue;const q=conv(l.qty,l.unit,ing.buyUnit,ing);const k=ing.id;shop[k]=shop[k]||{ing,q:0,bad:false};if(q==null)shop[k].bad=true;else shop[k].q+=q*mult;}};
+ for(const b of bake)add(b.r,b.batches,new Set([b.r.id]));
+ const list=Object.values(shop).map(x=>({...x,pkgs:x.ing.buyQty?x.q/x.ing.buyQty:null,cost:(unitCost(x.ing)||0)*x.q})).sort((a,b)=>(a.ing.cat||"").localeCompare(b.ing.cat||"")||a.ing.name.localeCompare(b.ing.name));
+ return{bake,list};}
+
+/* ---------- demo ---------- */
+function demoData(){
+ const D=blank();const s=D.settings;Object.assign(s,{bizName:"Maple Lane Bakes",ownerName:"Jamie Carter",city:"Austin",zip:"78704",phone:"(512) 555-0142",email:"hello@maplelanebakes.com",state:"TX",statement:stateText("TX"),permit:"",hourly:22,overheadPct:10,mult:3,feePct:3,taxPct:0,demo:true,onboarded:true,payInfo:"Venmo @maplelanebakes · Cash on pickup",labelSheet:"2x2"});
+ D.ingredients=LIB.map(libIng);const I=n=>D.ingredients.find(i=>i.name===n).id;
+ S=D;
+ const R=(o)=>{const r=Object.assign({id:uid(),cat:"Cookies",yield:12,yieldUnit:"each",laborMin:45,items:[],pack:[],price:null,netG:null,netCount:"",notes:""},o);D.recipes.push(r);return r;};
+ const bc=R({name:"Vanilla buttercream",cat:"Fillings & frostings",yield:1,yieldUnit:"batch",laborMin:10,items:[{ing:I("Unsalted butter"),qty:1,unit:"cup"},{ing:I("Powdered sugar"),qty:4,unit:"cup"},{ing:I("Heavy cream"),qty:3,unit:"tbsp"},{ing:I("Vanilla extract"),qty:2,unit:"tsp"},{ing:I("Salt"),qty:0.125,unit:"tsp"}],sub:true});
+ R({name:"Brown butter chocolate chip cookies",cat:"Cookies",yield:18,laborMin:50,items:[{ing:I("All-purpose flour"),qty:2.25,unit:"cup"},{ing:I("Unsalted butter"),qty:1,unit:"cup"},{ing:I("Brown sugar"),qty:1,unit:"cup"},{ing:I("Granulated sugar"),qty:0.5,unit:"cup"},{ing:I("Large eggs"),qty:2,unit:"each"},{ing:I("Vanilla extract"),qty:2,unit:"tsp"},{ing:I("Baking soda"),qty:1,unit:"tsp"},{ing:I("Salt"),qty:1,unit:"tsp"},{ing:I("Semi-sweet chocolate chips"),qty:2,unit:"cup"}],pack:[{ing:I("Cookie bags"),qty:3,unit:"each"},{ing:I("Labels"),qty:3,unit:"each"}],netG:68,netCount:"",price:3.5});
+ R({name:"Vanilla cupcakes",cat:"Cupcakes",yield:24,laborMin:70,items:[{ing:I("Cake flour"),qty:2.75,unit:"cup"},{ing:I("Granulated sugar"),qty:1.5,unit:"cup"},{ing:I("Unsalted butter"),qty:0.75,unit:"cup"},{ing:I("Large eggs"),qty:3,unit:"each"},{ing:I("Whole milk"),qty:1,unit:"cup"},{ing:I("Baking powder"),qty:2.5,unit:"tsp"},{ing:I("Vanilla extract"),qty:1,unit:"tbsp"},{ing:I("Salt"),qty:0.5,unit:"tsp"},{rec:bc.id,qty:2,unit:"batch"},{ing:I("Rainbow sprinkles"),qty:0.25,unit:"cup"}],pack:[{ing:I("Cupcake liners"),qty:24,unit:"each"},{ing:I("Cupcake box (6)"),qty:4,unit:"each"},{ing:I("Labels"),qty:4,unit:"each"}],netG:85,price:null});
+ R({name:"Classic sourdough loaf",cat:"Bread",yield:2,yieldUnit:"loaves",laborMin:40,items:[{ing:I("Bread flour"),qty:1000,unit:"g"},{ing:I("Salt"),qty:20,unit:"g"},{ing:I("Whole wheat flour"),qty:100,unit:"g"}],pack:[{ing:I("Labels"),qty:2,unit:"each"}],netG:850,price:12,notes:"Water and starter not costed. Add them as ingredients if you like."});
+ R({name:"Cinnamon rolls (half dozen)",cat:"Sweet bread",yield:2,yieldUnit:"boxes of 6",laborMin:60,items:[{ing:I("All-purpose flour"),qty:4.5,unit:"cup"},{ing:I("Whole milk"),qty:1,unit:"cup"},{ing:I("Unsalted butter"),qty:0.75,unit:"cup"},{ing:I("Brown sugar"),qty:1,unit:"cup"},{ing:I("Granulated sugar"),qty:0.25,unit:"cup"},{ing:I("Large eggs"),qty:2,unit:"each"},{ing:I("Active dry yeast"),qty:2.25,unit:"tsp"},{ing:I("Ground cinnamon"),qty:2,unit:"tbsp"},{ing:I("Salt"),qty:1,unit:"tsp"},{ing:I("Cream cheese"),qty:4,unit:"oz"},{ing:I("Powdered sugar"),qty:1,unit:"cup"}],pack:[{ing:I("Cupcake box (6)"),qty:2,unit:"each"},{ing:I("Labels"),qty:2,unit:"each"}],netG:620,netCount:"6 rolls",price:32});
+ R({name:"Pecan sandies",cat:"Cookies",yield:24,laborMin:40,items:[{ing:I("All-purpose flour"),qty:2,unit:"cup"},{ing:I("Unsalted butter"),qty:1,unit:"cup"},{ing:I("Powdered sugar"),qty:0.5,unit:"cup"},{ing:I("Chopped pecans"),qty:1,unit:"cup"},{ing:I("Vanilla extract"),qty:1,unit:"tsp"},{ing:I("Salt"),qty:0.25,unit:"tsp"}],pack:[{ing:I("Cookie bags"),qty:4,unit:"each"}],netG:22,price:null});
+ const T=today();const rc=n=>D.recipes.find(r=>r.name.startsWith(n));
+ const C=(n,p,e,note)=>{const c={id:uid(),name:n,phone:p,email:e,notes:note||""};D.customers.push(c);return c;};
+ const c1=C("Priya Shah","(512) 555-0199","priya@example.com","Allergic to tree nuts"),c2=C("Marcus Lee","(512) 555-0110",""),c3=C("Hill Country Realty","(512) 555-0177","office@example.com","Monthly client cookies"),c4=C("Dana Ortiz","","dana@example.com"),c5=C("Sam Whitfield","(512) 555-0123","");
+ const O=(c,days,status,items,more)=>{const o=Object.assign({id:uid(),num:0,cust:c.id,date:addDays(T,days),time:"14:00",status,items:items.map(([n,q,p])=>({rec:rc(n).id,qty:q,price:p!=null?p:priceOf(rc(n))})),extras:[],delivery:0,discount:0,taxPct:0,feePct:0,payments:[],notes:"",created:addDays(T,days-7)},more||{});o.num=nextNum();D.orders.push(o);return o;};
+ O(c1,2,"confirmed",[["Vanilla cupcakes",24,3.75]],{extras:[{t:"Custom piping, birthday colors",amt:15,cost:0}],payments:[{d:addDays(T,-3),amt:50,m:"Venmo"}],time:"11:00",notes:"Pink and gold. No nuts anywhere near these."});
+ O(c3,4,"confirmed",[["Brown butter",36],["Pecan sandies",24]],{delivery:10,time:"09:30",payments:[]});
+ O(c2,1,"ready",[["Cinnamon rolls",2],["Classic sourdough",1]],{payments:[{d:addDays(T,-1),amt:30,m:"Cash"}]});
+ O(c4,9,"quoted",[["Vanilla cupcakes",48,3.5]],{extras:[{t:"Fondant toppers",amt:40,cost:8}],notes:"Wedding shower, waiting on final count"});
+ O(c5,12,"inquiry",[["Brown butter",24]]);
+ const past=[[c2,-3,[["Classic sourdough",2]]],[c1,-6,[["Brown butter",24]]],[c3,-11,[["Brown butter",36],["Vanilla cupcakes",12]]],[c5,-16,[["Cinnamon rolls",3]]],[c4,-20,[["Vanilla cupcakes",24]]],[c2,-24,[["Classic sourdough",1],["Pecan sandies",12]]],[c3,-33,[["Brown butter",36]]],[c1,-38,[["Cinnamon rolls",2]]],[c5,-45,[["Vanilla cupcakes",36]]],[c2,-52,[["Classic sourdough",2]]]];
+ for(const [c,d,it] of past){const o=O(c,d,"done",it);const t=orderTotals(o);o.payments=[{d:o.date,amt:r2(t.total),m:"Venmo"}];}
+ D.expenses=[{id:uid(),d:addDays(T,-10),t:"Stand mixer bowl",amt:39.99,cat:"Equipment"},{id:uid(),d:addDays(T,-25),t:"Farmers market booth",amt:35,cat:"Fees"},{id:uid(),d:addDays(T,-40),t:"Cottage food class",amt:25,cat:"Fees"}];
+ return D;}
+
+/* ---------- UI shell ---------- */
+const UI={view:"home",editing:null,ordFilter:"upcoming",bakeFrom:null,bakeTo:null,labelRec:null,labelQty:12,labelStart:1,q:"",moneyRange:"month"};
+const VIEWS=[["home","Today"],["orders","Orders"],["bake","Bake & shop"],["recipes","Recipes & pricing"],["pantry","Pantry"],["labels","Labels"],["customers","Customers"],["money","Money"],["settings","Settings"],["help","Help"]];
+const ICONS={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ orders:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ bake:'<path d="M4 11h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 11V8a4 4 0 0 1 8 0v3M9 15h6"/>',
+ recipes:'<path d="M6 3h11a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-3 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/>',
+ pantry:'<path d="M5 3h14v4H5zM6 7v13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7M10 11h4"/>',
+ labels:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+ customers:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.4.6 4 2.8 4 6"/>',
+ money:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>',
+ more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||""}</svg>`;
+const THEMES={mint:{n:"Toolsian Mint",dark:"#0F2A3D",acc:"#2ED3A0",l:"#E3F8F1"},rose:{n:"Strawberry",dark:"#4A2340",acc:"#F28DAB",l:"#FDEBF1"},cocoa:{n:"Cocoa",dark:"#3B2A22",acc:"#E7A766",l:"#FBF0E4"}};
+let LOOK={theme:"mint"};try{Object.assign(LOOK,JSON.parse(localStorage.getItem(LOOK_KEY)||"{}"));}catch(e){}
+const T_=()=>THEMES[LOOK.theme]||THEMES.mint;
+function applyLook(){document.body.classList.remove("th-mint","th-rose","th-cocoa");document.body.classList.add("th-"+LOOK.theme);}
+function setLook(k){LOOK.theme=k;try{localStorage.setItem(LOOK_KEY,JSON.stringify(LOOK));}catch(e){}applyLook();}
+const LOGO=(s)=>{const t=T_();return`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="${t.dark}" stroke="rgba(255,255,255,.15)" stroke-width="3"/><rect x="14" y="14" width="22" height="22" rx="4" fill="${t.acc}"/><rect x="39" y="14" width="22" height="22" rx="4" fill="${t.acc}"/><rect x="64" y="14" width="22" height="22" rx="4" fill="${t.acc}"/><rect x="39" y="39" width="22" height="22" rx="4" fill="${t.acc}"/><rect x="39" y="64" width="22" height="22" rx="4" fill="${t.acc}"/></svg>`;};
+
+function shell(){
+ document.body.insertAdjacentHTML("afterbegin",`
+<div id="demobar"></div>
+<header class="mhead noprint"><span class="lg" data-s="30"></span><div class="grow"><b>Toolsian</b><small>Bakery Manager</small></div><button data-tour="1" aria-label="Take the tour">? Tour</button></header>
+<div class="app">
+ <nav class="side noprint"><div class="brand"><span class="lg" data-s="34"></span><div><b>Toolsian</b><small>Bakery Manager</small></div></div><div id="nav"></div><div class="spacer"></div><div class="offline"><span class="dot"></span><span>Private. No account, no subscription.</span></div></nav>
+ <main><div id="view"></div><footer class="noprint"><span>Toolsian Bakery Manager v${APP_VERSION}</span><span>No account. Your recipes stay yours.</span></footer></main>
+</div>
+<nav class="mtabs noprint" id="mtabs"></nav><div class="drawer" id="drawer"></div><div id="print"></div>`);
+ $("#nav").addEventListener("click",e=>{if(e.target.closest("a[data-tour]")){startTour();return;}const a=e.target.closest("a[data-v]");if(a)go(a.dataset.v);});
+ $("#mtabs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.dataset.v==="more")$("#drawer").classList.add("open");else go(a.dataset.v);});
+ $("#drawer").addEventListener("click",e=>{const dr=$("#drawer");if(e.target===dr){dr.classList.remove("open");return;}const a=e.target.closest("a");if(!a)return;dr.classList.remove("open");if(a.dataset.tour)startTour();else if(a.dataset.v)go(a.dataset.v);});
+ $(".mhead [data-tour]").onclick=()=>startTour();
+}
+function go(v){UI.view=v;UI.editing=null;render();window.scrollTo(0,0);}
+function navHTML(){
+ $$(".lg").forEach(e=>e.innerHTML=LOGO(+e.dataset.s));
+ $("#nav").innerHTML=VIEWS.map(([k,l])=>`<a data-v="${k}" class="${UI.view===k?"on":""}">${ic(k)}${l}</a>`).join("")+`<a class="help" data-tour="1">${ic("help")}<span>Take the tour</span></a>`;
+ const tabs=[["home","Today"],["orders","Orders"],["recipes","Recipes"],["labels","Labels"],["more","More"]];
+ const main=["home","orders","recipes","labels"];
+ $("#mtabs").innerHTML=tabs.map(([k,l])=>`<a data-v="${k}" class="${UI.view===k||(k==="more"&&!main.includes(UI.view))?"on":""}">${ic(k)}${l}</a>`).join("");
+ $("#drawer").innerHTML=`<div class="sheet"><div class="grab"></div>${VIEWS.map(([k,l])=>`<a data-v="${k}" class="${UI.view===k?"on":""}">${ic(k)}${l}</a>`).join("")}<a data-tour="1">${ic("help")}Take the tour</a><div class="note"><span class="dot"></span>Private. No account, no subscription.</div></div>`;
+ $("#demobar").innerHTML=DEMO_SESSION?`<div class="demo-bar noprint">Demo mode: try anything, nothing is saved. <a data-act="leave-demo">Unlock with your code</a></div>`:st().demo?`<div class="demo-bar noprint">You're looking at demo data. <a data-act="clear-demo">Clear it and start my bakery</a></div>`:"";
+}
+function toast(t){const o=$(".toast");o&&o.remove();const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+function modal(html,onMount,wide){closeModal();const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card${wide?" wide":""}">${html}</div>`;document.body.appendChild(m);m.addEventListener("mousedown",e=>{if(e.target===m)closeModal();});onMount&&onMount(m);const f=m.querySelector("input:not([type=checkbox]):not([type=file]),select");if(f&&innerWidth>760)f.focus();return m;}
+function closeModal(){const m=$(".modal");m&&m.remove();}
+function alertBox(t,x){modal(`<h2>${esc(t)}</h2><p>${x}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-close>OK</button></div>`,m=>m.querySelector("[data-close]").onclick=closeModal);}
+function confirmBox(t,x,yes,fn,danger){modal(`<h2>${esc(t)}</h2><p>${x}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-close>Cancel</button><button class="btn ${danger?"danger":"mint"}" data-yes>${esc(yes)}</button></div>`,m=>{m.querySelector("[data-close]").onclick=closeModal;m.querySelector("[data-yes]").onclick=()=>{closeModal();fn();};});}
+function download(name,text,type){const b=new Blob([text],{type:type||"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+let printDone=null;
+function endPrint(){document.body.classList.remove("printing");$("#print").innerHTML="";if(printDone)removeEventListener("afterprint",printDone);printDone=null;}
+function printHTML(html,cls,fit){if(printDone)endPrint();const p=$("#print");p.className=(cls||"")+(fit?" measure":"");p.innerHTML=html;if(fit)fit(p);p.classList.remove("measure");document.body.classList.add("printing");printDone=()=>setTimeout(endPrint,0);addEventListener("afterprint",printDone);setTimeout(()=>window.print(),60);}
+const csvCell=v=>{const s=String(v==null?"":v);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===","){row.push(f);f="";}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f="";}else f+=c;}if(f||row.length){row.push(f);rows.push(row);}return rows.filter(r=>r.some(x=>x.trim()));}
+
+function barChart(data,o){o=o||{};const W=640,H=200,P={l:46,r:10,t:12,b:26};if(!data.length)return`<div class="empty">No data yet.</div>`;
+ const mx=Math.max(1,...data.map(d=>Math.max(d.a||0,d.b||0)));const bw=(W-P.l-P.r)/data.length;let g="";
+ for(let i=0;i<=4;i++){const v=mx*i/4,y=P.t+(1-i/4)*(H-P.t-P.b);g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="#E3E9EE"/><text x="${P.l-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#5D7180">${money(v,0)}</text>`;}
+ data.forEach((d,i)=>{const x=P.l+i*bw;const h=v=>(v/mx)*(H-P.t-P.b);const w=Math.min(28,bw/2.6);
+  g+=`<rect x="${x+bw/2-w-1}" y="${H-P.b-h(d.a||0)}" width="${w}" height="${h(d.a||0)}" rx="3" fill="${T_().dark}"><title>${d.l}: revenue ${money(d.a)}</title></rect>`;
+  g+=`<rect x="${x+bw/2+1}" y="${H-P.b-h(Math.max(0,d.b||0))}" width="${w}" height="${h(Math.max(0,d.b||0))}" rx="3" fill="${T_().acc}"><title>${d.l}: profit ${money(d.b)}</title></rect>`;
+  g+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5D7180">${d.l}</text>`;});
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}</svg><div class="legend"><span><i class="sw" style="background:${T_().dark}"></i>Revenue</span><span><i class="sw" style="background:${T_().acc}"></i>Profit after costs</span></div>`;}
+
+/* ---------- render ---------- */
+function render(){navHTML();const v=V[UI.view]||V.home;$("#view").innerHTML=v();after[UI.view]&&after[UI.view]();}
+const after={};
+const badge=(t,c)=>`<span class="badge ${c||""}">${esc(t)}</span>`;
+const stBadge=s=>badge(stName(s),{inquiry:"",quoted:"warn",confirmed:"ok",ready:"ok",done:"",cancelled:"bad"}[s]);
+const custName=id=>(S.customers.find(c=>c.id===id)||{}).name||"No customer";
+const itemsSummary=o=>(o.items||[]).map(l=>{const r=recById(l.rec);return(l.qty||0)+" × "+(r?r.name:"?");}).join(", ")+((o.extras||[]).length?" + extras":"");
+const marginBadge=m=>m<0.3?badge(Math.round(m*100)+"%","bad"):m<0.5?badge(Math.round(m*100)+"%","warn"):badge(Math.round(m*100)+"%","ok");
+const topbar=(h,right)=>`<div class="top"><h1>${h}</h1><div class="row">${right||""}</div></div>`;
+
+const V={};
+/* ---------- Today ---------- */
+V.home=()=>{
+ const T=today();const up=S.orders.filter(o=>activeOrder(o)&&o.date>=T).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const next=up[0];const wk=up.filter(o=>o.date<=addDays(T,6));
+ const m0=T.slice(0,7);const monthO=S.orders.filter(o=>o.status!=="cancelled"&&o.status!=="inquiry"&&o.status!=="quoted"&&o.date.slice(0,7)===m0);
+ let rev=0,prof=0;monthO.forEach(o=>{const t=orderTotals(o);rev+=t.sub;prof+=t.profit;});
+ const due=S.orders.filter(o=>activeOrder(o)).reduce((a,o)=>a+Math.max(0,orderTotals(o).due),0);
+ const leads=S.orders.filter(o=>o.status==="inquiry"||o.status==="quoted").length;
+ const hero=next?(()=>{const t=orderTotals(next);const n=diffDays(T,next.date);return`<div class="hero2 card" id="heroCard"><div class="grow"><div class="k">Next pickup · ${relDays(n)}</div><h2>${esc(custName(next.cust))}</h2><p>${fmtDL(next.date)}${next.time?" at "+fmtT(next.time):""} · ${esc(itemsSummary(next))}</p><div class="row" style="margin-top:12px">${stBadge(next.status)}${t.due>0.005?badge(money(t.due)+" still due","warn"):badge("Paid in full","ok")}</div></div><div class="row"><button class="btn mint" data-act="open-order" data-id="${next.id}">Open order</button><button class="btn ghost light" data-act="go" data-v="bake">Bake & shop list</button></div></div>`;})()
+  :`<div class="hero2 card" id="heroCard"><div class="grow"><div class="k">No pickups coming up</div><h2>Ready for the next order</h2><p>Add an order when a customer asks. The app works out the price, what to bake and what to buy.</p></div><div class="row"><button class="btn mint" data-act="new-order">New order</button></div></div>`;
+ const setup=setupItems();const left=setup.filter(x=>!x.done).length;
+ return topbar("Today",`<button class="btn ghost" data-act="new-recipe">${ic("plus")} Recipe</button><button class="btn mint" data-act="new-order">${ic("plus")} New order</button>`)+hero+
+ `<div class="kpis" id="kpis"><div class="kpi"><div class="l">Pickups next 7 days</div><div class="v">${wk.length}</div><div class="s">${wk.reduce((a,o)=>a+(o.items||[]).reduce((b,l)=>b+(+l.qty||0),0),0)} items to bake</div></div><div class="kpi"><div class="l">Sales this month</div><div class="v">${money(rev,0)}</div><div class="s">${monthO.length} orders</div></div><div class="kpi"><div class="l">Profit this month</div><div class="v ${prof<0?"neg":""}">${money(prof,0)}</div><div class="s">after ingredients, packaging, your time and fees</div></div><div class="kpi"><div class="l">Still to collect</div><div class="v">${money(due,0)}</div><div class="s">${leads} open ${leads===1?"inquiry or quote":"inquiries and quotes"}</div></div></div>`+
+ (left&&!st().demo?`<div class="setup card" id="setupCard"><div class="hd"><b>Set up your bakery</b><span class="muted small">${setup.length-left} of ${setup.length} done</span></div><div class="items">${setup.map(x=>`<div class="it ${x.done?"done":""}" data-act="${x.act}" ${x.v?`data-v="${x.v}"`:""}><div class="ck">${x.done?"✓":""}</div><div><div class="t">${x.t}</div><span class="d">${x.d}</span></div></div>`).join("")}</div></div>`:"")+
+ `<div class="grid2"><div class="card" id="weekCard"><h2>This week<small>${wk.length} pickups</small></h2>${wk.length?`<div class="tablewrap"><table><tr><th>Pickup</th><th>Customer</th><th>Items</th><th class="n">Due</th><th>Status</th></tr>${wk.map(o=>{const t=orderTotals(o);return`<tr class="click" data-act="open-order" data-id="${o.id}"><td>${fmtDL(o.date)}<div class="small muted">${fmtT(o.time)}</div></td><td>${esc(custName(o.cust))}</td><td class="small">${esc(itemsSummary(o))}</td><td class="n">${t.due>0.005?money(t.due):"–"}</td><td>${stBadge(o.status)}</td></tr>`;}).join("")}</table></div>`:`<div class="empty">No pickups in the next 7 days.</div>`}</div>
+ <div class="card" id="pricingCard"><h2>Recipe check<small>profit per item</small></h2>${S.recipes.filter(r=>!r.sub).length?`<table>${S.recipes.filter(r=>!r.sub).map(r=>({r,p:profitOf(r)})).sort((a,b)=>a.p.margin-b.p.margin).slice(0,6).map(({r,p})=>`<tr class="click" data-act="open-recipe" data-id="${r.id}"><td>${esc(r.name)}<div class="small muted">costs ${money(p.cost)} · sells ${money(p.price)}</div></td><td class="n">${money(p.profit)}</td><td class="n">${marginBadge(p.margin)}</td></tr>`).join("")}</table><p class="small muted" style="margin:10px 0 0">Lowest margin first. Red means under 30%: you're working for very little on that item.</p>`:`<div class="empty">Add a recipe to see what each item really costs.</div>`}</div></div>`;
+};
+function setupItems(){const s=st();return[
+ {t:"Add your bakery details",d:"Name, city and ZIP for labels and invoices",done:!!(s.bizName&&s.city),act:"go",v:"settings"},
+ {t:"Pick your state's label wording",d:"Required statement for home bakers",done:!!s.statement,act:"go",v:"settings"},
+ {t:"Check your pantry prices",d:"Edit prices to match what you pay",done:S.ingredients.some(i=>i.edited),act:"go",v:"pantry"},
+ {t:"Add your first recipe",d:"See its true cost and a fair price",done:S.recipes.length>0,act:"new-recipe"},
+ {t:"Log your first order",d:"Quote, deposit and pickup date",done:S.orders.length>0,act:"new-order"},
+ {t:"Print a test label sheet",d:"Check alignment on plain paper first",done:!!s.labelPrinted,act:"go",v:"labels"},
+ {t:"Save a backup",d:"One file keeps everything safe",done:!!s.lastBackup,act:"backup"}];}
+
+/* ---------- Orders ---------- */
+V.orders=()=>{
+ if(UI.editing&&UI.editing.t==="order"){const o=ordById(UI.editing.id);if(o)return orderEditor(o);}
+ const T=today();const f=UI.ordFilter;const q=UI.q.toLowerCase();
+ let list=S.orders.filter(o=>f==="all"||(f==="upcoming"&&activeOrder(o))||(f==="leads"&&(o.status==="inquiry"||o.status==="quoted"))||(f==="done"&&o.status==="done")||(f==="cancelled"&&o.status==="cancelled"));
+ if(q)list=list.filter(o=>(custName(o.cust)+" "+itemsSummary(o)+" "+o.num+" "+(o.notes||"")).toLowerCase().includes(q));
+ list.sort((a,b)=>f==="upcoming"||f==="leads"?(a.date+a.time).localeCompare(b.date+b.time):(b.date+b.time).localeCompare(a.date+a.time));
+ const cnt=k=>S.orders.filter(o=>k==="upcoming"?activeOrder(o):k==="leads"?(o.status==="inquiry"||o.status==="quoted"):o.status===k).length;
+ return topbar("Orders",`<button class="btn ghost" data-act="export-orders">Export CSV</button><button class="btn mint" data-act="new-order">${ic("plus")} New order</button>`)+
+ `<div class="card" id="ordersCard"><div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="chips">${[["upcoming","Upcoming"],["leads","Inquiries & quotes"],["done","Picked up"],["cancelled","Cancelled"],["all","All"]].map(([k,l])=>`<a class="chip ${f===k?"on":""}" data-act="ord-filter" data-v="${k}">${l}${k!=="all"?` <em>${cnt(k==="done"?"done":k==="cancelled"?"cancelled":k)}</em>`:""}</a>`).join("")}</div><input type="text" placeholder="Search orders" value="${esc(UI.q)}" data-search style="max-width:220px"></div>
+ ${list.length?`<div class="tablewrap"><table><tr><th>#</th><th>Pickup</th><th>Customer</th><th>Items</th><th class="n">Total</th><th class="n">Due</th><th>Status</th></tr>${list.map(o=>{const t=orderTotals(o);const n=diffDays(T,o.date);return`<tr class="click" data-act="open-order" data-id="${o.id}"><td class="muted">${o.num}</td><td>${fmtD(o.date)}<div class="small muted">${activeOrder(o)?relDays(n):fmtT(o.time)}</div></td><td>${esc(custName(o.cust))}</td><td class="small">${esc(itemsSummary(o))}</td><td class="n">${money(t.total)}</td><td class="n">${t.due>0.005&&o.status!=="cancelled"?money(t.due):"–"}</td><td>${stBadge(o.status)}</td></tr>`;}).join("")}</table></div>`:`<div class="empty">No orders here yet.</div>`}</div>`;
+};
+function newOrder(custId){const o={id:uid(),num:nextNum(),cust:custId||"",date:addDays(today(),7),time:"12:00",status:"confirmed",items:[],extras:[],delivery:0,discount:0,taxPct:st().taxPct||0,feePct:0,payments:[],notes:"",created:today()};S.orders.push(o);save();UI.view="orders";UI.editing={t:"order",id:o.id,fresh:true};render();window.scrollTo(0,0);}
+function orderEditor(o){
+ const t=orderTotals(o);const recs=S.recipes.filter(r=>!r.sub);
+ const algs=new Set();(o.items||[]).forEach(l=>{const r=recById(l.rec);if(r)labelData(r).contains.forEach(a=>algs.add(a));});
+ const cust=S.customers.find(c=>c.id===o.cust);
+ return topbar(`Order #${o.num}`,`<button class="btn ghost" data-act="back">← All orders</button>`)+
+ `<div class="grid2 wide-l"><div><div class="card" id="ordMain"><div class="form g3">
+  <label>Customer<select data-o="cust"><option value="">Choose…</option>${S.customers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}" ${o.cust===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}<option value="__new">+ New customer…</option></select></label>
+  <label>Pickup / delivery date<input type="date" data-o="date" value="${o.date}"></label>
+  <label>Time<input type="time" data-o="time" value="${o.time||""}"></label>
+  <label>Status<select data-o="status">${STATUSES.map(([k,n])=>`<option value="${k}" ${o.status===k?"selected":""}>${n}</option>`).join("")}</select></label>
+ </div>${cust&&cust.notes?`<div class="banner info" style="margin:12px 0 0"><div class="grow"><b>Customer note:</b> ${esc(cust.notes)}</div></div>`:""}</div>
+ <div class="card" id="ordItems"><h2>Items</h2>${recs.length?"":`<div class="banner warn"><div class="grow">Add a recipe first, then pick it here.</div><button class="btn sm" data-act="new-recipe">New recipe</button></div>`}
+  <table class="lines"><tr><th>Recipe</th><th class="n">Qty</th><th class="n">Price each</th><th class="n">Line total</th><th></th></tr>
+  ${(o.items||[]).map((l,i)=>{const r=recById(l.rec);return`<tr><td><select data-l="items" data-i="${i}" data-k="rec">${recs.map(r=>`<option value="${r.id}" ${l.rec===r.id?"selected":""}>${esc(r.name)}</option>`).join("")}</select>${r?`<div class="small muted">cost ${money(recipeCost(r).per)} each · list price ${money(priceOf(r))}</div>`:""}</td><td class="n"><input type="number" min="0" step="1" data-l="items" data-i="${i}" data-k="qty" value="${l.qty}" class="cell"></td><td class="n"><input type="number" min="0" step="0.01" data-l="items" data-i="${i}" data-k="price" value="${l.price}" class="cell"></td><td class="n">${money((+l.qty||0)*(+l.price||0))}</td><td><a class="x" data-act="del-line" data-l="items" data-i="${i}" title="Remove">${ic("x")}</a></td></tr>`;}).join("")}
+  </table>${recs.length?`<button class="btn sm ghost" data-act="add-line" data-l="items">${ic("plus")} Add item</button>`:""}
+  <h3 class="sub">Extras <span class="muted small">custom decorating, toppers, rush fee</span></h3>
+  <table class="lines">${(o.extras||[]).map((l,i)=>`<tr><td><input type="text" placeholder="Description" data-l="extras" data-i="${i}" data-k="t" value="${esc(l.t)}"></td><td class="n"><label class="mini">Charge<input type="number" step="0.01" data-l="extras" data-i="${i}" data-k="amt" value="${l.amt}" class="cell"></label></td><td class="n"><label class="mini">Your cost<input type="number" step="0.01" data-l="extras" data-i="${i}" data-k="cost" value="${l.cost||0}" class="cell"></label></td><td><a class="x" data-act="del-line" data-l="extras" data-i="${i}">${ic("x")}</a></td></tr>`).join("")}</table>
+  <button class="btn sm ghost" data-act="add-line" data-l="extras">${ic("plus")} Add extra</button>
+  ${algs.size?`<div class="banner warn" style="margin-top:14px"><div class="grow"><b>Contains:</b> ${[...algs].map(esc).join(", ")}. Check with the customer before baking.</div></div>`:""}
+ </div>
+ <div class="card"><h2>Payments<small>deposits and balance</small></h2><table class="lines">${(o.payments||[]).map((p,i)=>`<tr><td><input type="date" data-l="payments" data-i="${i}" data-k="d" value="${p.d}"></td><td><input type="number" step="0.01" data-l="payments" data-i="${i}" data-k="amt" value="${p.amt}" class="cell"></td><td><input type="text" placeholder="Cash, Venmo…" data-l="payments" data-i="${i}" data-k="m" value="${esc(p.m||"")}"></td><td><a class="x" data-act="del-line" data-l="payments" data-i="${i}">${ic("x")}</a></td></tr>`).join("")}</table>
+  <div class="row"><button class="btn sm ghost" data-act="add-pay">${ic("plus")} Add payment</button>${t.due>0.005?`<button class="btn sm ghost" data-act="add-pay" data-full="1">Mark paid in full (${money(t.due)})</button>`:""}${!(o.payments||[]).length&&t.total>0?`<button class="btn sm ghost" data-act="add-pay" data-dep="1">Deposit ${st().depositPct}% (${money(t.total*st().depositPct/100)})</button>`:""}</div></div>
+ <div class="card"><h2>Notes</h2><textarea data-o="notes" rows="3" placeholder="Colors, flavors, message on the cake, delivery address…">${esc(o.notes||"")}</textarea></div>
+ </div>
+ <div><div class="card sticky" id="ordTotals"><h2>Totals</h2><div class="form g2">
+  <label>Delivery fee<input type="number" step="0.01" data-o="delivery" value="${o.delivery||0}"></label>
+  <label>Discount<input type="number" step="0.01" data-o="discount" value="${o.discount||0}"></label>
+  <label>Sales tax %<input type="number" step="0.01" data-o="taxPct" value="${o.taxPct||0}"></label>
+  <label>Payment / platform fee %<input type="number" step="0.1" data-o="feePct" value="${o.feePct||0}"></label></div>
+  <table class="tot"><tr><td>Items</td><td class="n">${money(t.items)}</td></tr>${t.extras?`<tr><td>Extras</td><td class="n">${money(t.extras)}</td></tr>`:""}${+o.delivery?`<tr><td>Delivery</td><td class="n">${money(+o.delivery)}</td></tr>`:""}${+o.discount?`<tr><td>Discount</td><td class="n">−${money(+o.discount)}</td></tr>`:""}${t.tax?`<tr><td>Sales tax</td><td class="n">${money(t.tax)}</td></tr>`:""}<tr class="big"><td>Total</td><td class="n">${money(t.total)}</td></tr><tr><td>Paid</td><td class="n">${money(t.paid)}</td></tr><tr class="${t.due>0.005?"due":""}"><td>Balance due</td><td class="n">${money(t.due)}</td></tr></table>
+  <div class="profitbox"><div><span>Your cost</span><b>${money(t.cost)}</b></div><div><span>Fees</span><b>${money(t.fee)}</b></div><div><span>Profit</span><b class="${t.profit<0?"neg":"pos"}">${money(t.profit)}</b></div></div>
+  <p class="small muted" style="margin:6px 0 12px">Cost includes ingredients, packaging, your time at ${money(st().hourly)}/hr and ${st().overheadPct}% overhead.</p>
+  <div class="row"><button class="btn" data-act="print-doc" data-k="quote">Print quote</button><button class="btn" data-act="print-doc" data-k="invoice">Print invoice</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="dup-order">Duplicate</button><button class="btn ghost sm" data-act="go" data-v="labels" data-rec="${(o.items[0]||{}).rec||""}">Labels for this order</button><button class="btn danger sm" data-act="del-order">Delete</button></div>
+ </div></div></div>`;
+}
+function orderDoc(o,kind){
+ const s=st();const t=orderTotals(o);const c=S.customers.find(x=>x.id===o.cust)||{};const inv=kind==="invoice";
+ const dep=t.total*(s.depositPct||0)/100;
+ return`<div class="doc"><div class="dh"><div><h1>${esc(s.bizName||"Your Bakery")}</h1><div class="muted">${[s.ownerName,[s.city,(s.state&&s.state!=="XX"?s.state+" ":"")+(s.zip||"")].filter(x=>x&&x.trim()).join(", "),s.phone,s.email].filter(Boolean).map(esc).join(" · ")}</div></div><div class="dk"><b>${inv?"INVOICE":"QUOTE"}</b><div>#${o.num}</div><div>${fmtD(today())}</div></div></div>
+ <div class="dto"><div><span>For</span><b>${esc(c.name||"")}</b>${c.phone?`<div>${esc(c.phone)}</div>`:""}${c.email?`<div>${esc(c.email)}</div>`:""}</div><div><span>${+o.delivery?"Delivery":"Pickup"}</span><b>${fmtDL(o.date)}${o.time?", "+fmtT(o.time):""}</b></div></div>
+ <table class="dt"><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr>${(o.items||[]).map(l=>{const r=recById(l.rec);return`<tr><td>${esc(r?r.name:"")}</td><td class="n">${l.qty}</td><td class="n">${money(+l.price)}</td><td class="n">${money(l.qty*l.price)}</td></tr>`;}).join("")}${(o.extras||[]).map(l=>`<tr><td>${esc(l.t)}</td><td class="n">1</td><td class="n">${money(+l.amt)}</td><td class="n">${money(+l.amt)}</td></tr>`).join("")}${+o.delivery?`<tr><td>Delivery</td><td></td><td></td><td class="n">${money(+o.delivery)}</td></tr>`:""}${+o.discount?`<tr><td>Discount</td><td></td><td></td><td class="n">−${money(+o.discount)}</td></tr>`:""}</table>
+ <table class="dsum">${t.tax?`<tr><td>Subtotal</td><td class="n">${money(t.sub)}</td></tr><tr><td>Sales tax (${o.taxPct}%)</td><td class="n">${money(t.tax)}</td></tr>`:""}<tr class="b"><td>Total</td><td class="n">${money(t.total)}</td></tr>${inv?`<tr><td>Paid</td><td class="n">${money(t.paid)}</td></tr><tr class="b"><td>Balance due</td><td class="n">${money(t.due)}</td></tr>`:(s.depositPct?`<tr><td>Deposit to book (${s.depositPct}%)</td><td class="n">${money(dep)}</td></tr>`:"")}</table>
+ ${o.notes?`<div class="dn"><b>Notes</b><div>${esc(o.notes).replace(/\n/g,"<br>")}</div></div>`:""}
+ ${s.payInfo?`<div class="dn"><b>How to pay</b><div>${esc(s.payInfo)}</div></div>`:""}
+ ${!inv?`<div class="dn muted">This quote is valid for 14 days. Your date is reserved once the deposit is received.</div>`:""}
+ ${s.invoiceNote?`<div class="dfoot">${esc(s.invoiceNote)}</div>`:""}</div>`;
+}
+
+/* ---------- Bake & shop ---------- */
+V.bake=()=>{
+ const T=today();const from=UI.bakeFrom||T,to=UI.bakeTo||addDays(T,6);
+ const os=S.orders.filter(o=>activeOrder(o)&&o.date>=from&&o.date<=to).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const p=production(os);const cost=p.list.reduce((a,x)=>a+x.cost,0);
+ return topbar("Bake & shop",`<button class="btn" data-act="print-bake">Print lists</button>`)+
+ `<div class="card"><div class="row"><label class="inl">From <input type="date" data-bake="from" value="${from}"></label><label class="inl">To <input type="date" data-bake="to" value="${to}"></label><div class="chips">${[[0,6,"Next 7 days"],[0,13,"Next 2 weeks"],[0,0,"Today"]].map(([a,b,l])=>`<a class="chip ${from===addDays(T,a)&&to===addDays(T,b)?"on":""}" data-act="bake-range" data-a="${a}" data-b="${b}">${l}</a>`).join("")}</div></div><p class="small muted" style="margin:8px 0 0">Counts confirmed and ready orders with a pickup date in this range: ${os.length} ${os.length===1?"order":"orders"}.</p></div>
+ <div class="grid2"><div class="card" id="bakeCard"><h2>What to bake</h2>${p.bake.length?`<table><tr><th>Recipe</th><th class="n">Needed</th><th class="n">Batches</th></tr>${p.bake.map(b=>`<tr><td>${esc(b.r.name)}</td><td class="n">${b.qty} ${esc(b.r.yieldUnit||"")}</td><td class="n"><b>${fmtQ(Math.ceil(b.batches*100)/100)}</b><div class="small muted">${Math.ceil(b.batches-0.001)} to bake</div></td></tr>`).join("")}</table>`:`<div class="empty">Nothing to bake in this range.</div>`}
+ <h3 class="sub">Orders in range</h3>${os.map(o=>`<div class="ordline" data-act="open-order" data-id="${o.id}"><b>${fmtD(o.date)} ${fmtT(o.time)}</b> ${esc(custName(o.cust))}<span class="muted"> · ${esc(itemsSummary(o))}</span></div>`).join("")||`<div class="muted small">None.</div>`}</div>
+ <div class="card" id="shopCard"><h2>Shopping list<small>est. ${money(cost)}</small></h2>${p.list.length?`<table><tr><th>Ingredient</th><th class="n">You need</th><th class="n">Buy</th></tr>${p.list.map(x=>`<tr><td>${esc(x.ing.name)}<div class="small muted">${esc(x.ing.cat||"")}</div></td><td class="n">${x.bad?`<span class="badge warn">check units</span>`:friendly(x.q,x.ing.buyUnit,x.ing)}</td><td class="n">${x.pkgs!=null&&!x.bad?`<b>${Math.max(1,Math.ceil(x.pkgs-0.001))}</b> × ${fmtQ(x.ing.buyQty)} ${UNITS[x.ing.buyUnit].n}`:"–"}</td></tr>`).join("")}</table><p class="small muted" style="margin:10px 0 0">Amounts are totals for the batches above. Subtract what's already in your pantry.</p>`:`<div class="empty">Your list fills in from the orders in range.</div>`}</div></div>`;
+};
+
+/* ---------- Recipes ---------- */
+V.recipes=()=>{
+ if(UI.editing&&UI.editing.t==="recipe"){const r=recById(UI.editing.id);if(r)return recipeEditor(r);}
+ const cats=[...new Set(S.recipes.map(r=>r.cat||"Other"))].sort();
+ return topbar("Recipes & pricing",`<button class="btn mint" data-act="new-recipe">${ic("plus")} New recipe</button>`)+
+ (S.recipes.length?cats.map(c=>`<div class="card"><h2>${esc(c)}</h2><div class="tablewrap"><table><tr><th>Recipe</th><th class="n">Makes</th><th class="n">Cost each</th><th class="n">Price</th><th class="n">Profit each</th><th class="n">Margin</th></tr>${S.recipes.filter(r=>(r.cat||"Other")===c).map(r=>{const p=profitOf(r);return`<tr class="click" data-act="open-recipe" data-id="${r.id}"><td><b>${esc(r.name)}</b>${r.sub?` ${badge("used in other recipes")}`:""}${p.c.errs.length?` ${badge("needs info","warn")}`:""}</td><td class="n">${r.yield} ${esc(r.yieldUnit||"")}</td><td class="n">${money(p.cost)}</td><td class="n">${r.sub?"–":money(p.price)}</td><td class="n">${r.sub?"–":money(p.profit)}</td><td class="n">${r.sub?"–":marginBadge(p.margin)}</td></tr>`;}).join("")}</table></div></div>`).join("")
+ :`<div class="card"><div class="empty">No recipes yet. Add your best seller first: list the ingredients, how many it makes and how long it takes you.<br><br><button class="btn mint" data-act="new-recipe">Add a recipe</button></div></div>`);
+};
+function newRecipe(){const r={id:uid(),name:"New recipe",cat:"Cookies",yield:12,yieldUnit:"each",laborMin:30,items:[],pack:[],price:null,netG:null,netCount:"",notes:"",sub:false};S.recipes.push(r);save();UI.view="recipes";UI.editing={t:"recipe",id:r.id,fresh:true};render();window.scrollTo(0,0);setTimeout(()=>{const i=$("[data-r=name]");i&&i.select();},50);}
+function ingSelect(l,listKey,i){
+ const pack=listKey==="pack";const ings=S.ingredients.filter(x=>pack?x.pack:!x.pack).sort((a,b)=>a.name.localeCompare(b.name));
+ const subs=pack?[]:S.recipes.filter(r=>r.id!==UI.editing.id);
+ const val=l.rec?"r:"+l.rec:"i:"+l.ing;
+ return`<select data-rl="${listKey}" data-i="${i}" data-k="src">${ings.map(x=>`<option value="i:${x.id}" ${val==="i:"+x.id?"selected":""}>${esc(x.name)}</option>`).join("")}${subs.length?`<optgroup label="Other recipes (frosting, filling…)">${subs.map(r=>`<option value="r:${r.id}" ${val==="r:"+r.id?"selected":""}>${esc(r.name)}</option>`).join("")}</optgroup>`:""}<option value="__new">+ New pantry item…</option></select>`;
+}
+function recipeEditor(r){
+ const c=recipeCost(r);const p=profitOf(r);const scale=UI.scale||1;const s=st();
+ const line=(l,i,key)=>{const lc=lineCost(l);const unitSel=l.rec?`<select data-rl="${key}" data-i="${i}" data-k="unit"><option value="batch" ${l.unit==="batch"?"selected":""}>batch</option><option value="yield" ${l.unit==="yield"?"selected":""}>${esc((recById(l.rec)||{}).yieldUnit||"each")}</option>${["g","oz","lb","kg"].map(u=>`<option value="${u}" ${l.unit===u?"selected":""}>${u}</option>`).join("")}</select>`:`<select data-rl="${key}" data-i="${i}" data-k="unit">${unitOpts(l.unit)}</select>`;
+  return`<tr><td>${ingSelect(l,key,i)}${lc.err?`<div class="small err">${esc(lc.err)}</div>`:""}</td><td class="n"><input type="number" min="0" step="any" class="cell" data-rl="${key}" data-i="${i}" data-k="qty" value="${l.qty}"></td><td>${unitSel}</td>${scale!==1?`<td class="n scaled">${fmtQ(l.qty*scale)}</td>`:""}<td class="n">${money(lc.cost)}</td><td><a class="x" data-act="del-rline" data-l="${key}" data-i="${i}">${ic("x")}</a></td></tr>`;};
+ const ladder=[2.5,3,3.5,4].map(m=>{let pr=roundPrice(c.per*m/(1-(s.feePct||0)/100));const pf=pr*(1-(s.feePct||0)/100)-c.per;return`<tr class="click" data-act="use-price" data-p="${pr}"><td>${m}× cost</td><td class="n">${money(pr)}</td><td class="n">${money(pf)}</td><td class="n">${marginBadge(pr?pf/pr:0)}</td></tr>`;}).join("");
+ return topbar(esc(r.name),`<button class="btn ghost" data-act="back">← All recipes</button>`)+
+ `<div class="grid2 wide-l"><div><div class="card" id="recMain"><div class="form g3">
+  <label class="span2">Recipe name<input type="text" data-r="name" value="${esc(r.name)}"></label>
+  <label>Category<input type="text" data-r="cat" value="${esc(r.cat||"")}" list="cats"><datalist id="cats">${[...new Set(["Cookies","Cupcakes","Cakes","Bread","Sweet bread","Pies","Bars & brownies","Fillings & frostings",...S.recipes.map(x=>x.cat)])].filter(Boolean).map(x=>`<option value="${esc(x)}">`).join("")}</datalist></label>
+  <label>One batch makes<input type="number" min="0.01" step="any" data-r="yield" value="${r.yield}"></label>
+  <label>Unit<input type="text" data-r="yieldUnit" value="${esc(r.yieldUnit||"")}" placeholder="each, loaves, boxes of 6…"></label>
+  <label>Your hands-on time (minutes per batch)<input type="number" min="0" step="1" data-r="laborMin" value="${r.laborMin||0}"></label>
+ </div><label class="chk" style="margin-top:10px"><input type="checkbox" data-r="sub" ${r.sub?"checked":""}> This is a frosting, filling or dough I use inside other recipes (not sold on its own)</label></div>
+ <div class="card" id="recIngr"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Ingredients</h2><label class="inl small">Batch scaler ×<input type="number" min="0.1" step="0.25" value="${scale}" data-scale style="width:70px"></label></div>
+  <table class="lines"><tr><th>Ingredient</th><th class="n">Amount</th><th>Unit</th>${scale!==1?`<th class="n">× ${scale}</th>`:""}<th class="n">Cost</th><th></th></tr>${(r.items||[]).map((l,i)=>line(l,i,"items")).join("")}</table>
+  <button class="btn sm ghost" data-act="add-rline" data-l="items">${ic("plus")} Add ingredient</button>
+  <h3 class="sub">Packaging per batch <span class="small muted">boxes, bags, liners, labels</span></h3>
+  <table class="lines">${(r.pack||[]).map((l,i)=>line(l,i,"pack")).join("")}</table>
+  <button class="btn sm ghost" data-act="add-rline" data-l="pack">${ic("plus")} Add packaging</button>
+ </div>
+ ${!r.sub?`<div class="card" id="recLabel"><h2>Label details</h2><div class="form g3"><label>Name on label<input type="text" data-r="labelName" value="${esc(r.labelName||"")}" placeholder="${esc(r.name)}"></label><label>Net weight per package (g)<input type="number" min="0" step="any" data-r="netG" value="${r.netG||""}" placeholder="${c.grams?"about "+Math.round(estNetG(r)):"weigh one"}"></label><label>Count text (optional)<input type="text" data-r="netCount" value="${esc(r.netCount||"")}" placeholder="e.g. 6 cookies"></label></div><p class="small muted" style="margin:8px 0 0">Weigh one finished, packaged item without the box. Baking loses moisture, so the estimate is only a starting point.</p><div class="row" style="margin-top:10px"><button class="btn sm" data-act="go" data-v="labels" data-rec="${r.id}">Preview label</button></div></div>`:""}
+ <div class="card"><h2>Notes</h2><textarea rows="3" data-r="notes" placeholder="Method, oven temp, what changed last time…">${esc(r.notes||"")}</textarea></div>
+ <div class="row"><button class="btn ghost sm" data-act="dup-recipe">Duplicate recipe</button><button class="btn danger sm" data-act="del-recipe">Delete recipe</button></div>
+ </div>
+ <div><div class="card sticky" id="recCost"><h2>True cost<small>per batch of ${r.yield}</small></h2>
+  <table class="tot"><tr><td>Ingredients</td><td class="n">${money(c.ingr)}</td></tr><tr><td>Packaging</td><td class="n">${money(c.pack)}</td></tr><tr><td>Your time (${r.laborMin||0} min at ${money(s.hourly)}/hr)</td><td class="n">${money(c.labor)}</td></tr><tr><td>Overhead (${s.overheadPct}%: power, gas, wear)</td><td class="n">${money(c.over)}</td></tr><tr class="big"><td>Batch cost</td><td class="n">${money(c.batch)}</td></tr><tr class="big"><td>Cost per ${esc((r.yieldUnit||"each").replace(/s$/,""))||"item"}</td><td class="n">${money(c.per)}</td></tr></table>
+  ${c.errs.length?`<div class="banner warn" style="margin:10px 0"><div class="grow small">${c.errs.map(esc).join("<br>")}</div></div>`:""}
+  ${!r.sub?`<h3 class="sub">Price</h3><div class="pricebig"><div><span>Suggested</span><b>${money(roundPrice(suggestPrice(c.per,r)))}</b><small>${s.priceMode==="margin"?s.margin+"% margin":s.mult+"× cost"}${s.feePct?" + "+s.feePct+"% fees":""}</small></div><div><span>Your price</span><input type="number" step="0.01" data-r="price" value="${r.price!=null?r.price:""}" placeholder="${roundPrice(suggestPrice(c.per,r))}"></div></div>
+  <div class="profitbox"><div><span>Profit each</span><b class="${p.profit<0?"neg":"pos"}">${money(p.profit)}</b></div><div><span>Per batch</span><b>${money(p.profit*(r.yield||1))}</b></div><div><span>You earn / hour</span><b>${p.perHour!=null?money(p.perHour):"–"}</b></div></div>
+  <p class="small muted" style="margin:6px 0 4px">"You earn per hour" is your wage plus the profit, for the time you entered.</p>
+  <h3 class="sub">Price ladder <span class="small muted">tap to use</span></h3><table>${ladder}</table>`:`<p class="small muted">Used inside other recipes. Its cost flows into them automatically.</p>`}
+ </div></div></div>`;
+}
+
+/* ---------- Pantry ---------- */
+V.pantry=()=>{
+ const q=UI.q.toLowerCase();const list=S.ingredients.filter(i=>!q||i.name.toLowerCase().includes(q)).sort((a,b)=>(a.pack-b.pack)||(a.cat||"").localeCompare(b.cat||"")||a.name.localeCompare(b.name));
+ const used=id=>S.recipes.filter(r=>[...(r.items||[]),...(r.pack||[])].some(l=>l.ing===id)).length;
+ const missing=LIB.filter(l=>!S.ingredients.some(i=>i.name.toLowerCase()===l[0].toLowerCase())).length;
+ return topbar("Pantry",`${missing?`<button class="btn ghost" data-act="add-lib">Add from library (${missing})</button>`:""}<button class="btn ghost" data-act="import-pantry">Import CSV</button><button class="btn mint" data-act="new-ing">${ic("plus")} Pantry item</button>`)+
+ `<div class="banner info" id="pantryTip"><div class="grow">Enter what you pay for each package. Every recipe that uses it updates instantly. Prices shown are typical US grocery prices: change them to yours.</div></div>
+ <div class="card" id="pantryCard"><div class="row" style="justify-content:flex-end;margin-bottom:10px"><input type="text" placeholder="Search pantry" value="${esc(UI.q)}" data-search style="max-width:220px"></div><div class="tablewrap"><table><tr><th>Item</th><th class="n">Package</th><th class="n">Price</th><th class="n">Cost per</th><th>Allergens</th><th class="n">Used in</th></tr>
+ ${list.map(i=>{const u=unitCost(i);const per=i.pack?(u!=null?money(conv(1,"each",i.buyUnit,i)!=null?u*conv(1,"each",i.buyUnit,i):u)+" each":"–"):(()=>{const g=conv(1,"oz",i.buyUnit,i);const c=conv(1,"cup",i.buyUnit,i);return u==null?"–":[g!=null?money(u*g)+"/oz":"",c!=null&&i.gPerCup?money(u*c)+"/cup":""].filter(Boolean).join("<br>")||money(u)+"/"+UNITS[i.buyUnit].n;})();
+  return`<tr class="click" data-act="edit-ing" data-id="${i.id}"><td><b>${esc(i.name)}</b><div class="small muted">${esc(i.cat||"")}${!i.pack&&!i.label?" · no label wording":""}</div></td><td class="n">${fmtQ(i.buyQty)} ${UNITS[i.buyUnit].n}</td><td class="n">${money(i.buyPrice)}</td><td class="n small">${per}</td><td>${(i.alg||[]).map(a=>badge(ALG[a],"warn")).join(" ")}</td><td class="n">${used(i.id)||"–"}</td></tr>`;}).join("")}</table></div></div>`;
+};
+function ingForm(i){
+ return`<h2>${i.name?esc(i.name):"New pantry item"}</h2><div class="form g2">
+ <label class="span2">Name<input type="text" data-g="name" value="${esc(i.name)}"></label>
+ <label>Category<input type="text" data-g="cat" value="${esc(i.cat||"")}" list="icats"><datalist id="icats">${[...new Set(["Baking","Sugar","Dairy","Fats","Leavening","Flavor","Add-ins","Decor","Packaging",...S.ingredients.map(x=>x.cat)])].map(x=>`<option value="${esc(x)}">`).join("")}</datalist></label>
+ <label class="chk" style="align-self:end"><input type="checkbox" data-g="pack" ${i.pack?"checked":""}> Packaging (not on the label)</label>
+ <label>Package size<div class="row nowrap"><input type="number" step="any" min="0" data-g="buyQty" value="${i.buyQty}"><select data-g="buyUnit">${unitOpts(i.buyUnit)}</select></div></label>
+ <label>Price you pay<input type="number" step="0.01" min="0" data-g="buyPrice" value="${i.buyPrice}"></label>
+ <label>Weight of 1 cup (g)<input type="number" step="any" min="0" data-g="gPerCup" value="${i.gPerCup||""}" placeholder="lets cups ↔ weight convert"></label>
+ <label>Weight of 1 piece (g)<input type="number" step="any" min="0" data-g="gEach" value="${i.gEach||""}" placeholder="for eggs, bars…"></label>
+ </div>
+ <div class="ingx ${i.pack?"hide":""}"><div class="lbl">Major allergens in this ingredient</div><div class="algs">${ALLERGENS.map(([k,n])=>`<label class="chk"><input type="checkbox" data-alg="${k}" ${(i.alg||[]).includes(k)?"checked":""}> ${n}</label>`).join("")}</div>
+ <label class="fl">Which tree nut, fish or shellfish? <span class="muted small">(the law asks for the type, e.g. Almonds)</span><input type="text" data-g="algNote" value="${esc(i.algNote||"")}"></label>
+ <label class="fl">Label wording <span class="muted small">copy from the package, including sub-ingredients in brackets</span><textarea rows="3" data-g="label">${esc(i.label||"")}</textarea></label></div>
+ <div class="row" style="justify-content:space-between;margin-top:14px">${S.ingredients.includes(i)?`<button class="btn danger sm" data-del-ing>Delete</button>`:"<span></span>"}<div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn mint" data-save>Save</button></div></div>`;
+}
+function editIng(id,onSaved){
+ const orig=id?ingById(id):null;const i=orig?JSON.parse(JSON.stringify(orig)):{id:uid(),name:"",cat:"Baking",label:"",alg:[],algNote:"",gPerCup:null,gEach:null,buyQty:1,buyUnit:"lb",buyPrice:0,pack:false};
+ modal(ingForm(orig||i),m=>{
+  const rd=()=>{$$("[data-g]",m).forEach(e=>{const k=e.dataset.g;i[k]=e.type==="checkbox"?e.checked:e.type==="number"?num(e.value):e.value;});i.alg=$$("[data-alg]",m).filter(e=>e.checked).map(e=>e.dataset.alg);};
+  m.querySelector("[data-g=pack]").onchange=e=>m.querySelector(".ingx").classList.toggle("hide",e.target.checked);
+  m.querySelector("[data-close]").onclick=closeModal;
+  m.querySelector("[data-save]").onclick=()=>{rd();if(!i.name.trim()){toast("Give it a name");return;}if(!(i.buyQty>0)){toast("Package size must be more than 0");return;}i.edited=true;
+   if(orig)Object.assign(orig,i);else S.ingredients.push(i);save();closeModal();render();toast("Saved. Recipes updated.");onSaved&&onSaved(i);};
+  const d=m.querySelector("[data-del-ing]");if(d)d.onclick=()=>{const n=S.recipes.filter(r=>[...(r.items||[]),...(r.pack||[])].some(l=>l.ing===orig.id));if(n.length){alertBox("Still in use","Remove it from these recipes first: "+n.map(r=>esc(r.name)).join(", "));return;}confirmBox("Delete "+esc(orig.name)+"?","This can't be undone.","Delete",()=>{S.ingredients=S.ingredients.filter(x=>x!==orig);save();render();},true);};
+ });
+}
+
+/* ---------- Labels ---------- */
+V.labels=()=>{
+ const recs=S.recipes.filter(r=>!r.sub);if(!recs.length)return topbar("Labels")+`<div class="card"><div class="empty">Add a recipe first. Labels are built from its ingredients.</div></div>`;
+ const r=recById(UI.labelRec)||recs[0];UI.labelRec=r.id;const s=st();const L=labelData(r);const sh=SHEETS[s.labelSheet]||SHEETS["2x2"];
+ const missing=[];if(!s.bizName)missing.push("business name");if(!s.city||!s.zip)missing.push("city and ZIP");if(!s.statement)missing.push("your state's statement");if(!r.netG)missing.push("net weight");
+ return topbar("Labels",`<button class="btn" data-act="print-test">Print test page</button><button class="btn mint" data-act="print-labels">Print labels</button>`)+
+ `<div class="grid2 wide-r"><div class="card" id="labelOpts"><div class="form g2">
+  <label class="span2">Recipe<select data-lab="rec">${recs.map(x=>`<option value="${x.id}" ${x.id===r.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+  <label class="span2">Label sheet<select data-lab="sheet">${Object.entries(SHEETS).map(([k,v])=>`<option value="${k}" ${s.labelSheet===k?"selected":""}>${v.n}</option>`).join("")}</select></label>
+  <label>How many labels<input type="number" min="1" max="500" data-lab="qty" value="${UI.labelQty}"></label>
+  <label>Start at label #<input type="number" min="1" max="${sh.cols*sh.rows}" data-lab="start" value="${UI.labelStart}" ${sh.single?"disabled":""}></label>
+  <label>"Baked on" date<input type="date" data-lab="baked" value="${UI.labelBaked||""}"></label>
+  <label class="chk" style="align-self:end"><input type="checkbox" data-lab="price" ${s.showPrice?"checked":""}> Show price (${money(priceOf(r))})</label>
+ </div>
+ ${missing.length?`<div class="banner warn" style="margin-top:12px"><div class="grow">Missing: ${missing.join(", ")}. ${!r.netG?`<a data-act="open-recipe" data-id="${r.id}">Add the weight</a> · `:""}<a data-act="go" data-v="settings">Bakery details</a></div></div>`:""}
+ ${L.warn.length?`<div class="banner info" style="margin-top:10px"><div class="grow small">${L.warn.map(esc).join("<br>")}</div></div>`:""}
+ <h3 class="sub">Ingredients by weight <span class="muted small">heaviest first, as the law asks</span></h3><table class="small">${L.list.map(x=>`<tr><td>${esc(x.ing.name)}</td><td class="n">${Math.round(x.g)} g</td></tr>`).join("")}</table>
+ <h3 class="sub">Printing tips</h3><p class="small muted" style="margin:0">Print at 100% scale ("Actual size"), not "Fit to page". Print a test page on plain paper and hold it against a label sheet. If it's off, nudge it below.</p>
+ <div class="form g2" style="margin-top:8px"><label>Nudge right (inches)<input type="number" step="0.02" data-lab="nx" value="${s.labelNudgeX||0}"></label><label>Nudge down (inches)<input type="number" step="0.02" data-lab="ny" value="${s.labelNudgeY||0}"></label></div>
+ </div>
+ <div class="card" id="labelPreview"><h2>Preview<small>${sh.w}" × ${sh.h}" actual size on screen may vary</small></h2><div class="lprev"><div class="zoomw"><div class="lab ${sh.round?"round":""}" style="width:${sh.w}in;height:${sh.h}in">${labelHTML(r)}</div></div></div><div id="fitWarn"></div>
+ <p class="small muted">Check the wording against your state's rules before you sell. Toolsian provides the template; you're responsible for what your label says.</p></div></div>`;
+};
+after.labels=()=>{const el=$(".lprev .lab");if(!el)return;const f=fitLabel(el);const w=$("#fitWarn");if(w)w.innerHTML=f<6.5?`<div class="banner warn" style="margin:10px 0 0"><div class="grow">The text is very small on this label size. Many states ask for at least 1/16 inch letters. Try a bigger label, like 2" × 4" or 3⅓" × 4".</div></div>`:"";};
+function labelHTML(r){const s=st();const L=labelData(r);
+ return`<div class="lin"><div class="ln">${esc(L.name)}</div>${s.statement?`<div class="ls">${esc(s.statement)}</div>`:""}<div class="li"><b>Ingredients:</b> ${esc(L.ingText)}</div>${L.contains.length?`<div class="la"><b>Contains:</b> ${esc(L.contains.join(", "))}</div>`:""}<div class="lw">${esc(netText(r.netG,r.netCount))}${s.showPrice?` <span class="lp">${money(priceOf(r))}</span>`:""}</div><div class="lb">${esc([s.bizName,[s.city,s.state&&s.state!=="XX"?s.state:"",s.zip].filter(Boolean).join(s.city?", ":" ").replace(/, (\d)/," $1")].filter(Boolean).join(" · "))}${s.permit?`<br>${esc((s.permitLabel||"Permit #")+" "+s.permit)}${s.agency?" · "+esc(s.agency):""}`:""}${UI.labelBaked?`<br>Baked on ${fmtD(UI.labelBaked)}`:""}</div></div>`;}
+function fitLabel(el){const inner=el.querySelector(".lin");if(!inner)return 12;const cs=getComputedStyle(el);const H=el.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),W=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ const over=()=>inner.scrollHeight>H+0.5||inner.scrollWidth>W+0.5;let lo=4,hi=16,f=hi;
+ for(let k=0;k<14;k++){f=(lo+hi)/2;inner.style.fontSize=f+"px";if(over())hi=f;else lo=f;}
+ f=lo;inner.style.fontSize=f+"px";el.dataset.fs=f.toFixed(1);el.classList.toggle("tiny",f<6.5);return f;}
+function sheetPages(r,qty,start,test){const s=st();const sh=SHEETS[s.labelSheet]||SHEETS["2x2"];const per=sh.cols*sh.rows;start=sh.single?1:Math.max(1,Math.min(per,start||1));
+ const pages=[];let slot=start-1,left=qty,page=[];while(left>0||test){if(slot>=per){pages.push(page);page=[];slot=0;}page.push(slot);slot++;left--;if(test&&slot>=per){pages.push(page);break;}}if(!test&&page.length)pages.push(page);
+ return pages.map(p=>`<div class="sheet" style="transform:translate(${+s.labelNudgeX||0}in,${+s.labelNudgeY||0}in)">${p.map(i=>{const c=i%sh.cols,rr=Math.floor(i/sh.cols);return`<div class="lab ${sh.round?"round":""} ${test?"test":""}" style="left:${sh.left+c*(sh.w+sh.gx)}in;top:${sh.top+rr*(sh.h+sh.gy)}in;width:${sh.w}in;height:${sh.h}in">${test?`<div class="lin"><div class="ln">Label ${i+1}</div><div class="li">Test page: hold against your label sheet to check alignment.</div></div>`:labelHTML(r)}</div>`;}).join("")}</div>`).join("");}
+
+/* ---------- Customers ---------- */
+V.customers=()=>{
+ const q=UI.q.toLowerCase();const stats=c=>{const os=S.orders.filter(o=>o.cust===c.id&&o.status!=="cancelled");return{n:os.length,spent:os.filter(o=>o.status==="done").reduce((a,o)=>a+orderTotals(o).total,0),last:os.map(o=>o.date).sort().pop()};};
+ const list=S.customers.filter(c=>!q||(c.name+" "+(c.phone||"")+" "+(c.email||"")).toLowerCase().includes(q)).map(c=>({c,s:stats(c)})).sort((a,b)=>b.s.spent-a.s.spent);
+ return topbar("Customers",`<button class="btn mint" data-act="new-cust">${ic("plus")} Customer</button>`)+
+ `<div class="card" id="custCard"><div class="row" style="justify-content:flex-end;margin-bottom:10px"><input type="text" placeholder="Search customers" value="${esc(UI.q)}" data-search style="max-width:220px"></div>${list.length?`<div class="tablewrap"><table><tr><th>Name</th><th>Contact</th><th class="n">Orders</th><th class="n">Spent</th><th>Last order</th><th></th></tr>${list.map(({c,s})=>`<tr class="click" data-act="edit-cust" data-id="${c.id}"><td><b>${esc(c.name)}</b>${c.notes?`<div class="small muted">${esc(c.notes)}</div>`:""}</td><td class="small">${esc([c.phone,c.email].filter(Boolean).join(" · "))}</td><td class="n">${s.n}</td><td class="n">${money(s.spent)}</td><td>${s.last?fmtD(s.last):"–"}</td><td><button class="btn sm ghost" data-act="new-order" data-cust="${c.id}">New order</button></td></tr>`).join("")}</table></div>`:`<div class="empty">No customers yet. They're added when you create an order, or here.</div>`}</div>`;
+};
+function editCust(id,onSaved){const orig=id?S.customers.find(c=>c.id===id):null;const c=orig?{...orig}:{id:uid(),name:"",phone:"",email:"",notes:""};
+ modal(`<h2>${orig?"Edit customer":"New customer"}</h2><div class="form g2"><label class="span2">Name<input type="text" data-c="name" value="${esc(c.name)}"></label><label>Phone<input type="text" data-c="phone" value="${esc(c.phone||"")}"></label><label>Email<input type="text" data-c="email" value="${esc(c.email||"")}"></label><label class="span2">Notes <span class="muted small">allergies, favorite flavors, birthdays</span><textarea rows="3" data-c="notes">${esc(c.notes||"")}</textarea></label></div><div class="row" style="justify-content:space-between;margin-top:14px">${orig?`<button class="btn danger sm" data-del>Delete</button>`:"<span></span>"}<div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn mint" data-save>Save</button></div></div>`,m=>{
+  m.querySelector("[data-close]").onclick=()=>{closeModal();onSaved&&onSaved(null);};
+  m.querySelector("[data-save]").onclick=()=>{$$("[data-c]",m).forEach(e=>c[e.dataset.c]=e.value.trim());if(!c.name){toast("Add a name");return;}if(orig)Object.assign(orig,c);else S.customers.push(c);save();closeModal();if(onSaved)onSaved(c);else render();};
+  const d=m.querySelector("[data-del]");if(d)d.onclick=()=>{const n=S.orders.filter(o=>o.cust===orig.id).length;confirmBox("Delete "+esc(orig.name)+"?",n?`Their ${n} order${n>1?"s":""} will stay, without a customer name.`:"This can't be undone.","Delete",()=>{S.customers=S.customers.filter(x=>x!==orig);save();render();},true);};});}
+
+/* ---------- Money ---------- */
+V.money=()=>{
+ const T=today();const rg=UI.moneyRange;const y=T.slice(0,4),m=T.slice(0,7);const lm=ymd(new Date(pd(T).getFullYear(),pd(T).getMonth()-1,1)).slice(0,7);
+ const inR=d=>rg==="month"?d.slice(0,7)===m:rg==="last"?d.slice(0,7)===lm:rg==="year"?d.slice(0,4)===y:true;
+ const os=S.orders.filter(o=>["confirmed","ready","done"].includes(o.status)&&inR(o.date));
+ let rev=0,cost=0,fee=0,lab=0;const by={};
+ os.forEach(o=>{const t=orderTotals(o);rev+=t.sub;cost+=t.cost;fee+=t.fee;(o.items||[]).forEach(l=>{const r=recById(l.rec);if(!r)return;const c=recipeCost(r);lab+=(c.labor/(r.yield||1))*(+l.qty||0);const b=by[r.id]=by[r.id]||{r,q:0,rev:0,prof:0};b.q+=+l.qty||0;b.rev+=(+l.qty||0)*(+l.price||0);b.prof+=(+l.qty||0)*((+l.price||0)-c.per);});});
+ const ex=S.expenses.filter(e=>inR(e.d));const exT=ex.reduce((a,e)=>a+(+e.amt||0),0);
+ const prof=rev-cost-fee-exT;const takeHome=prof+lab;
+ const months=[];for(let i=5;i>=0;i--){const d=new Date(pd(T).getFullYear(),pd(T).getMonth()-i,1);const k=ymd(d).slice(0,7);let a=0,b=0;S.orders.filter(o=>["confirmed","ready","done"].includes(o.status)&&o.date.slice(0,7)===k).forEach(o=>{const t=orderTotals(o);a+=t.sub;b+=t.profit;});b-=S.expenses.filter(e=>e.d.slice(0,7)===k).reduce((s,e)=>s+(+e.amt||0),0);months.push({l:MON[d.getMonth()],a,b});}
+ return topbar("Money",`<div class="chips">${[["month","This month"],["last","Last month"],["year","This year"],["all","All time"]].map(([k,l])=>`<a class="chip ${rg===k?"on":""}" data-act="money-range" data-v="${k}">${l}</a>`).join("")}</div>`)+
+ `<div class="kpis" id="moneyKpis"><div class="kpi"><div class="l">Sales</div><div class="v">${money(rev,0)}</div><div class="s">${os.length} orders, before tax</div></div><div class="kpi"><div class="l">Ingredients, packaging & overhead</div><div class="v">${money(cost-lab,0)}</div><div class="s">plus ${money(fee,0)} fees</div></div><div class="kpi"><div class="l">Profit after paying yourself</div><div class="v ${prof<0?"neg":""}">${money(prof,0)}</div><div class="s">after ${money(exT,0)} expenses</div></div><div class="kpi hero"><div class="l">Your take-home</div><div class="v">${money(takeHome,0)}</div><div class="s">your wage ${money(lab,0)} + profit</div></div></div>
+ <div class="grid2"><div class="card"><h2>Last 6 months</h2>${barChart(months)}</div>
+ <div class="card"><h2>Best sellers</h2>${Object.values(by).length?`<table><tr><th>Recipe</th><th class="n">Sold</th><th class="n">Sales</th><th class="n">Profit</th></tr>${Object.values(by).sort((a,b)=>b.rev-a.rev).map(b=>`<tr><td>${esc(b.r.name)}</td><td class="n">${b.q}</td><td class="n">${money(b.rev)}</td><td class="n">${money(b.prof)}</td></tr>`).join("")}</table>`:`<div class="empty">No sales in this range.</div>`}</div></div>
+ <div class="card" id="expCard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Other expenses<small>equipment, market fees, permits, classes</small></h2><button class="btn sm" data-act="add-exp">${ic("plus")} Expense</button></div>
+ ${ex.length?`<table style="margin-top:10px"><tr><th>Date</th><th>What</th><th>Category</th><th class="n">Amount</th><th></th></tr>${ex.sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<tr><td>${fmtD(e.d)}</td><td>${esc(e.t)}</td><td>${esc(e.cat||"")}</td><td class="n">${money(+e.amt)}</td><td><a class="x" data-act="del-exp" data-id="${e.id}">${ic("x")}</a></td></tr>`).join("")}</table>`:`<div class="empty">No expenses in this range.</div>`}
+ <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-act="export-orders">Export orders CSV</button><button class="btn ghost sm" data-act="export-exp">Export expenses CSV</button></div></div>`;
+};
+
+/* ---------- Settings ---------- */
+V.settings=()=>{const s=st();
+ return topbar("Settings")+`<div class="grid2"><div class="card" id="bizCard"><h2>Your bakery<small>printed on labels, quotes and invoices</small></h2><div class="form g2">
+ <label class="span2">Business name<input type="text" data-s="bizName" value="${esc(s.bizName)}"></label>
+ <label>Your name<input type="text" data-s="ownerName" value="${esc(s.ownerName)}"></label><label>Phone<input type="text" data-s="phone" value="${esc(s.phone)}"></label>
+ <label>City<input type="text" data-s="city" value="${esc(s.city)}"></label><label>ZIP code<input type="text" data-s="zip" value="${esc(s.zip)}"></label>
+ <label class="span2">Email<input type="text" data-s="email" value="${esc(s.email)}"></label></div></div>
+ <div class="card" id="stateCard"><h2>Label rules<small>your state's required statement</small></h2><div class="form g2">
+ <label class="span2">State<select data-s="state"><option value="">Choose your state…</option>${STATES.map(([k,n])=>`<option value="${k}" ${s.state===k?"selected":""}>${n}</option>`).join("")}</select></label>
+ <label class="span2">Statement on every label<textarea rows="3" data-s="statement">${esc(s.statement)}</textarea></label>
+ <label>Permit / registration #<input type="text" data-s="permit" value="${esc(s.permit)}" placeholder="if your state requires one"></label><label>Issued by<input type="text" data-s="agency" value="${esc(s.agency)}" placeholder="e.g. county health dept"></label></div>
+ <p class="small muted" style="margin:8px 0 0">${s.state&&s.state!=="XX"?"We fill in the wording we found for your state (checked December 2026). ":""}Rules change and some states need extra items, like a permit number, a font size or your full address. Check your state's cottage food page before you print. Not your state? Choose "Other" and type the wording.</p></div>
+ <div class="card" id="priceCard"><h2>Pricing<small>used for every recipe</small></h2><div class="form g2">
+ <label>Pay yourself per hour<input type="number" step="0.5" min="0" data-s="hourly" value="${s.hourly}"></label>
+ <label>Overhead % <span class="muted small">power, gas, wear</span><input type="number" step="1" min="0" data-s="overheadPct" value="${s.overheadPct}"></label>
+ <label>Price method<select data-s="priceMode"><option value="mult" ${s.priceMode==="mult"?"selected":""}>Multiply cost (e.g. 3×)</option><option value="margin" ${s.priceMode==="margin"?"selected":""}>Target profit margin %</option></select></label>
+ ${s.priceMode==="margin"?`<label>Target margin %<input type="number" step="1" min="0" max="95" data-s="margin" value="${s.margin}"></label>`:`<label>Multiplier<input type="number" step="0.1" min="1" data-s="mult" value="${s.mult}"></label>`}
+ <label>Selling / payment fees %<input type="number" step="0.1" min="0" data-s="feePct" value="${s.feePct}"></label>
+ <label>Currency symbol<input type="text" data-s="currency" value="${esc(s.currency)}" maxlength="4"></label></div>
+ <p class="small muted" style="margin:8px 0 0">Your wage is part of the cost, so the price pays you first, then leaves a profit for the business.</p></div>
+ <div class="card"><h2>Orders & invoices</h2><div class="form g2"><label>Deposit % to book<input type="number" step="5" min="0" max="100" data-s="depositPct" value="${s.depositPct}"></label><label>Default sales tax %<input type="number" step="0.01" min="0" data-s="taxPct" value="${s.taxPct}"></label>
+ <label class="span2">How customers pay you<input type="text" data-s="payInfo" value="${esc(s.payInfo)}" placeholder="Venmo @…, Zelle, cash on pickup"></label><label class="span2">Note at the bottom of invoices<input type="text" data-s="invoiceNote" value="${esc(s.invoiceNote)}"></label></div></div>
+ <div class="card"><h2>Look</h2><div class="lks">${Object.entries(THEMES).map(([k,t])=>`<div class="lk ${LOOK.theme===k?"on":""}" data-act="theme" data-v="${k}"><div class="lkp" style="background:${t.dark}"><i style="background:${t.acc}"></i><i style="background:${t.acc};width:40%"></i><b style="background:${t.l}"><u style="background:${t.acc}"></u></b></div><span>${t.n}</span></div>`).join("")}</div></div>
+ <div class="card" id="backupCard"><h2>Backup<small>${s.lastBackup?"last saved "+fmtD(s.lastBackup):"never saved"}</small></h2><p class="muted small" style="margin-top:0">Everything lives in this browser on this computer. Save a backup file every week or two, and before you clear your browser.</p><div class="row"><button class="btn mint" data-act="backup">Save backup file</button><button class="btn" data-act="restore">Restore from backup</button><button class="btn danger" data-act="reset">Erase everything</button></div></div></div>`;};
+
+/* ---------- Help ---------- */
+V.help=()=>topbar("Help")+`<div class="grid2"><div class="card"><h2>Getting started</h2><ol class="steps"><li><b>Settings:</b> add your bakery name, city, ZIP and state. The label statement fills in for you.</li><li><b>Pantry:</b> change the prices to what you pay. Add anything missing.</li><li><b>Recipes:</b> add ingredients, how many it makes and your hands-on time. The app shows the true cost and a fair price.</li><li><b>Orders:</b> log each order with the pickup date and the deposit. Print a quote or invoice.</li><li><b>Bake & shop:</b> see what to bake this week and your shopping list.</li><li><b>Labels:</b> pick a recipe and a label sheet, print a test page, then print.</li></ol></div>
+<div class="card"><h2>Questions</h2>
+<div class="faq"><b>Why is my cost higher than the ingredients?</b><p>Real cost includes packaging, your time and overhead. If you leave your time out, you're working for free.</p></div>
+<div class="faq"><b>A recipe says it can't convert units.</b><p>Cups can only turn into weight if the app knows what one cup weighs. Open the pantry item and add "Weight of 1 cup". For eggs or bars, add "Weight of 1 piece".</p></div>
+<div class="faq"><b>How do frostings and fillings work?</b><p>Make the frosting its own recipe and tick "used inside other recipes". Then add it to a cake by batch, by weight or by the number it makes. Its cost and ingredients flow into the cake, and into the label.</p></div>
+<div class="faq"><b>Is my label legal?</b><p>The app builds the parts most states ask for: product name, ingredients by weight, the 9 major allergens, net weight, your name and address, and your state's statement. You're responsible for checking your state's current rules. Toolsian is not legal advice.</p></div>
+<div class="faq"><b>Where is my data?</b><p>Only in this browser on this computer. No account, nothing sent anywhere. Use Settings → Save backup file to keep a copy or move to another computer.</p></div>
+<div class="faq"><b>Can I use it on my phone?</b><p>Yes. Open the phone link from your Start Here guide, enter your access code and add it to your Home Screen. The phone and the computer keep separate copies. To move your bakery from one to the other, save a backup file on one and restore it on the other.</p></div></div></div>`;
+
+/* ---------- actions ---------- */
+function curOrder(){return UI.editing&&UI.editing.t==="order"?ordById(UI.editing.id):null;}
+function curRecipe(){return UI.editing&&UI.editing.t==="recipe"?recById(UI.editing.id):null;}
+function rerender(){const y=scrollY;render();window.scrollTo(0,y);}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-act]");if(!a)return;const k=a.dataset.act,id=a.dataset.id;
+ if(a.tagName==="A"||a.tagName==="TR"||a.tagName==="DIV")e.preventDefault();
+ const fn=ACT[k];if(fn)fn(a,id,e);
+});
+const ACT={
+ "go":a=>{if(a.dataset.rec)UI.labelRec=a.dataset.rec;go(a.dataset.v);},
+ "back":()=>{const o=curOrder();if(o&&UI.editing.fresh&&!(o.items||[]).length&&!(o.extras||[]).length&&!o.cust){S.orders=S.orders.filter(x=>x!==o);save();}UI.editing=null;render();window.scrollTo(0,0);},
+ "new-order":a=>newOrder(a.dataset.cust),
+ "open-order":(a,id)=>{UI.view="orders";UI.editing={t:"order",id};render();window.scrollTo(0,0);},
+ "ord-filter":a=>{UI.ordFilter=a.dataset.v;render();},
+ "add-line":a=>{const o=curOrder();const L=a.dataset.l;if(L==="items"){const r=S.recipes.filter(x=>!x.sub)[0];o.items.push({rec:r.id,qty:1,price:priceOf(r)});}else o.extras.push({t:"",amt:0,cost:0});save();rerender();},
+ "del-line":a=>{const o=curOrder();o[a.dataset.l].splice(+a.dataset.i,1);save();rerender();},
+ "add-pay":a=>{const o=curOrder();const t=orderTotals(o);let amt=0;if(a.dataset.full)amt=r2(t.due);else if(a.dataset.dep)amt=r2(t.total*st().depositPct/100);o.payments=o.payments||[];o.payments.push({d:today(),amt,m:""});if(a.dataset.full&&o.status==="ready")o.status="done";save();rerender();},
+ "dup-order":()=>{const o=curOrder();const n=JSON.parse(JSON.stringify(o));n.id=uid();n.num=nextNum();n.payments=[];n.status="confirmed";n.date=addDays(today(),7);n.created=today();S.orders.push(n);save();UI.editing={t:"order",id:n.id};render();toast("Copied as order #"+n.num);},
+ "del-order":()=>{const o=curOrder();confirmBox("Delete order #"+o.num+"?","This removes it from your sales and lists. You can mark it Cancelled instead to keep a record.","Delete",()=>{S.orders=S.orders.filter(x=>x!==o);save();UI.editing=null;render();},true);},
+ "print-doc":a=>{const o=curOrder();if(!o.cust){toast("Choose a customer first");return;}printHTML(orderDoc(o,a.dataset.k),"docs");if(a.dataset.k==="quote"&&o.status==="inquiry"){o.status="quoted";save();rerender();}},
+ "export-orders":()=>{const rows=[["Order","Pickup date","Time","Status","Customer","Items","Subtotal","Tax","Total","Paid","Due","Cost","Profit"]];S.orders.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(o=>{const t=orderTotals(o);rows.push([o.num,o.date,o.time,stName(o.status),custName(o.cust),itemsSummary(o),r2(t.sub),r2(t.tax),r2(t.total),r2(t.paid),r2(t.due),r2(t.cost),r2(t.profit)]);});download("bakery-orders-"+today()+".csv",rows.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv");},
+ "export-exp":()=>{const rows=[["Date","Description","Category","Amount"]].concat(S.expenses.map(e=>[e.d,e.t,e.cat,e.amt]));download("bakery-expenses-"+today()+".csv",rows.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv");},
+ "bake-range":a=>{UI.bakeFrom=addDays(today(),+a.dataset.a);UI.bakeTo=addDays(today(),+a.dataset.b);render();},
+ "print-bake":()=>{const v=$("#view").cloneNode(true);v.querySelectorAll(".top .row,input,.chips").forEach(x=>x.remove());printHTML(`<div class="docs-list"><h1>${esc(st().bizName||"Bake & shop")}: ${fmtD(UI.bakeFrom||today())} to ${fmtD(UI.bakeTo||addDays(today(),6))}</h1>${$("#bakeCard").outerHTML}${$("#shopCard").outerHTML}</div>`,"docs");},
+ "new-recipe":()=>newRecipe(),
+ "open-recipe":(a,id)=>{UI.view="recipes";UI.editing={t:"recipe",id};UI.scale=1;render();window.scrollTo(0,0);},
+ "add-rline":a=>{const r=curRecipe();const L=a.dataset.l;const pk=L==="pack";const ing=S.ingredients.filter(x=>pk?x.pack:!x.pack).sort((a,b)=>a.name.localeCompare(b.name))[0];if(!ing){editIng(null);return;}r[L]=r[L]||[];r[L].push({ing:ing.id,qty:1,unit:pk?"each":(UNITS[ing.buyUnit].d==="c"?"each":"cup")});save();rerender();},
+ "del-rline":a=>{const r=curRecipe();r[a.dataset.l].splice(+a.dataset.i,1);save();rerender();},
+ "use-price":a=>{const r=curRecipe();r.price=+a.dataset.p;save();rerender();toast("Price set to "+money(r.price));},
+ "dup-recipe":()=>{const r=curRecipe();const n=JSON.parse(JSON.stringify(r));n.id=uid();n.name=r.name+" (copy)";S.recipes.push(n);save();UI.editing={t:"recipe",id:n.id};render();toast("Recipe copied");},
+ "del-recipe":()=>{const r=curRecipe();const inO=S.orders.filter(o=>(o.items||[]).some(l=>l.rec===r.id)).length;const inR=S.recipes.filter(x=>(x.items||[]).some(l=>l.rec===r.id));if(inO||inR.length){alertBox("Still in use",inO?`${inO} order${inO>1?"s use":" uses"} this recipe. Duplicate it to make a new version instead.`:"It's inside: "+inR.map(x=>esc(x.name)).join(", "));return;}confirmBox("Delete "+esc(r.name)+"?","This can't be undone.","Delete",()=>{S.recipes=S.recipes.filter(x=>x!==r);save();UI.editing=null;render();},true);},
+ "new-ing":()=>editIng(null),
+ "edit-ing":(a,id)=>editIng(id),
+ "add-lib":()=>{const miss=LIB.filter(l=>!S.ingredients.some(i=>i.name.toLowerCase()===l[0].toLowerCase()));modal(`<h2>Add from the library</h2><p class="muted">Common ingredients with cup weights, allergens and typical label wording. Tick what you use.</p><div class="libl">${miss.map((l,i)=>`<label class="chk"><input type="checkbox" data-li="${i}" checked> ${esc(l[0])} <span class="muted small">${esc(l[1])}</span></label>`).join("")}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-close>Cancel</button><button class="btn mint" data-ok>Add selected</button></div>`,m=>{m.querySelector("[data-close]").onclick=closeModal;m.querySelector("[data-ok]").onclick=()=>{$$("[data-li]",m).filter(e=>e.checked).forEach(e=>S.ingredients.push(libIng(miss[+e.dataset.li])));save();closeModal();render();};});},
+ "import-pantry":()=>pickFile(".csv,text/csv",txt=>{const rows=parseCSV(txt);if(rows.length<2){alertBox("Nothing to import","The file needs a header row and at least one item.");return;}const h=rows[0].map(x=>x.trim().toLowerCase());const col=(...ns)=>h.findIndex(x=>ns.some(n=>x.includes(n)));const ci={n:col("name","item","ingredient"),c:col("categ"),q:col("size","qty","quantity"),u:col("unit"),p:col("price","cost"),g:col("cup"),a:col("allerg"),l:col("label")};if(ci.n<0||ci.p<0){alertBox("Columns not found","Your CSV needs at least Name and Price columns. Optional: Category, Package size, Unit, Grams per cup, Allergens, Label.");return;}let add=0,upd=0;for(const r of rows.slice(1)){const name=(r[ci.n]||"").trim();if(!name)continue;let u=(ci.u>=0?(r[ci.u]||""):"").trim().toLowerCase().replace("fl oz","floz").replace(/s$/,"");if(!UNITS[u])u=Object.keys(UNITS).find(k=>UNITS[k].n.toLowerCase()===u)||"each";const o={name,cat:ci.c>=0?r[ci.c]:"",buyQty:num(ci.q>=0?r[ci.q]:1)||1,buyUnit:u,buyPrice:num(r[ci.p])||0,gPerCup:ci.g>=0?num(r[ci.g]):null,label:ci.l>=0?r[ci.l]:"",edited:true};const al=ci.a>=0?(r[ci.a]||"").toLowerCase():"";o.alg=ALLERGENS.filter(([k,n])=>al.includes(k.replace("treenuts","tree"))||al.includes(n.toLowerCase())).map(x=>x[0]);const ex=S.ingredients.find(i=>i.name.toLowerCase()===name.toLowerCase());if(ex){Object.assign(ex,{buyQty:o.buyQty,buyUnit:o.buyUnit,buyPrice:o.buyPrice,edited:true});upd++;}else{S.ingredients.push(Object.assign({id:uid(),algNote:"",gEach:null,pack:/pack/i.test(o.cat||"")},o));add++;}}save();render();toast(`Added ${add}, updated ${upd} prices`);}),
+ "print-labels":()=>{const r=recById(UI.labelRec);if(!r)return;const s=st();if(!s.statement||!s.bizName){confirmBox("Print without all details?","Your label is missing "+[!s.bizName&&"your business name",!s.statement&&"your state's statement"].filter(Boolean).join(" and ")+".","Print anyway",doPrintLabels);return;}doPrintLabels();},
+ "print-test":()=>{printLabelsHTML(sheetPages(null,0,1,true));},
+ "new-cust":()=>editCust(null),
+ "edit-cust":(a,id)=>editCust(id),
+ "money-range":a=>{UI.moneyRange=a.dataset.v;render();},
+ "add-exp":()=>modal(`<h2>Add expense</h2><div class="form g2"><label>Date<input type="date" data-e="d" value="${today()}"></label><label>Amount<input type="number" step="0.01" data-e="amt"></label><label class="span2">What<input type="text" data-e="t" placeholder="Stand mixer, market booth, permit…"></label><label class="span2">Category<input type="text" data-e="cat" list="ecats"><datalist id="ecats"><option value="Equipment"><option value="Fees"><option value="Permits"><option value="Marketing"><option value="Supplies"></datalist></label></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-close>Cancel</button><button class="btn mint" data-ok>Add</button></div>`,m=>{m.querySelector("[data-close]").onclick=closeModal;m.querySelector("[data-ok]").onclick=()=>{const e={id:uid()};$$("[data-e]",m).forEach(x=>e[x.dataset.e]=x.dataset.e==="amt"?num(x.value):x.value.trim());if(!e.amt||!e.t){toast("Add what and how much");return;}S.expenses.push(e);save();closeModal();render();};}),
+ "del-exp":(a,id)=>{S.expenses=S.expenses.filter(e=>e.id!==id);save();rerender();},
+ "theme":a=>{setLook(a.dataset.v);render();},
+ "backup":()=>{download("toolsian-bakery-backup-"+today()+".json",JSON.stringify({app:"toolsian-bakery",v:APP_VERSION,saved:new Date().toISOString(),data:S}),"application/json");st().lastBackup=today();save();render();toast("Backup saved to your Downloads");},
+ "restore":()=>pickFile(".json,application/json",txt=>{try{const o=JSON.parse(txt);if(o.app!=="toolsian-bakery"||!o.data)throw 0;confirmBox("Restore this backup?",`Saved ${fmtD(o.saved.slice(0,10))}. It replaces everything in the app now.`,"Restore",()=>{S=Object.assign(blank(),o.data);S.settings=Object.assign(blank().settings,o.data.settings||{});save();UI.editing=null;render();toast("Backup restored");});}catch(e){alertBox("Not a backup file","Choose a file named toolsian-bakery-backup-….json.");}}),
+ "reset":()=>confirmBox("Erase everything?","All recipes, orders, customers and settings will be deleted from this browser. Save a backup first if you might want them.","Erase",()=>{localStorage.removeItem(KEY);location.reload();},true),
+ "leave-demo":()=>{DEMO_SESSION=false;location.reload();},
+ "clear-demo":()=>confirmBox("Clear the demo data?","You'll start with an empty bakery and the pantry library. Your settings for look and theme stay.","Clear demo",()=>{const t=st().toured;S=blank();S.ingredients=LIB.map(libIng);S.settings.onboarded=true;S.settings.toured=t;save();UI.view="home";UI.editing=null;render();wizard(0);})
+};
+function doPrintLabels(){const r=recById(UI.labelRec);printLabelsHTML(sheetPages(r,UI.labelQty,UI.labelStart));st().labelPrinted=true;save();}
+function printLabelsHTML(html){printHTML(html,"labels",p=>$$(".lab",p).forEach(fitLabel));}
+function pickFile(accept,fn){const i=document.createElement("input");i.type="file";i.accept=accept;i.onchange=()=>{const f=i.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>fn(String(rd.result));rd.readAsText(f);};i.click();}
+
+/* ---------- field edits ---------- */
+document.addEventListener("change",e=>{
+ const t=e.target;const val=t.type==="checkbox"?t.checked:t.type==="number"?num(t.value):t.value;
+ if(t.dataset.o){const o=curOrder();if(!o)return;const k=t.dataset.o;
+  if(k==="cust"&&val==="__new"){editCust(null,c=>{if(c){o.cust=c.id;save();}rerender();});return;}
+  o[k]=t.type==="number"?(val||0):val;save();rerender();return;}
+ if(t.dataset.l&&t.dataset.k){const o=curOrder();if(!o)return;const l=o[t.dataset.l][+t.dataset.i];const k=t.dataset.k;
+  l[k]=t.type==="number"?(val||0):val;if(k==="rec"){const r=recById(val);if(r)l.price=priceOf(r);}save();rerender();return;}
+ if(t.dataset.r){const r=curRecipe();if(!r)return;const k=t.dataset.r;
+  if(k==="price")r.price=val===null?null:val;else if(k==="yield")r.yield=val>0?val:1;else if(k==="netG")r.netG=val||null;else r[k]=val;save();rerender();return;}
+ if(t.dataset.rl){const r=curRecipe();if(!r)return;const L=r[t.dataset.rl];const i=+t.dataset.i;const k=t.dataset.k;
+  if(k==="src"){if(val==="__new"){editIng(null,ing=>{L[i]={ing:ing.id,qty:L[i].qty||1,unit:UNITS[ing.buyUnit].d==="c"?"each":(L[i].unit&&!L[i].rec?L[i].unit:"cup")};save();rerender();});rerender();return;}
+   const [ty,id]=val.split(":");if(ty==="r"){if(id===r.id)return;L[i]={rec:id,qty:1,unit:"batch"};}else{const ing=ingById(id);const old=L[i];let unit=old.rec?"cup":old.unit;if(UNITS[ing.buyUnit].d==="c")unit="each";else if(UNITS[unit].d==="c"||conv(1,unit,ing.buyUnit,ing)==null)unit=ing.gPerCup?"cup":ing.buyUnit;L[i]={ing:id,qty:old.qty||1,unit};}}
+  else L[i][k]=k==="qty"?(val||0):val;save();rerender();return;}
+ if(t.dataset.s){const s=st();const k=t.dataset.s;s[k]=t.type==="number"?(val==null?0:val):val;
+  if(k==="state"&&val&&val!=="XX"){const tx=stateText(val);if(s.statement&&s.statement!==tx&&!STATES.some(x=>x[2]===s.statement)){confirmBox("Replace your statement?","Use the wording we have for "+esc(STATES.find(x=>x[0]===val)[1])+"?","Replace",()=>{s.statement=tx;save();rerender();});}else s.statement=tx;}
+  save();rerender();return;}
+ if(t.dataset.lab){const s=st();const k=t.dataset.lab;
+  if(k==="rec")UI.labelRec=val;else if(k==="sheet"){s.labelSheet=val;UI.labelStart=1;}else if(k==="qty")UI.labelQty=Math.max(1,Math.min(500,val||1));else if(k==="start")UI.labelStart=Math.max(1,val||1);else if(k==="baked")UI.labelBaked=val;else if(k==="price")s.showPrice=val;else if(k==="nx")s.labelNudgeX=val||0;else if(k==="ny")s.labelNudgeY=val||0;save();rerender();return;}
+ if(t.dataset.bake){if(t.dataset.bake==="from")UI.bakeFrom=val;else UI.bakeTo=val;render();return;}
+ if(t.hasAttribute("data-scale")){UI.scale=val>0?val:1;rerender();return;}
+});
+let sT;document.addEventListener("input",e=>{const t=e.target;if(!t.hasAttribute("data-search"))return;clearTimeout(sT);sT=setTimeout(()=>{UI.q=t.value;const pos=t.selectionStart;render();const n=$("[data-search]");if(n){n.focus();n.setSelectionRange(pos,pos);}},180);});
+const _go=go;go=function(v){if(v!==UI.view)UI.q="";_go(v);};
+
+/* ---------- first-run wizard ---------- */
+function wizard(i){const s=st();
+ if(i===0)modal(`<div class="k">Step 1 of 3</div><h2>Your bakery</h2><p class="muted">This goes on your labels, quotes and invoices.</p><div class="form g2"><label class="span2">Business name<input type="text" data-w="bizName" value="${esc(s.bizName)}" placeholder="e.g. Maple Lane Bakes"></label><label>City<input type="text" data-w="city" value="${esc(s.city)}"></label><label>ZIP code<input type="text" data-w="zip" value="${esc(s.zip)}"></label><label class="span2">Phone or email for customers<input type="text" data-w="phone" value="${esc(s.phone)}"></label></div><div class="row" style="justify-content:space-between;margin-top:14px"><a class="small muted" data-skip style="cursor:pointer">Skip setup</a><button class="btn mint" data-next>Next →</button></div>`,m=>wzBind(m,i));
+ if(i===1)modal(`<div class="k">Step 2 of 3</div><h2>Your state</h2><p class="muted">Most states require a statement on every homemade food label. We'll fill in the wording we have for yours.</p><div class="form"><label>State<select data-w="state"><option value="">Choose…</option>${STATES.map(([k,n])=>`<option value="${k}" ${s.state===k?"selected":""}>${n}</option>`).join("")}</select></label><label>Statement<textarea rows="3" data-w="statement">${esc(s.statement)}</textarea></label></div><p class="small muted">Check your state's cottage food page to confirm. Some states also want a permit number, which you can add in Settings.</p><div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn ghost" data-back>Back</button><button class="btn mint" data-next>Next →</button></div>`,m=>{wzBind(m,i);const sel=m.querySelector("[data-w=state]");sel.onchange=()=>{m.querySelector("[data-w=statement]").value=stateText(sel.value);};});
+ if(i===2)modal(`<div class="k">Step 3 of 3</div><h2>Pay yourself</h2><p class="muted">Your time is a real cost. The app adds it to every recipe so your price covers your work.</p><div class="form g2"><label>Hourly wage<input type="number" step="0.5" min="0" data-w="hourly" value="${s.hourly}"></label><label>Price = cost ×<input type="number" step="0.1" min="1" data-w="mult" value="${s.mult}"></label></div><p class="small muted">Many home bakers use 2.5× to 3.5× when their time is already in the cost. You can change both later.</p><div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn ghost" data-back>Back</button><button class="btn mint" data-next>Finish</button></div>`,m=>wzBind(m,i));}
+function wzBind(m,i){const rd=()=>$$("[data-w]",m).forEach(e=>{st()[e.dataset.w]=e.type==="number"?(num(e.value)||0):e.value.trim();});
+ const n=m.querySelector("[data-next]");n.onclick=()=>{rd();save();if(i<2)wizard(i+1);else{closeModal();UI.view="home";render();toast("All set. Add your first recipe next.");}};
+ const b=m.querySelector("[data-back]");if(b)b.onclick=()=>{rd();wizard(i-1);};const sk=m.querySelector("[data-skip]");if(sk)sk.onclick=()=>{closeModal();render();};}
+
+/* ---------- welcome ---------- */
+const WELCOME=[
+ {k:"Welcome to Toolsian Bakery Manager",h:"Price it right. Bake it. Label it.",p:"Recipe costing, fair prices, orders, shopping lists and printable cottage food labels, all in one private app for home bakers.",
+  b:`<div class="wsteps"><div class="wstep"><div class="n">1</div><b>Cost every recipe</b><span>Ingredients, packaging, your time and overhead. Cups or grams, it converts.</span></div><div class="wstep"><div class="n">2</div><b>Run your orders</b><span>Quotes, deposits, invoices, what to bake and what to buy.</span></div><div class="wstep"><div class="n">3</div><b>Print your labels</b><span>Ingredients by weight, allergens and your state's statement, built from the recipe.</span></div></div>`},
+ {k:"Make it yours",h:"Pick a look.",p:"You can change it any time in Settings.",b:()=>`<div class="lks">${Object.entries(THEMES).map(([k,t])=>`<div class="lk ${LOOK.theme===k?"on":""}" data-look="${k}"><div class="lkp" style="background:${t.dark}"><i style="background:${t.acc}"></i><i style="background:${t.acc};width:40%"></i><b style="background:${t.l}"><u style="background:${t.acc}"></u></b></div><span>${t.n}</span></div>`).join("")}</div>`},
+ {k:"Private by design",h:"No account. No subscription.",p:"Your recipes and customers stay in this browser on this computer.",
+  b:`<div class="wfeat"><div class="ic">✓</div><div><b>Yours alone</b><br><span class="muted">No sign-up and nothing sent anywhere. Works without internet.</span></div><div class="ic">⇩</div><div><b>Backups are one click</b><br><span class="muted">Save a backup file every week or two, and use it to move to a new computer.</span></div><div class="ic">⎙</div><div><b>Prints anywhere</b><br><span class="muted">Labels on standard sheets, quotes and invoices on letter paper or as PDFs.</span></div></div><p class="muted small" style="margin:14px 0 0">Start with a demo bakery to look around, or set up yours now. The demo clears with one click.</p>`}
+];
+function showWelcome(i){
+ i=i||0;let w=$(".welcome");if(!w){w=document.createElement("div");w.className="welcome";document.body.appendChild(w);}
+ const c=WELCOME[i],last=i===WELCOME.length-1;
+ w.innerHTML=`<div class="wbox"><div class="whero"><div class="wmini"><i class="m"></i><i class="m"></i><i class="m"></i><i></i><i class="m"></i><i></i><i></i><i class="m"></i><i></i></div><div class="k">${c.k}</div><h2>${c.h}</h2><p>${c.p}</p></div><div class="wbody">${typeof c.b==="function"?c.b():c.b}</div><div class="wfoot"><div class="dots">${WELCOME.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div>${i?'<button class="btn ghost" data-w="back">Back</button>':""}${last?`<button class="btn ghost" data-w="demo">Try the demo bakery</button><button class="btn mint" data-w="start">Set up my bakery</button>`:'<button class="btn mint" data-w="next">Next →</button>'}</div></div>`;
+ w.onclick=e=>{const lk=e.target.closest("[data-look]");if(lk){setLook(lk.dataset.look);render();showWelcome(i);return;}const b=e.target.closest("[data-w]");if(!b)return;const a=b.dataset.w;
+  if(a==="next")showWelcome(i+1);else if(a==="back")showWelcome(i-1);
+  else{w.remove();if(a==="demo"){const t=st().toured;S=demoData();S.settings.toured=t;save();UI.view="home";render();startTour();}
+   else{if(!S.ingredients.length)S.ingredients=LIB.map(libIng);st().onboarded=true;save();render();wizard(0);}}};
+}
+
+/* ---------- tour ---------- */
+const TOUR=[
+ {view:"home",sel:"#heroCard",t:"Your next pickup",x:"Who's next, when, and whether they've paid. Open the order or jump to this week's bake list."},
+ {view:"home",sel:"#kpis",t:"How the business is doing",x:"Pickups this week, sales and real profit this month, and money still to collect."},
+ {view:"home",sel:"#pricingCard",t:"Recipe check",x:"Your lowest-margin items first. Red means you're barely making anything on it."},
+ {view:"recipes",pre:()=>{const r=S.recipes.find(x=>!x.sub);if(r)UI.editing={t:"recipe",id:r.id};},sel:"#recIngr",t:"Cost any recipe",x:"Add ingredients in cups, spoons, grams or pieces. The app converts to what you buy and prices every line. The batch scaler doubles or halves it."},
+ {view:"recipes",pre:()=>{const r=S.recipes.find(x=>!x.sub);if(r)UI.editing={t:"recipe",id:r.id};},sel:"#recCost",t:"The true cost and a fair price",x:"Ingredients, packaging, your time and overhead. Then a suggested price, your profit per item and what you really earn per hour."},
+ {view:"pantry",sel:"#pantryCard",t:"Your pantry",x:"Enter what you pay per package once. Change a price and every recipe updates."},
+ {view:"orders",pre:()=>{const o=S.orders.find(x=>x.status==="confirmed");if(o)UI.editing={t:"order",id:o.id};},sel:"#ordTotals",t:"Orders, quotes and invoices",x:"Pick recipes, add extras like custom piping, take a deposit and print a quote or invoice. You also see your profit on the order."},
+ {view:"bake",sel:"#shopCard",t:"What to bake, what to buy",x:"Every confirmed order in the dates you choose becomes a bake list and a shopping list in package sizes."},
+ {view:"labels",sel:"#labelPreview",t:"Labels from your recipe",x:"Ingredients sorted by weight, allergens, net weight, your details and your state's statement. Print on standard label sheets."},
+ {view:"settings",sel:"#backupCard",t:"Save a backup",x:"Everything lives on this computer. One click saves a backup file. That's the tour. Replay it from the menu any time."}
+];
+let tourI=-1;
+function startTour(){closeModal();$(".welcome")&&$(".welcome").remove();$("#drawer").classList.remove("open");tourI=0;tourStep(1);}
+function endTour(){tourI=-1;[".tour-hole",".tour-tip",".tour-block"].forEach(x=>{const e=$(x);e&&e.remove();});st().toured=true;save();UI.view="home";UI.editing=null;render();window.scrollTo(0,0);toast("Tour finished. Happy baking!");}
+function tourStep(dir){
+ const t=TOUR[tourI];if(!t){endTour();return;}
+ UI.editing=null;if(t.pre)t.pre();UI.view=t.view;render();window.scrollTo(0,0);
+ const el=$(t.sel);if(!el){tourI+=dir;if(tourI<0)tourI=0;if(tourI>=TOUR.length){endTour();return;}return tourStep(dir);}
+ if(innerWidth<=760){const tipH=($(".tour-tip")&&$(".tour-tip").offsetHeight)||230;const r0=el.getBoundingClientRect();const room=innerHeight-tipH-80;window.scrollBy(0,r0.top-64-Math.max(0,(room-Math.min(r0.height,room))/2));}
+ else el.scrollIntoView({block:"center"});
+ let blk=$(".tour-block");if(!blk){blk=document.createElement("div");blk.className="tour-block";document.body.appendChild(blk);}
+ let hole=$(".tour-hole");if(!hole){hole=document.createElement("div");hole.className="tour-hole";document.body.appendChild(hole);}
+ let tip=$(".tour-tip");if(!tip){tip=document.createElement("div");tip.className="tour-tip";document.body.appendChild(tip);}
+ tip.innerHTML=`<div class="bar"><i style="width:${(tourI+1)/TOUR.length*100}%"></i></div><div class="k">Step ${tourI+1} of ${TOUR.length}</div><h3>${t.t}</h3><p>${t.x}</p><div class="row" style="justify-content:space-between"><a class="small muted" style="cursor:pointer" data-t="end">Skip tour</a><div class="row">${tourI>0?'<button class="btn sm ghost" data-t="back">Back</button>':""}<button class="btn sm mint" data-t="next">${tourI===TOUR.length-1?"Finish":"Next →"}</button></div></div>`;
+ tip.onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;const a=b.dataset.t;if(a==="end")endTour();else if(a==="next"){tourI++;tourStep(1);}else{tourI--;tourStep(-1);}};
+ placeTour();
+}
+function placeTour(){
+ if(tourI<0)return;const t=TOUR[tourI];const el=$(t.sel),hole=$(".tour-hole"),tip=$(".tour-tip");if(!el||!hole||!tip)return;
+ const r=el.getBoundingClientRect();const mobile=innerWidth<=760;const maxH=mobile?innerHeight-tip.offsetHeight-90:innerHeight-20;
+ const h=Math.min(r.height,Math.max(80,maxH));Object.assign(hole.style,{left:r.left-6+"px",top:Math.max(4,r.top-6)+"px",width:r.width+12+"px",height:h+12+"px"});
+ if(mobile)return;
+ const tw=330,th=tip.offsetHeight;let left=r.right+16,top=r.top;
+ if(left+tw>innerWidth-10){left=r.left-tw-16;if(left<10){left=r.left;top=r.bottom+16;if(top+th>innerHeight-10)top=r.top-th-16;}}
+ if(top<10)top=Math.min(innerHeight-th-10,Math.max(10,r.top+20));
+ left=Math.max(10,Math.min(left,innerWidth-tw-10));top=Math.max(10,Math.min(top,innerHeight-th-10));
+ Object.assign(tip.style,{left:left+"px",top:top+"px"});
+}
+addEventListener("resize",placeTour);addEventListener("scroll",placeTour,{passive:true});
+addEventListener("keydown",e=>{if(tourI<0)return;if(e.key==="Escape")endTour();if(e.key==="ArrowRight"){tourI++;tourStep(1);}if(e.key==="ArrowLeft"&&tourI>0){tourI--;tourStep(-1);}});
+
+/* ---------- phone / web version: unlock + install ---------- */
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,"");
+function isUnlocked(){try{return localStorage.getItem(UNLOCK_KEY)==="1";}catch(e){return false;}}
+function showGate(){
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+ const g=document.createElement("div");g.className="gate";g.innerHTML=`<div class="box">${LOGO(44)}<h2>Toolsian Bakery Manager</h2><p>Enter the access code from the Start Here guide in your Etsy download.</p><input type="text" id="gCode" placeholder="BAKE-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="err" id="gErr"></div><button class="btn mint" id="gGo">Unlock</button><button class="btn ghost" id="gDemo">Try the demo first</button>${ios&&!standalone?`<div class="ios"><b>On iPhone or iPad:</b> first tap Share, then <b>Add to Home Screen</b>. Open the app from your Home Screen and enter the code there. Your bakery is kept safely that way.</div>`:""}<p class="small" style="margin:14px 0 0">Bought it and lost the code? Re-download from your Etsy Purchases page or message Toolsian on Etsy.</p></div>`;
+ document.body.appendChild(g);
+ const go=async()=>{const c=normCode($("#gCode").value);if(!c){$("#gErr").textContent="Type your code first.";return;}
+  let ok=false;try{ok=(await sha(c))===UNLOCK_HASH;}catch(e){$("#gErr").textContent="This browser can't check the code. Try Safari or Chrome.";return;}
+  if(!ok){$("#gErr").textContent="That code doesn't match. Check for typos.";return;}
+  try{localStorage.setItem(UNLOCK_KEY,"1");}catch(e){}g.remove();begin();};
+ $("#gGo").onclick=go;$("#gCode").onkeydown=e=>{if(e.key==="Enter")go();};
+ $("#gDemo").onclick=()=>{g.remove();DEMO_SESSION=true;S=demoData();S.settings.toured=false;render();startTour();};
+}
+function pwa(){
+ if(!HOSTED)return;
+ const add=(tag,attrs)=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);document.head.appendChild(e);};
+ add("link",{rel:"manifest",href:"manifest.webmanifest"});add("link",{rel:"apple-touch-icon",href:"icon-180.png"});
+ add("meta",{name:"apple-mobile-web-app-capable",content:"yes"});add("meta",{name:"apple-mobile-web-app-title",content:"Bakery"});add("meta",{name:"theme-color",content:T_().dark});
+ if("serviceWorker"in navigator&&(location.protocol==="https:"||LOCALHOST))navigator.serviceWorker.register("sw.js").catch(()=>{});
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+}
+
+/* ---------- start ---------- */
+function begin(){load();render();if(!st().onboarded)showWelcome(0);}
+function start(){
+ load();applyLook();shell();pwa();
+ if(!HOSTED&&/[\\/]Temp[\\/]|\.zip[\\/]|\/private\/var\/folders\//i.test(decodeURIComponent(location.pathname)))document.body.insertAdjacentHTML("afterbegin",`<div class="demo-bar warnbar">It looks like you opened the app from inside the ZIP. Unzip it first and open the file from your Documents folder, or your data may disappear.</div>`);
+ if(HOSTED&&!isUnlocked()){render();showGate();return;}
+ begin();
+}
+start();
+
+</script>
+</body>
+</html>

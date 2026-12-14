@@ -293,6 +293,8 @@ body.th-steel{--navy:#14202E;--navy2:#24364A;--navy3:#3A5068;--mint:#5AB0F2;--mi
  body{background:#fff}
  .rep h3{break-after:avoid}
  .rep tr{break-inside:avoid}
+ .rep .g4{grid-template-columns:repeat(4,1fr)!important}
+ .rep svg{max-height:200px}
 }
 @media (max-width:980px){.quick{grid-template-columns:1fr}.bodymap{grid-template-columns:1fr}.bodymap svg{max-width:300px;margin:0 auto}}
 @media (max-width:760px){
@@ -330,6 +332,7 @@ body.th-steel{--navy:#14202E;--navy2:#24364A;--navy3:#3A5068;--mint:#5AB0F2;--mi
 .lk.fig{display:flex;align-items:center;gap:10px;justify-content:center}
 .lk.fig span{margin:0}
 .lg{display:inline-flex;line-height:0}
+@media (max-width:760px){.setup .it.done{display:none}.setup .it{flex-direction:row;flex-wrap:wrap;align-items:center}.setup .it span.d{flex-basis:100%}}
 
 </style>
 </head>
@@ -819,7 +822,7 @@ function vDoctor(){
  const T=today();const A=S.appts.slice().sort((a,b)=>a.date<b.date?-1:1);const up=A.filter(a=>a.date>=T),past=A.filter(a=>a.date<T).reverse();
  const row=a=>`<tr><td><b>${fmtD(a.date)}</b><div class="small muted">${a.time?fmtT("0000-00-00T"+a.time):""}</div></td><td>${esc(a.title||"Appointment")}<div class="small muted">${esc(a.note||"")}</div></td><td class="n"><button class="btn sm ghost" data-edit-appt="${a.id}">Edit</button></td></tr>`;
  return topBar("Doctor visits",`<button class="btn ghost" data-act="add-appt">+ Appointment</button><button class="btn mint" data-act="report">Visit report</button>`)+
- `<div class="grid2"><div class="card" id="reportCard"><h2>Visit report</h2><p class="muted" style="margin-top:0">A one-page summary to print or save as PDF before an appointment: dose history, ${doseWord()}s, weight change, side effects, protein and water, your notes and your questions.</p><div class="row"><select id="repRange"><option value="last">Since my last appointment</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">Everything</option></select><button class="btn mint" data-act="report">Open report</button></div></div>
+ `<div class="grid2"><div class="card" id="reportCard"><h2>Visit report</h2><p class="muted" style="margin-top:0">A short summary to print or save as PDF before an appointment: dose history, ${doseWord()}s, weight change, side effects, protein and water, your notes and your questions.</p><div class="row"><select id="repRange"><option value="last">Since my last appointment</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">Everything</option></select><button class="btn mint" data-act="report">Open report</button></div></div>
  <div class="card"><h2>Questions to ask</h2><div class="qlist">${S.questions.map(q=>`<div class="q ${q.done?"done":""}"><input type="checkbox" data-q="${q.id}" ${q.done?"checked":""}><span>${esc(q.text)}</span><button class="btn sm ghost" data-delq="${q.id}" aria-label="Remove">✕</button></div>`).join("")||`<div class="muted small" style="padding:6px 0">Write questions down as they come up.</div>`}</div><div class="row" style="margin-top:10px"><input type="text" id="qNew" placeholder="Add a question" style="flex:1"><button class="btn sm" data-act="add-q">Add</button></div></div></div>
  <div class="card"><h2>Appointments</h2>${A.length?`<table><tbody>${up.map(row).join("")}${past.length?`<tr><td colspan="3" class="small muted" style="background:#FAFCFD"><b>Past</b></td></tr>`+past.map(row).join(""):""}</tbody></table>`:`<div class="empty">No appointments yet.</div>`}</div>`;
 }
@@ -1045,7 +1048,7 @@ const WELCOME=[
  {k:"Make it yours",h:"Pick a look you like.",p:"Choose a color theme and the body figure for your injection site map. You can change both any time in Settings.",
   b:()=>lookPicker()},
  {k:"Private by design",h:"No account. Nothing uploaded.",p:"Your health log stays on this device. You bought it once, so there's no subscription.",
-  b:`<div class="wfeat"><div class="ic">✓</div><div><b>Saved on this device only</b><br><span class="muted">No sign-up, no cloud, no tracking. Works without internet.</span></div><div class="ic">⇩</div><div><b>Backups are yours</b><br><span class="muted">Save one file a month to keep your log safe or move it to another device.</span></div><div class="ic">⎙</div><div><b>Ready for appointments</b><br><span class="muted">Print a one-page summary or save it as a PDF.</span></div></div>`},
+  b:`<div class="wfeat"><div class="ic">✓</div><div><b>Saved on this device only</b><br><span class="muted">No sign-up, no cloud, no tracking. Works without internet.</span></div><div class="ic">⇩</div><div><b>Backups are yours</b><br><span class="muted">Save one file a month to keep your log safe or move it to another device.</span></div><div class="ic">⎙</div><div><b>Ready for appointments</b><br><span class="muted">Print a visit summary or save it as a PDF.</span></div></div>`},
  {k:"Before you start",h:"A log, not medical advice.",p:"Please read this once.",
   b:`<div class="banner warn" style="margin:0 0 12px"><div class="grow">${DISCLAIMER}</div></div><p class="muted" style="margin:0">Start with demo data to look around, or set up your own log now. You can clear the demo with one tap.</p>`}
 ];
@@ -1069,7 +1072,7 @@ const TOUR=[
  {view:"log",sel:"#mealsCard",t:"The daily log",x:"Add foods with their protein, plus water, fiber and steps. Go back to any day with the arrows or the date strip."},
  {view:"body",sel:"#wAll",t:"Weight, measurements and photos",x:"Your weight trend with each dose step marked. Add measurements monthly and compare progress photos side by side."},
  {view:"insights",sel:"#heatCard",t:"Patterns from your own log",x:"See which days after a shot your side effects show up, and how your weight changed at each dose."},
- {view:"doctor",sel:"#reportCard",t:"Ready for appointments",x:"A one-page visit summary with doses, weight, side effects and your questions. Print it or save it as a PDF."},
+ {view:"doctor",sel:"#reportCard",t:"Ready for appointments",x:"A printable visit summary with doses, weight, side effects and your questions. Print it or save it as a PDF."},
  {view:"settings",sel:"#backupCard",t:"Save a backup once a month",x:"Your log lives only on this device. One tap saves a backup file you can restore anywhere. That's the tour. Replay it any time from the menu."}
 ];
 let tourI=-1;

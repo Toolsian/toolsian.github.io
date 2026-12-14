@@ -168,10 +168,10 @@ tr.sub td{background:var(--rule2);font-weight:700}
 .chip em{font-style:normal;opacity:.6;margin-left:4px;font-size:11px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 /* forms */
-.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
-.form.g3f{grid-template-columns:1fr 1fr 1fr}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px}
+.form.g3f{grid-template-columns:repeat(3,minmax(0,1fr))}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.form label input,.form label select,.form label textarea{text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:400;width:100%}
+.form label input,.form label select,.form label textarea{min-width:0;text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:400;width:100%}
 .form .span2{grid-column:span 2}.form .span3{grid-column:1/-1}
 .form .hint{font-size:11.5px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
 label.chk{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:500!important;color:var(--text)!important;cursor:pointer}
@@ -304,7 +304,7 @@ legend{font-family:var(--serif);font-weight:700;color:var(--ink);padding:0 6px}
  .hero .big{font-size:36px}
  .kpi{padding:12px}
  .kpi .v{font-size:21px}
- .form,.form.g3f{grid-template-columns:1fr}
+ .form,.form.g3f{grid-template-columns:minmax(0,1fr)}
  .form .span2{grid-column:auto}
  .rr{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
  .rr .c4{display:flex;justify-content:flex-end;align-items:center}
@@ -826,7 +826,7 @@ function editExp(id,prop){if(needProps())return;const e=id?S.expenses.find(x=>x.
  <label class="chk span2"><input type="checkbox" data-f="cap" ${o.cap?"checked":""}> This is an improvement (depreciate it instead of deducting now)</label>
  <label class="span2" data-life style="${o.cap?"":"display:none"}">Recovery period<select data-f="life">${LIVES.map(([v,n])=>`<option value="${v}" ${+o.life===v?"selected":""}>${n}</option>`).join("")}</select></label>
  <div class="span2"><div class="hint small muted" id="catHint">${esc((CAT[o.cat]||[])[3]||"")}</div></div>
- <div class="span2" style="display:flex;gap:12px;align-items:center;border:1px dashed var(--rule);padding:10px;border-radius:4px"><span id="rcPrev">${o.receipt?`<img class="rthumb" data-rc="${e.id}" style="width:56px;height:56px">`:`<span class="clip" style="width:26px;height:26px">${ic("clip")}</span>`}</span><div class="grow small muted" id="rcTxt">${o.receipt?"Receipt attached":"Attach a receipt photo or PDF"}</div><button class="btn sm ghost" data-rc-add>${o.receipt?"Replace":"Attach"}</button>${o.receipt?`<button class="btn sm ghost" data-rc-view>View</button><button class="btn sm ghost" data-rc-del>Remove</button>`:""}</div></div>
+ <div class="span2" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px dashed var(--rule);padding:10px;border-radius:4px"><span id="rcPrev">${o.receipt?`<img class="rthumb" data-rc="${e.id}" style="width:56px;height:56px">`:`<span class="clip" style="width:26px;height:26px">${ic("clip")}</span>`}</span><div class="grow small muted" id="rcTxt">${o.receipt?"Receipt attached":"Attach a receipt photo or PDF"}</div><button class="btn sm ghost" data-rc-add>${o.receipt?"Replace":"Attach"}</button>${o.receipt?`<button class="btn sm ghost" data-rc-view>View</button><button class="btn sm ghost" data-rc-del>Remove</button>`:""}</div></div>
  <div class="foot">${e?`<button class="btn ghost l" data-del style="color:var(--bad)">Delete</button>`:""}<button class="btn ghost" data-close>Cancel</button>${!e?`<button class="btn ghost" data-ok data-more="1">Save + add another</button>`:""}<button class="btn brass" data-ok>${e?"Save":"Add expense"}</button></div>`,mo=>{
   afterRender();
   const cap=mo.querySelector("[data-f=cap]");cap.onchange=()=>mo.querySelector("[data-life]").style.display=cap.checked?"":"none";

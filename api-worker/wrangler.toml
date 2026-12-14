@@ -1,0 +1,14 @@
+name = "toolsian-glp1-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "toolsian-glp1"
+database_id = "REPLACE_WITH_D1_ID"
+
+[vars]
+VAPID_SUBJECT = "https://toolsian.github.io"
